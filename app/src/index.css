@@ -71,6 +71,45 @@ main {
   padding-left: 0.75rem;
 }
 
+.leitura progress {
+  width: min(100%, 14rem);
+  margin: 0.5rem auto 0;
+  accent-color: var(--texto);
+}
+
+.texto {
+  min-height: 3.5rem;
+  border: 2px solid var(--borda);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 2rem;
+  font-weight: 700;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.vazio {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* marca onde a próxima letra entra: sem isso um espaço no fim não aparece */
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  border-bottom: 3px solid var(--texto);
+  margin-left: 2px;
+}
+
+.so-para-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 nav {
   margin-bottom: 1rem;
 }
