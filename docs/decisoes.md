@@ -13,8 +13,16 @@ A rede recebe os 21 pontos, não os pixels. Assim ela fica pequena, tende a prec
 
 ## Normalização
 
-- Corrigir a proporção da imagem antes de medir a escala, porque o MediaPipe normaliza `x` pela largura e `y` pela altura.
-- Não corrigir a rotação: a orientação da mão ajuda a diferenciar letras.
+Os 21 pontos viram 63 números, nesta ordem (`app/src/modelo/normalizar.ts` e `treino/normalizar.py`):
+
+1. Subtrair o pulso (ponto 0): a posição da mão na tela deixa de importar.
+2. Passar para pixels: `x · largura`, `y · altura`, `z · largura`. O MediaPipe divide `x` pela largura e `y` pela altura, e o `z` usa mais ou menos a mesma escala do `x`, segundo o comentário em `vision.d.ts` do pacote.
+3. Se for a mão esquerda, inverter o sinal de `x` (espelhar).
+4. Dividir pela escala da mão: a distância do pulso à base do dedo médio (ponto 9). Se for zero, divide por 1.
+
+A rotação não é corrigida: a orientação da mão ajuda a diferenciar letras.
+
+Os casos de `fixtures/normalizacao.json` rodam nas duas linguagens, e um teste em Python ainda compara as duas em mãos sorteadas. Se a conta mudar, aumente `VERSAO_DA_NORMALIZACAO` nos dois arquivos e nos casos: um modelo treinado só vale para a mesma versão.
 
 ## Métricas do MediaPipe
 
