@@ -3,7 +3,7 @@
 ## Como coletar
 
 1. Rode o app (veja [app/README.md](../app/README.md)) e abra a tela **Coletar amostras**.
-2. Escolha o número da pessoa. O código vira `P01`, `P02`… Não use nomes.
+2. Escolha o número da pessoa. O código vira `P01`, `P02`… Não use nomes. A mesma pessoa usa sempre o mesmo número, e cada pessoa tem o seu: o treino separa treino e teste por esse código.
 3. A pessoa lê o consentimento e marca a caixa.
 4. Ligue a câmera, escolha a letra e clique em **Gravar**. Há 3 segundos para posicionar a mão.
 5. Cada gravação guarda até 30 amostras, cerca de 10 por segundo, só enquanto há mão na imagem.
@@ -64,4 +64,4 @@ No arquivo real, `pontos` e `pontosMundo` têm 21 itens cada.
 
 Os pontos são guardados **sem normalizar**, para que a normalização possa mudar sem coletar tudo de novo.
 
-Se a mesma pessoa exportar duas vezes, o segundo arquivo repete as gravações do primeiro. O treino ignora as repetidas pelo campo `gravacao`.
+Se você exportar duas vezes sem recarregar a página, o segundo arquivo repete as gravações do primeiro. O treino ignora as repetidas pelo campo `gravacao`, mas uma gravação apagada depois da primeira exportação continua no arquivo antigo: guarde só o último.
