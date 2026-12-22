@@ -49,7 +49,7 @@ Fora da versão 1: frases, gramática, expressão facial, login, backend e app m
 ## Etapas
 
 - [x] 0. Repositório, estrutura de pastas e README inicial
-- [ ] 1. Webcam e pontos da mão na tela (pronta, falta testar com uma mão de verdade)
+- [x] 1. Webcam e pontos da mão na tela
 - [ ] 2. Tela de coleta e exportação
 - [ ] 3. Treino, com acurácia por letra e matriz de confusão
 - [ ] 4. Modelo rodando ao vivo no navegador

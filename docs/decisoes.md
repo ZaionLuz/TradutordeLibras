@@ -33,7 +33,9 @@ Se atualizar o MediaPipe, repita o teste: deixe a câmera ligada por mais de um 
 
 ## Lado da mão
 
-A documentação diz que o lado informado (direita ou esquerda) é o da pessoa quando o detector recebe a imagem **sem** espelhar. O app espelha só a exibição. Isso precisa ser confirmado com a webcam antes da etapa 2, porque a normalização espelha a mão esquerda.
+A documentação diz que o lado informado (direita ou esquerda) é o da pessoa quando o detector recebe a imagem **sem** espelhar. O app espelha só a exibição.
+
+**Confirmado em 21/12/2026** em teste manual com a webcam: os pontos acompanham os dedos e o lado de cada mão aparece certo. A normalização depende disso, porque espelha a mão esquerda.
 
 ## Voz
 
