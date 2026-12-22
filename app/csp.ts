@@ -2,7 +2,7 @@
  * Content Security Policy: o navegador recusa qualquer conexão que não seja com o próprio app.
  * É isso que impede o MediaPipe de enviar métricas para o Google.
  *
- * 'wasm-unsafe-eval' é necessário para o MediaPipe compilar o WebAssembly.
+ * 'wasm-unsafe-eval' é necessário para o MediaPipe e o onnxruntime compilarem o WebAssembly.
  * No modo de desenvolvimento o Vite injeta scripts e estilos embutidos, por isso o 'unsafe-inline'.
  */
 export function politicaDeSeguranca(dev: boolean): string {

@@ -20,4 +20,6 @@ const politicaNoHtml: Plugin = {
 
 export default defineConfig({
   plugins: [react(), politicaNoHtml],
+  // prepara o onnxruntime na partida: sem isso o Vite recarrega a página no primeiro uso
+  optimizeDeps: { include: ['onnxruntime-web/wasm'] },
 })

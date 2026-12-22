@@ -6,6 +6,8 @@ coverage/
 npm-debug.log*
 # copiado de node_modules antes de rodar (scripts/copiar-wasm.mjs)
 app/public/wasm/
+# cópia do modelo treinado (scripts/copiar-modelo.mjs)
+app/public/modelo/
 
 # Python
 .venv/
