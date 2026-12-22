@@ -1,10 +1,10 @@
 # Datasets públicos de Libras
 
-Pesquisa de 22/12/2026. As licenças abaixo são o que cada página declara; não é uma análise jurídica. **Até aqui nenhum arquivo de dataset foi baixado.**
+Pesquisa de 22/12/2026. As licenças abaixo são o que cada página declara; não é uma análise jurídica. Só foi baixado, com autorização, o conjunto do alfabeto do Mendeley, pela cópia que os autores publicam no GitHub.
 
 ## Recomendação
 
-Coletar as próprias amostras continua sendo o melhor caminho. Enquanto não há nenhuma, o conjunto do Mendeley pode gerar um modelo **provisório**, que mostra o caminho inteiro funcionando. Sobre os dois do alfabeto:
+Coletar as próprias amostras continua sendo o melhor caminho. Enquanto não há nenhuma, o conjunto do Mendeley gerou um modelo **provisório**, que mostra o caminho inteiro funcionando ([resultados](resultados-provisorios.md)). Sobre os dois do alfabeto:
 
 - são de **imagens**, e o nosso modelo usa os pontos da mão (é preciso passar o MediaPipe em cada imagem);
 - as páginas não informam **quem** aparece em cada imagem, então não dá para testar por pessoa com eles;
@@ -27,31 +27,33 @@ Coletar as próprias amostras continua sendo o melhor caminho. Enquanto não há
 
 ## Modelo provisório com o conjunto do Mendeley
 
+### De onde vieram as fotos
+
+O download automático do Mendeley esbarra numa verificação contra robôs, então as fotos vieram do [repositório dos autores no GitHub](https://github.com/biankatpas/Brazilian-Sign-Language-Alphabet-Dataset), no commit `71fe728` (com arquivo de licença MIT). As 4.411 fotos são idênticas, byte a byte (sha256), às 4.411 que o Mendeley lista na pasta `Preview Images`, com uma subpasta por letra.
+
+Para repetir, baixe o zip do GitHub (cerca de 62 MB) ou o da [página do Mendeley](https://data.mendeley.com/datasets/k4gs3bmx5k/5), pelo navegador, e descompacte **fora do repositório**. O que interessa é a pasta que tem uma subpasta por letra (`A`, `B`, …).
+
 ### Letras
 
-Entram 13: A B C D E I L O R S U V W. **M e N ficam de fora**: as fotos são do alfabeto americano, que faz as duas de punho fechado, e na Libras elas são feitas com três e dois dedos apontando para baixo ([alfabeto manual no libras.com.br](https://www.libras.com.br/ct__images/artigos/alfabeto-manual/_v/alfabeto-manual/alfabeto-manual-800x1155.webp)). As outras 13 ainda precisam ser conferidas foto a foto depois do download.
+Entram 13: A B C D E I L O R S U V W. A conferência foi por amostra: 10 fotos de cada letra contra o [alfabeto manual do libras.com.br](https://www.libras.com.br/ct__images/artigos/alfabeto-manual/_v/alfabeto-manual/alfabeto-manual-800x1155.webp).
 
-### 1. Baixar
+**M e N ficam de fora.** Nas fotos os dedos apontam para baixo, mas o pulso está embaixo, como numa mão em pé, e o desenho do alfabeto mostra a mão pendurada no pulso. A normalização não corrige a rotação, então o modelo aprenderia outra entrada. Além disso, o detector achou a mão em só 42 das 197 fotos de M e em 16 das 156 de N.
 
-Na [página do Mendeley](https://data.mendeley.com/datasets/k4gs3bmx5k/5), o arquivo é `Brazilian-Sign-Language-Alphabet-Dataset.zip` (cerca de 60 MB). Baixe pelo navegador: o download automático esbarra numa verificação contra robôs. Os autores têm um [repositório no GitHub](https://github.com/biankatpas/Brazilian-Sign-Language-Alphabet-Dataset) com o mesmo número de imagens (4.411) nas mesmas 15 letras e um arquivo de licença MIT.
+### Tirar os pontos
 
-Descompacte **fora do repositório**. O que interessa é a pasta que tem uma subpasta por letra (`A`, `B`, …).
-
-### 2. Tirar os pontos
-
-Dentro de `app/`, com o caminho dessa pasta:
+Dentro de `app/`, com o caminho da pasta das letras:
 
 ```powershell
 node scripts/extrair-pontos.mjs "C:\caminho\das\letras"
 ```
 
-Abra <http://localhost:5174/extrair>. A página passa cada foto pelo mesmo detector do app, e o script encerra sozinho. Só os pontos vão para `dados/publico/`, que o git ignora.
+Abra <http://localhost:5174/extrair>. A página passa cada foto pelo detector do app, em modo de foto, e o script encerra sozinho. Só os pontos vão para `dados/publico/`, que o git ignora. O arquivo declara a fonte e as licenças no lugar de pessoa e consentimento, porque quem aparece nas fotos não consentiu nesta coleta.
 
-O arquivo declara a fonte e a licença no lugar de pessoa e consentimento, porque quem aparece nas fotos não consentiu nesta coleta.
+Em 22/12/2026 o detector achou a mão em 3.646 das 4.058 fotos. As letras que mais perderam foram O (achou 64 de 150) e S (98 de 151).
 
-A extração foi testada só com imagens em branco; ainda não rodou com as fotos de verdade.
+Algumas fotos saem como mão esquerda (61 no C, o caso maior). Em quase todas (123 de 134), desfazer o espelhamento faz os pontos voltarem a parecer com a letra, sinal de que o detector errou o lado. Elas ficaram como estão: o app usa o mesmo detector (em modo de vídeo) e a mesma conta, então pode errar do mesmo jeito na webcam.
 
-### 3. Treinar
+### Treinar
 
 Dentro de `treino/`:
 
@@ -59,14 +61,13 @@ Dentro de `treino/`:
 .venv\Scripts\python treinar.py --amostras ../dados/publico
 ```
 
-### O que o número não vai dizer
+### O que o número não diz
 
-- As fotos de cada letra, na ordem da numeração, são divididas em 5 blocos seguidos. Isso diminui a chance de fotos quase iguais ficarem uma no treino e outra no teste, mas não a elimina: nas bordas dos blocos elas se separam, e ainda falta conferir se a numeração segue a ordem em que foram tiradas.
-- Treino e teste vêm do **mesmo conjunto**: a acurácia não diz como o modelo se sai com a sua mão.
-- Não há a classe "nenhum sinal": uma mão parada, ou uma letra que ele não aprendeu, pode sair como uma das 13.
+- Fotos de números seguidos quase não diferem (mediana de 2,5 a 4 níveis de cinza, de 0 a 255, contra 8 a 55 entre fotos sorteadas), ou seja, vêm de sequências. As fotos de cada letra são divididas em 5 blocos seguidos, para as quase iguais ficarem juntas, mas o modelo ainda é testado em trechos das mesmas sequências em que treinou. A acurácia é **otimista** e não diz como ele se sai com a sua mão.
+- Não há a classe "nenhum sinal": uma mão parada, ou uma letra que ele não aprendeu, pode sair como uma das 13. No teste no app, uma foto de M e uma de N saíram como E, com 97% e 98% de confiança.
 
 ## Antes de usar qualquer um
 
 Baixar só com autorização e citar os autores (a CC BY exige). Para o do Mendeley: Passos, Bianka Tallita; Fernandes, Anita M. R.; Comunello, Eros (2020), "Brazilian Sign Language Alphabet", Mendeley Data, v5, <https://doi.org/10.17632/k4gs3bmx5k.5>.
 
-Por causa do conflito de licença, os pontos e o modelo gerados a partir dele ficam só no computador.
+Por causa do conflito de licença, as fotos, os pontos e o modelo gerados a partir dele ficam só no computador.

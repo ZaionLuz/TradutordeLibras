@@ -35,6 +35,7 @@ As amostras são coletadas pelo próprio app ([coleta.md](coleta.md)). Enquanto 
 - **Com 2 pessoas ou mais**, uma fica de fora por vez: o modelo aprende com as outras e é testado nela. Com exatamente 2, cada modelo aprende com uma pessoa só, então espere números baixos.
 - **Com 1 pessoa**, uma gravação de cada letra fica de fora por vez. Nunca se separa por amostra, porque as de uma mesma gravação são quase iguais. Isso não mede se funciona com outras pessoas, e o relatório avisa.
 - **Com um conjunto público**, que não diz quem aparece nas fotos, as fotos de cada letra são divididas em 5 blocos seguidos, e um bloco de cada letra fica de fora por vez. O relatório diz "Pessoas: não informado", e o modelo leva um aviso que aparece na tela do app.
+- No conjunto público, as fotos em que o detector trocou o lado da mão foram mantidas: o app usa o mesmo detector (em modo de vídeo) e a mesma conta, então pode errar do mesmo jeito.
 - Uma letra sem como testar aparece como "não avaliável" e fica fora da média.
 - O modelo exportado é treinado com todas as amostras; os números do relatório vêm dos modelos de teste.
 - ONNX com opset 20 e entrada fixa `[1, 63]`: uma mão por vez.
@@ -78,7 +79,7 @@ A documentação diz que o lado informado (direita ou esquerda) é o da pessoa q
 
 - A letra entra depois de **1 segundo** sendo reconhecida. Falhas de menos de 0,3 s não zeram a contagem.
 - Para repetir uma letra (como o RR de "carro"), é preciso desfazer o sinal por 0,3 s.
-- Cada leitura vale no máximo 0,25 s: uma página travada não escreve sozinha.
+- Cada leitura vale no máximo 0,25 s: uma página travada não escreve sozinha. Com poucos quadros, a letra demora mais: a cerca de 1 por segundo (painel do navegador oculto, 22/12/2026), levou de 4,5 a 6 s; no Edge, a 45 a 60, cerca de 1,1 s.
 - "Nenhum sinal" e "não reconhecido" nunca entram. Desligar a câmera mantém o texto.
 
 ## Voz

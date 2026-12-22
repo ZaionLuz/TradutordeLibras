@@ -6,7 +6,7 @@ Este projeto **não é um tradutor de Libras**. Libras é uma língua com gramá
 
 ## Situação
 
-O aplicativo liga a webcam, mostra os pontos da mão e coleta amostras. O treino, o reconhecimento ao vivo, a montagem de palavras e a voz já têm o código pronto, mas ainda não há amostras de pessoas. Sem modelo treinado, o app **ainda não reconhece letras**.
+O aplicativo liga a webcam, mostra os pontos da mão e coleta amostras. O reconhecimento ao vivo e a montagem de palavras rodam com um modelo **provisório**, treinado com fotos de um conjunto público ([como gerar](docs/datasets.md)). Ele conhece 13 letras (A B C D E I L O R S U V W) e ainda não foi testado com a mão de uma pessoa. O modelo não vem no repositório: sem gerá-lo ou treinar um próprio, o app **não reconhece letras**. Ainda não há amostras de pessoas.
 
 Para rodar, veja [app/README.md](app/README.md). Para coletar amostras, [docs/coleta.md](docs/coleta.md). Para treinar, [treino/README.md](treino/README.md).
 
@@ -52,11 +52,11 @@ Fora da versão 1: frases, gramática, expressão facial, login, backend e app m
 - [x] 0. Repositório, estrutura de pastas e README inicial
 - [x] 1. Webcam e pontos da mão na tela
 - [x] 2. Tela de coleta e exportação
-- [ ] 3. Treino, com acurácia por letra e matriz de confusão (código pronto; falta treinar com amostras reais)
-- [ ] 4. Modelo rodando ao vivo no navegador (código pronto; falta um modelo real)
-- [ ] 5. Montagem de palavras, voz e visual (código pronto; falta testar com um modelo real)
+- [ ] 3. Treino, com acurácia por letra e matriz de confusão (só há o modelo provisório; falta treinar com amostras de pessoas)
+- [ ] 4. Modelo rodando ao vivo no navegador (testado com fotos no lugar da webcam; falta testar com uma pessoa)
+- [ ] 5. Montagem de palavras, voz e visual (montagem testada com fotos no lugar da webcam e voz à parte, no Edge; falta testar com uma pessoa)
 - [ ] 6. README final com demo, arquitetura, resultados e limitações
 
 ## Resultados
 
-Ainda não há dados coletados nem resultados.
+Só há os do modelo provisório ([detalhes](docs/resultados-provisorios.md)): média de 94,5% nas 13 letras, de 54,7% (O) a 100% (L e V). É um número **otimista**: treino e teste vêm das mesmas sequências de fotos de um conjunto público, e ele não diz como o modelo se sai com a sua mão.
