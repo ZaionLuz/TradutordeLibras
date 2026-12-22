@@ -7,12 +7,14 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from dados import CLASSES, ArquivoInvalido, carregar
+from dados import CLASSES, PESSOA_NAO_INFORMADA, ArquivoInvalido, carregar
 from normalizar import normalizar
 
 RAIZ = Path(__file__).parents[2]
 # o teste em TypeScript (app/src/coleta/contrato.test.ts) confere que o app gera este arquivo
 EXEMPLO = json.loads((RAIZ / "fixtures" / "exemplo-de-coleta.json").read_text(encoding="utf-8"))
+# o mesmo para fotos de um conjunto público (app/src/extracao/conjunto.test.ts)
+CONJUNTO = json.loads((RAIZ / "fixtures" / "exemplo-de-conjunto.json").read_text(encoding="utf-8"))
 
 
 def salvar(pasta, nome, conteudo):
@@ -87,6 +89,35 @@ def test_recusa_arquivo_invalido(tmp_path, mudar, mensagem):
     with pytest.raises(ArquivoInvalido, match=mensagem) as erro:
         carregar(tmp_path)
     assert "amostras_P01.json" in str(erro.value)
+
+
+def test_le_conjunto_publico_que_declara_a_fonte_no_lugar_do_consentimento(tmp_path):
+    salvar(tmp_path, "amostras_conjunto.json", CONJUNTO)
+
+    conjunto = carregar(tmp_path)
+
+    assert [(a.letra, a.gravacao) for a in conjunto.amostras] == [("A", "A-1"), ("B", "B-1")]
+    assert {a.pessoa for a in conjunto.amostras} == {PESSOA_NAO_INFORMADA}
+    assert conjunto.fontes == [CONJUNTO["fonte"]]
+
+
+@pytest.mark.parametrize(
+    ("mudar", "mensagem"),
+    [
+        (lambda a: a["fonte"].pop("doi"), "fonte precisa"),
+        (lambda a: a["fonte"].update(licenca=""), "fonte precisa"),
+        (lambda a: a.update(fonte="um site"), "fonte precisa"),
+        (lambda a: a.update(pessoa="P01"), "fonte e também"),
+        (lambda a: a.update(consentimento=1), "fonte e também"),
+    ],
+)
+def test_recusa_conjunto_publico_mal_descrito(tmp_path, mudar, mensagem):
+    mudado = copy.deepcopy(CONJUNTO)
+    mudar(mudado)
+    salvar(tmp_path, "amostras_conjunto.json", mudado)
+
+    with pytest.raises(ArquivoInvalido, match=mensagem):
+        carregar(tmp_path)
 
 
 def test_recusa_arquivo_que_nao_e_json(tmp_path):

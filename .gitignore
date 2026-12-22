@@ -28,6 +28,8 @@ dados/amostras/*
 !dados/amostras/README.md
 # rede de segurança caso um arquivo exportado pelo navegador caia em outra pasta
 amostras*.json
+# pontos tirados de conjuntos públicos (docs/datasets.md): ficam só no computador
+dados/publico/
 
 # Sistema
 .DS_Store

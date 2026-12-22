@@ -70,14 +70,19 @@ export function contarPorClasse(amostras: Amostra[]): Record<Classe, number> {
   return contagem
 }
 
-export function montarArquivo(pessoa: string, amostras: Amostra[], hoje: Date) {
+/** A data local no formato 2026-12-22. */
+export function dataIso(data: Date): string {
   const dois = (numero: number) => String(numero).padStart(2, '0')
+  return `${data.getFullYear()}-${dois(data.getMonth() + 1)}-${dois(data.getDate())}`
+}
+
+export function montarArquivo(pessoa: string, amostras: Amostra[], hoje: Date) {
   return {
     formato: VERSAO_DO_FORMATO,
     pessoa,
     mediapipe: VERSAO_DO_MEDIAPIPE,
     consentimento: VERSAO_DO_CONSENTIMENTO,
-    exportadoEm: `${hoje.getFullYear()}-${dois(hoje.getMonth() + 1)}-${dois(hoje.getDate())}`,
+    exportadoEm: dataIso(hoje),
     amostras,
   }
 }

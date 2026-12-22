@@ -14,8 +14,8 @@ import numpy as np
 import torch
 from torch import nn
 
-from avaliar import aviso_de_uma_pessoa, montar_dobras, relatorio, resumir
-from dados import CLASSES, ArquivoInvalido, carregar
+from avaliar import aviso_do_modelo, montar_dobras, relatorio, resumir
+from dados import CLASSES, PESSOA_NAO_INFORMADA, ArquivoInvalido, carregar
 from normalizar import VERSAO_DA_NORMALIZACAO
 
 PASTA = Path(__file__).resolve().parent
@@ -111,6 +111,7 @@ def main(argumentos=None):
     exportar_onnx(treinar_rede(entradas, rotulos, len(classes), args.epocas), args.saida / "letras.onnx")
 
     hoje = datetime.date.today().isoformat()
+    pessoas = {a.pessoa for a in amostras}
     metadados = {
         "classes": classes,  # na ordem das saídas do modelo
         "versaoDaNormalizacao": VERSAO_DA_NORMALIZACAO,
@@ -119,8 +120,9 @@ def main(argumentos=None):
         "epocas": args.epocas,
         "avaliacao": tipo,
         "media": resultado.media,
-        "pessoas": len({a.pessoa for a in amostras}),
-        "aviso": aviso_de_uma_pessoa(amostras),
+        # num conjunto público não dá para saber quantas pessoas há
+        "pessoas": None if PESSOA_NAO_INFORMADA in pessoas else len(pessoas),
+        "aviso": aviso_do_modelo(amostras, classes),
         "criadoEm": hoje,
     }
     texto_dos_metadados = json.dumps(metadados, ensure_ascii=False, indent=2) + "\n"

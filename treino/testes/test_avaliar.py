@@ -1,8 +1,10 @@
 import numpy as np
 import pytest
 
-from avaliar import montar_dobras, relatorio, resumir
-from dados import Amostra, Conjunto
+from avaliar import aviso_do_modelo, montar_dobras, relatorio, resumir
+from dados import PESSOA_NAO_INFORMADA, Amostra, Conjunto
+
+FONTE = {"nome": "Fotos de exemplo", "doi": "10.0000/exemplo", "licenca": "CC BY 4.0"}
 
 
 def gravacoes(pessoa, letra, quantas, quadros=3):
@@ -133,3 +135,41 @@ def test_relatorio_avisa_quando_so_ha_uma_pessoa():
     assert "não prova que funciona com outras pessoas" in texto
     assert "| A | não avaliável (só 1 gravação) | 3 | 1 | 1 |" in texto
     assert "Não deu para avaliar" in texto
+
+
+def blocos(letra, quantos, quadros=3):
+    """Como um conjunto público chega: sem pessoa, com as fotos de cada letra em blocos."""
+    return [
+        Amostra(letra, PESSOA_NAO_INFORMADA, f"{letra}-{b}", np.zeros(63))
+        for b in range(quantos)
+        for _ in range(quadros)
+    ]
+
+
+def test_conjunto_publico_e_avaliado_por_bloco_e_nao_conta_pessoas():
+    amostras = blocos("A", 2) + blocos("B", 2)
+
+    tipo, dobras = montar_dobras(amostras)
+    resultado = resumir(amostras, ["A", "B"], tipo, [0, 1], np.array([[0.9, 0.1]] * 2))
+    conjunto = Conjunto(amostras, 0, {"1.5.0"}, [FONTE])
+    texto = relatorio(resultado, conjunto, ["A", "B"], 0.8, 100, "2026-12-22")
+
+    assert (tipo, len(dobras)) == ("por bloco", 2)
+    assert "- Pessoas: não informado (conjunto público)" in texto
+    assert "- Fonte: Fotos de exemplo, DOI 10.0000/exemplo (licença declarada: CC BY 4.0)" in texto
+    assert "- Blocos de fotos: 4" in texto
+    assert "Avaliação por blocos" in texto
+    assert "| A | 100,0% | 6 | 2 | não informado |" in texto
+    assert "A pessoa é a mesma" not in texto
+    assert "uma pessoa só" not in texto
+
+
+def test_aviso_do_modelo_diz_o_que_ele_nao_garante():
+    publico = aviso_do_modelo(blocos("A", 1) + blocos("B", 1), ["A", "B"])
+    duas_pessoas = gravacoes("P01", "A", 1) + gravacoes("P02", "A", 1)
+
+    assert "conjunto público" in publico
+    assert "nenhum sinal" in publico
+    assert "uma pessoa só" not in publico
+    assert aviso_do_modelo(duas_pessoas, ["A", "nenhum"]) is None
+    assert "nenhum sinal" in aviso_do_modelo(duas_pessoas, ["A", "B"])

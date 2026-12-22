@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from dados import CLASSES
+from dados import CLASSES, PESSOA_NAO_INFORMADA, SEM_SINAL
 
 LIMIARES_DA_TABELA = (0.5, 0.6, 0.7, 0.8, 0.9, 0.95)
 
@@ -12,7 +12,10 @@ COMO_FOI_AVALIADO = {
     "por pessoa": "Avaliação por pessoa: cada pessoa é testada por um modelo treinado só com as outras.",
     "por gravação": "Avaliação por gravação: cada gravação é testada por um modelo que não a viu. "
     "A pessoa é a mesma no treino e no teste.",
-    "sem dados": "Não deu para avaliar: é preciso que uma mesma letra tenha 2 gravações (ou 2 pessoas).",
+    "por bloco": "Avaliação por blocos: as fotos de cada letra, na ordem dos arquivos, foram "
+    "divididas em blocos, e cada bloco foi testado por um modelo que não o viu. Treino e teste "
+    "vêm do mesmo conjunto de fotos.",
+    "sem dados":"Não deu para avaliar: é preciso que uma mesma letra tenha 2 gravações (ou 2 pessoas).",
 }
 
 
@@ -40,7 +43,8 @@ def montar_dobras(amostras):
         tipo = "por pessoa"
         grupos = {p: [i for i, a in enumerate(amostras) if a.pessoa == p] for p in pessoas}
     else:
-        tipo = "por gravação"
+        # num conjunto público, a "gravação" é um bloco de fotos seguidas
+        tipo = "por bloco" if pessoas == [PESSOA_NAO_INFORMADA] else "por gravação"
         gravacoes = {}  # letra -> códigos das gravações, na ordem em que aparecem
         for a in amostras:
             codigos = gravacoes.setdefault(a.letra, [])
@@ -93,13 +97,26 @@ def resumir(amostras, classes, tipo, testadas, probabilidades):
     return Resultado(tipo, matriz, por_letra, por_pessoa, media, limiares)
 
 
-def aviso_de_uma_pessoa(amostras):
-    if len({a.pessoa for a in amostras}) == 1:
-        return (
+def aviso_do_modelo(amostras, classes):
+    """Ressalvas que acompanham o modelo: vão para o relatório e para a tela do app."""
+    pessoas = {a.pessoa for a in amostras}
+    partes = []
+    if PESSOA_NAO_INFORMADA in pessoas:
+        partes.append(
+            "Modelo provisório, treinado com fotos de um conjunto público que não diz quantas "
+            "pessoas aparecem: não prova que funciona com a sua mão."
+        )
+    elif len(pessoas) == 1:
+        partes.append(
             "Todas as amostras são de uma pessoa só: este resultado não prova que "
             "funciona com outras pessoas."
         )
-    return None
+    if SEM_SINAL not in classes:
+        partes.append(
+            "O modelo não conhece “nenhum sinal”: uma mão parada, ou uma letra que ele não "
+            "aprendeu, pode sair como uma letra."
+        )
+    return " ".join(partes) or None
 
 
 def _porcento(valor):
@@ -125,22 +142,36 @@ def _motivo(da_letra, varias_pessoas):
 def relatorio(resultado, conjunto, classes, limiar, epocas, data):
     amostras = conjunto.amostras
     pessoas = {a.pessoa for a in amostras}
+    identificadas = len(pessoas - {PESSOA_NAO_INFORMADA})
+    so_publico = not identificadas
+    if PESSOA_NAO_INFORMADA not in pessoas:
+        quantas = str(identificadas)
+    elif so_publico:
+        quantas = "não informado (conjunto público)"
+    else:
+        quantas = f"{identificadas}, mais as de um conjunto público que não informa"
+    grupos = "Blocos de fotos" if so_publico else "Gravações"
     linhas = [
         "# Resultado do treino",
         "",
         f"- Data: {data}",
-        f"- Pessoas: {len(pessoas)}",
-        f"- Gravações: {_gravacoes(amostras)}",
+        f"- Pessoas: {quantas}",
+        *(
+            f"- Fonte: {f['nome']}, DOI {f['doi']} (licença declarada: {f['licenca']})"
+            for f in conjunto.fontes
+        ),
+        f"- {grupos}: {_gravacoes(amostras)}",
         f"- Amostras: {len(amostras)}",
         f"- Amostras repetidas ignoradas: {conjunto.repetidas}",
         f"- MediaPipe: {', '.join(sorted(conjunto.versoes_do_mediapipe))}",
         f"- Épocas de treino: {epocas}",
         "",
     ]
-    if aviso := aviso_de_uma_pessoa(amostras):
+    if aviso := aviso_do_modelo(amostras, classes):
         linhas += [f"> **Atenção:** {aviso}", ""]
     linhas += [COMO_FOI_AVALIADO[resultado.tipo], "", "## Acurácia por letra", ""]
-    linhas += ["| letra | acurácia | amostras | gravações | pessoas |", "|---|---|---|---|---|"]
+    coluna = "blocos" if so_publico else "gravações"
+    linhas += [f"| letra | acurácia | amostras | {coluna} | pessoas |", "|---|---|---|---|---|"]
     for letra in classes:
         da_letra = [a for a in amostras if a.letra == letra]
         acuracia = resultado.por_letra[letra]
@@ -148,7 +179,8 @@ def relatorio(resultado, conjunto, classes, limiar, epocas, data):
             texto = f"não avaliável ({_motivo(da_letra, len(pessoas) > 1)})"
         else:
             texto = _porcento(acuracia)
-        quem = len({a.pessoa for a in da_letra})
+        nomes = {a.pessoa for a in da_letra}
+        quem = PESSOA_NAO_INFORMADA if PESSOA_NAO_INFORMADA in nomes else len(nomes)
         linhas.append(f"| {letra} | {texto} | {len(da_letra)} | {_gravacoes(da_letra)} | {quem} |")
     if resultado.media is not None:
         avaliadas = sum(v is not None for v in resultado.por_letra.values())

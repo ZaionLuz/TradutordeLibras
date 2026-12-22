@@ -11,7 +11,7 @@ from dados import carregar
 from treinar import criar_rede, exportar_onnx, main, probabilidades, treinar_rede
 
 
-def salvar_coleta(pasta, pessoa, letras, gravacoes=2, quadros=8):
+def salvar_coleta(pasta, pessoa, letras, gravacoes=2, quadros=8, fonte=None):
     """Cada letra é uma forma sorteada, igual para todas as pessoas; cada quadro tem um ruído."""
     ruido = np.random.default_rng(int(pessoa[1:]))
     amostras = []
@@ -41,6 +41,9 @@ def salvar_coleta(pasta, pessoa, letras, gravacoes=2, quadros=8):
         "exportadoEm": "2026-12-22",
         "amostras": amostras,
     }
+    if fonte:  # conjunto público: a origem no lugar de pessoa e consentimento
+        del arquivo["pessoa"], arquivo["consentimento"]
+        arquivo["fonte"] = fonte
     pasta.mkdir(exist_ok=True)
     (pasta / f"amostras_{pessoa}.json").write_text(json.dumps(arquivo), encoding="utf-8")
 
@@ -114,6 +117,17 @@ def test_uma_pessoa_so_fica_registrado(tmp_path):
     assert (metadados["avaliacao"], metadados["pessoas"]) == ("por gravação", 1)
     assert "não prova que funciona com outras pessoas" in metadados["aviso"]
     assert "não prova que funciona com outras pessoas" in texto
+
+
+def test_conjunto_publico_fica_registrado_como_tal(tmp_path):
+    fonte = {"nome": "Fotos de exemplo", "doi": "10.0000/exemplo", "licenca": "CC BY 4.0"}
+    salvar_coleta(tmp_path / "amostras", "P01", ["A", "B"], fonte=fonte)
+
+    _, metadados, texto = rodar(tmp_path)
+
+    assert (metadados["avaliacao"], metadados["pessoas"]) == ("por bloco", None)
+    assert "conjunto público" in metadados["aviso"]
+    assert "Avaliação por blocos" in texto
 
 
 def test_sem_como_avaliar_ainda_exporta_o_modelo(tmp_path):
