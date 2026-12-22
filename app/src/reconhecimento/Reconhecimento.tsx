@@ -5,6 +5,7 @@ import { carregarModelo, type Modelo } from '../modelo/carregar.ts'
 import type { Leitura } from '../modelo/interpretar.ts'
 import { criarReconhecedor } from '../modelo/reconhecedor.ts'
 import { montar, MONTAGEM_VAZIA, progresso } from '../texto/montagem.ts'
+import { useVoz } from '../voz/useVoz.ts'
 
 const SEM_MAO: Leitura = { tipo: 'sem-mao' }
 const TOTAL_DE_LETRAS = CLASSES.length - 1 // a última classe é "nenhum sinal"
@@ -29,6 +30,7 @@ export default function Reconhecimento({ visivel, cameraPronta, aoQuadroRef }: P
   const [leitura, setLeitura] = useState(SEM_MAO)
   const [montagem, acionar] = useReducer(montar, MONTAGEM_VAZIA)
   const { texto } = montagem
+  const voz = useVoz()
 
   useEffect(() => {
     carregarModelo().then(setModelo, (falha: Error) =>
@@ -109,6 +111,9 @@ export default function Reconhecimento({ visivel, cameraPronta, aoQuadroRef }: P
         {texto.endsWith(' ') ? 'Espaço' : texto.split(' ').at(-1)}
       </p>
       <div className="botoes">
+        <button type="button" onClick={() => voz.falar(texto)} disabled={!voz.nome || !texto.trim()}>
+          Falar
+        </button>
         <button
           type="button"
           onClick={() => acionar({ tipo: 'espaco' })}
@@ -126,6 +131,11 @@ export default function Reconhecimento({ visivel, cameraPronta, aoQuadroRef }: P
       <p className="dica">
         Segure o sinal por cerca de 1 segundo. Para repetir uma letra, desfaça o sinal por um
         instante.
+      </p>
+      <p className="dica">
+        {voz.nome
+          ? `Voz: ${voz.nome}, instalada neste computador.`
+          : 'Não há voz em português do Brasil instalada neste computador, então “Falar” fica desativado. No Windows, as vozes são instaladas em Configurações > Hora e idioma > Fala.'}
       </p>
     </section>
   )
