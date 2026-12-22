@@ -1,0 +1,28 @@
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Amostras coletadas de pessoas: nunca vão para o GitHub
+dados/amostras/*
+!dados/amostras/README.md
+# rede de segurança caso um arquivo exportado pelo navegador caia em outra pasta
+amostras*.json
+
+# Sistema
+.DS_Store
+Thumbs.db
