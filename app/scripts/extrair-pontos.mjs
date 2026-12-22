@@ -44,7 +44,8 @@ async function corpo(pedido) {
 
 function salvar({ arquivo, resumo }) {
   mkdirSync(destino, { recursive: true })
-  const saida = join(destino, `amostras_conjunto_${arquivo.exportadoEm}.json`)
+  // nome fixo: uma nova extração substitui a anterior, em vez de o treino ver as duas
+  const saida = join(destino, 'amostras_conjunto.json')
   writeFileSync(saida, JSON.stringify(arquivo))
   console.table(resumo)
   console.log(`${arquivo.amostras.length} mãos salvas em ${saida}`)

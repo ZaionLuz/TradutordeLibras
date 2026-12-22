@@ -22,6 +22,8 @@ Com os arquivos exportados pela tela de coleta em `dados/amostras/`:
 .venv\Scripts\python treinar.py
 ```
 
+Para um modelo provisório com fotos de um conjunto público, veja os passos em [docs/datasets.md](../docs/datasets.md).
+
 Saem três arquivos em `treino/saida/`, que o git ignora:
 
 | Arquivo | Conteúdo |

@@ -1,12 +1,12 @@
 # Datasets públicos de Libras
 
-Pesquisa de 22/12/2026. **Nenhum arquivo foi baixado.** As licenças abaixo são o que cada página declara; não é uma análise jurídica.
+Pesquisa de 22/12/2026. As licenças abaixo são o que cada página declara; não é uma análise jurídica. **Até aqui nenhum arquivo de dataset foi baixado.**
 
 ## Recomendação
 
-Não usar nenhum por enquanto e coletar as próprias amostras. Sobre os dois do alfabeto:
+Coletar as próprias amostras continua sendo o melhor caminho. Enquanto não há nenhuma, o conjunto do Mendeley pode gerar um modelo **provisório**, que mostra o caminho inteiro funcionando. Sobre os dois do alfabeto:
 
-- são de **imagens**, e o nosso modelo usa os pontos da mão (seria preciso passar o MediaPipe em cada imagem);
+- são de **imagens**, e o nosso modelo usa os pontos da mão (é preciso passar o MediaPipe em cada imagem);
 - as páginas não informam **quem** aparece em cada imagem, então não dá para testar por pessoa com eles;
 - o maior tem um conflito de licença (abaixo).
 
@@ -25,6 +25,48 @@ Não usar nenhum por enquanto e coletar as próprias amostras. Sobre os dois do 
 
 [MINDS-Libras](https://zenodo.org/records/2667329), [LIBRAS-EQT-UECE](https://zenodo.org/records/20497363) e [SignEdu-LIBRAS](https://www.libras.com.br/v5__app/open-archives/view.php?id=6027) são de sinais e números, não do alfabeto, e ficam fora da versão 1. As licenças deles não foram conferidas.
 
+## Modelo provisório com o conjunto do Mendeley
+
+### Letras
+
+Entram 13: A B C D E I L O R S U V W. **M e N ficam de fora**: as fotos são do alfabeto americano, que faz as duas de punho fechado, e na Libras elas são feitas com três e dois dedos apontando para baixo ([alfabeto manual no libras.com.br](https://www.libras.com.br/ct__images/artigos/alfabeto-manual/_v/alfabeto-manual/alfabeto-manual-800x1155.webp)). As outras 13 ainda precisam ser conferidas foto a foto depois do download.
+
+### 1. Baixar
+
+Na [página do Mendeley](https://data.mendeley.com/datasets/k4gs3bmx5k/5), o arquivo é `Brazilian-Sign-Language-Alphabet-Dataset.zip` (cerca de 60 MB). Baixe pelo navegador: o download automático esbarra numa verificação contra robôs. Os autores têm um [repositório no GitHub](https://github.com/biankatpas/Brazilian-Sign-Language-Alphabet-Dataset) com o mesmo número de imagens (4.411) nas mesmas 15 letras e um arquivo de licença MIT.
+
+Descompacte **fora do repositório**. O que interessa é a pasta que tem uma subpasta por letra (`A`, `B`, …).
+
+### 2. Tirar os pontos
+
+Dentro de `app/`, com o caminho dessa pasta:
+
+```powershell
+node scripts/extrair-pontos.mjs C:\caminho\das\letras
+```
+
+Abra <http://localhost:5174/extrair>. A página passa cada foto pelo mesmo detector do app, e o script encerra sozinho. Só os pontos vão para `dados/publico/`, que o git ignora.
+
+O arquivo declara a fonte e a licença no lugar de pessoa e consentimento, porque quem aparece nas fotos não consentiu nesta coleta.
+
+A extração foi testada só com imagens em branco; ainda não rodou com as fotos de verdade.
+
+### 3. Treinar
+
+Dentro de `treino/`:
+
+```powershell
+.venv\Scripts\python treinar.py --amostras ../dados/publico
+```
+
+### O que o número não vai dizer
+
+- As fotos de cada letra, na ordem da numeração, são divididas em 5 blocos seguidos, para que fotos quase iguais não fiquem uma no treino e outra no teste.
+- Treino e teste vêm do **mesmo conjunto**: a acurácia não diz como o modelo se sai com a sua mão.
+- Não há a classe "nenhum sinal": uma mão parada, ou uma letra que ele não aprendeu, pode sair como uma das 13.
+
 ## Antes de usar qualquer um
 
-Baixar só com autorização, citar os autores (a CC BY exige) e usar apenas no treino, nunca no teste.
+Baixar só com autorização e citar os autores (a CC BY exige). Para o do Mendeley: Passos, Bianka Tallita; Fernandes, Anita M. R.; Comunello, Eros (2020), "Brazilian Sign Language Alphabet", Mendeley Data, v5, <https://doi.org/10.17632/k4gs3bmx5k.5>.
+
+Por causa do conflito de licença, os pontos e o modelo gerados a partir dele ficam só no computador.

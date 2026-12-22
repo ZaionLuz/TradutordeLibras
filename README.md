@@ -44,6 +44,7 @@ Fora da versão 1: frases, gramática, expressão facial, login, backend e app m
 | `treino/` | Treino do modelo (Python, PyTorch) |
 | `fixtures/` | Dados inventados para testar TypeScript e Python com os mesmos casos |
 | `dados/amostras/` | Amostras coletadas (ignoradas pelo git) |
+| `dados/publico/` | Pontos tirados de conjuntos públicos (ignorados pelo git) |
 | `docs/` | Decisões e fontes |
 
 ## Etapas

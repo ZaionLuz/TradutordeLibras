@@ -44,7 +44,9 @@ Abra o endereço mostrado (normalmente <http://localhost:5173>) e clique em **Li
 | `src/modelo/reconhecedor.ts` | Passa os quadros ao modelo, uma conta por vez |
 | `src/modelo/interpretar.ts` | Decide entre letra, "nenhum sinal" e "não reconhecido" |
 | `src/camera/erros.ts` | Mensagens de erro da câmera |
+| `src/extracao/` | Tira os pontos das fotos de um conjunto público ([passos](../docs/datasets.md)) |
 | `csp.ts` | Regra que bloqueia conexões externas |
 | `scripts/copiar-wasm.mjs` | Copia o WebAssembly do MediaPipe para `public/` |
 | `scripts/copiar-modelo.mjs` | Copia o modelo treinado para `public/` |
+| `scripts/extrair-pontos.mjs` | Serve as fotos à página de extração e salva os pontos em `dados/publico/` |
 | `public/models/` | Modelo do detector de mãos (MediaPipe) |

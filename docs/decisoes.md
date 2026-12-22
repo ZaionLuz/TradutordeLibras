@@ -26,7 +26,7 @@ Os casos de `fixtures/normalizacao.json` rodam nas duas linguagens, e um teste e
 
 ## Dados
 
-As amostras são coletadas pelo próprio app ([coleta.md](coleta.md)). Os datasets públicos pesquisados, com as licenças, estão em [datasets.md](datasets.md).
+As amostras são coletadas pelo próprio app ([coleta.md](coleta.md)). Enquanto não há nenhuma, um conjunto público pode gerar um modelo provisório: o arquivo de pontos declara a fonte e a licença no lugar de pessoa e consentimento. Os conjuntos pesquisados, com as licenças e os passos, estão em [datasets.md](datasets.md).
 
 ## Treino e avaliação
 
@@ -34,6 +34,7 @@ As amostras são coletadas pelo próprio app ([coleta.md](coleta.md)). Os datase
 - Épocas (100), taxa de aprendizado (0,001) e limiar de confiança (0,8) são fixos, escolhidos antes de ver qualquer resultado. Sem parada antecipada não é preciso separar um conjunto de validação, e nada é ajustado olhando o teste.
 - **Com 2 pessoas ou mais**, uma fica de fora por vez: o modelo aprende com as outras e é testado nela. Com exatamente 2, cada modelo aprende com uma pessoa só, então espere números baixos.
 - **Com 1 pessoa**, uma gravação de cada letra fica de fora por vez. Nunca se separa por amostra, porque as de uma mesma gravação são quase iguais. Isso não mede se funciona com outras pessoas, e o relatório avisa.
+- **Com um conjunto público**, que não diz quem aparece nas fotos, as fotos de cada letra são divididas em 5 blocos seguidos, e um bloco de cada letra fica de fora por vez. O relatório diz "Pessoas: não informado", e o modelo leva um aviso que aparece na tela do app.
 - Uma letra sem como testar aparece como "não avaliável" e fica fora da média.
 - O modelo exportado é treinado com todas as amostras; os números do relatório vêm dos modelos de teste.
 - ONNX com opset 20 e entrada fixa `[1, 63]`: uma mão por vez.
