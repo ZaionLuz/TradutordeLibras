@@ -15,32 +15,60 @@ body {
 }
 
 main {
-  max-width: 40rem;
+  max-width: 68rem;
   margin: 0 auto;
   padding: 1.5rem 1rem;
-}
-
-main.largo {
-  max-width: 68rem;
 }
 
 [hidden] {
   display: none !important;
 }
 
-/* na coleta, em telas largas, a câmera fica ao lado dos controles */
+/* em telas largas, a câmera fica ao lado da leitura ou dos controles da coleta */
 @media (min-width: 60rem) {
-  main.largo .conteudo {
+  .conteudo {
     display: grid;
     grid-template-columns: minmax(0, 40rem) minmax(20rem, 1fr);
     gap: 2rem;
     align-items: start;
   }
 
-  main.largo .conteudo > div {
+  .conteudo > div {
     position: sticky;
     top: 1rem;
   }
+}
+
+.leitura {
+  background: var(--destaque);
+  border: 2px solid var(--borda);
+  border-radius: 0.5rem;
+  min-height: 9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 0.5rem 1rem;
+}
+
+.leitura p {
+  margin: 0;
+}
+
+.letra {
+  font-size: 5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.sem-letra {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.ressalva {
+  border-left: 4px solid #ffd400;
+  padding-left: 0.75rem;
 }
 
 nav {

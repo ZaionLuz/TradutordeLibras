@@ -2,16 +2,24 @@ import { useCallback, useRef, useState } from 'react'
 import Coleta from './coleta/Coleta.tsx'
 import type { Quadro } from './maos/quadro.ts'
 import { useDetectorDeMaos } from './maos/useDetectorDeMaos.ts'
+import Reconhecimento from './reconhecimento/Reconhecimento.tsx'
 
-type Tela = 'pontos' | 'coleta'
+type Tela = 'reconhecer' | 'coleta'
+type Consumidor = (quadro: Quadro | null) => void
 
 export default function App() {
-  const [telaAtual, setTelaAtual] = useState<Tela>('pontos')
+  const [telaAtual, setTelaAtual] = useState<Tela>('reconhecer')
   const [ligada, setLigada] = useState(false)
   const [erro, setErro] = useState<string | null>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const telaRef = useRef<HTMLCanvasElement>(null)
-  const aoQuadroRef = useRef<((quadro: Quadro | null) => void) | null>(null)
+  const reconhecimentoRef = useRef<Consumidor | null>(null)
+  const coletaRef = useRef<Consumidor | null>(null)
+  // o detector entrega cada quadro às duas telas; cada uma decide se usa
+  const aoQuadroRef = useRef<Consumidor>((quadro) => {
+    reconhecimentoRef.current?.(quadro)
+    coletaRef.current?.(quadro)
+  })
 
   const aoFalhar = useCallback((mensagem: string) => {
     setErro(mensagem)
@@ -36,12 +44,12 @@ export default function App() {
   )
 
   return (
-    <main className={telaAtual === 'coleta' ? 'largo' : undefined}>
+    <main>
       <h1>Alfabeto manual de Libras</h1>
       <p>A imagem da câmera é processada neste navegador. Ela não é enviada nem gravada.</p>
 
       <nav className="botoes" aria-label="Telas">
-        {aba('pontos', 'Ver pontos')}
+        {aba('reconhecer', 'Reconhecer')}
         {aba('coleta', 'Coletar amostras')}
       </nav>
 
@@ -59,10 +67,16 @@ export default function App() {
           </div>
         </div>
 
+        <Reconhecimento
+          visivel={telaAtual === 'reconhecer'}
+          cameraPronta={ligada && pronto}
+          aoQuadroRef={reconhecimentoRef}
+        />
+
         <Coleta
           visivel={telaAtual === 'coleta'}
           cameraPronta={ligada && pronto}
-          aoQuadroRef={aoQuadroRef}
+          aoQuadroRef={coletaRef}
         />
       </div>
     </main>
