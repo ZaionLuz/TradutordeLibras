@@ -25,8 +25,8 @@ describe('fotos de um conjunto público', () => {
     expect(new Set(blocos).size).toBe(2)
   })
 
-  // o alfabeto americano faz M e N de punho fechado; a Libras, com os dedos para baixo
-  it('deixa de fora as letras em que o sinal do conjunto não é o da Libras', () => {
+  // nas fotos de M e N o pulso fica embaixo; no alfabeto da Libras, a mão pende do pulso
+  it('deixa de fora as letras que nas fotos não são feitas como na Libras', () => {
     expect(LETRAS_COM_O_MESMO_SINAL).not.toContain('M')
     expect(LETRAS_COM_O_MESMO_SINAL).not.toContain('N')
   })

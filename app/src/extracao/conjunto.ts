@@ -2,16 +2,18 @@
 import { dataIso, VERSAO_DO_FORMATO, VERSAO_DO_MEDIAPIPE, type Classe } from '../coleta/gravacao.ts'
 import type { Quadro } from '../maos/quadro.ts'
 
-/** Brazilian Sign Language Alphabet (Mendeley Data), com a licença que a página declara. */
+/** Brazilian Sign Language Alphabet, com as licenças declaradas em cada lugar. */
 export const FONTE = {
   nome: 'Brazilian Sign Language Alphabet',
   doi: '10.17632/k4gs3bmx5k.5',
-  licenca: 'CC BY 4.0',
+  licenca:
+    'CC BY 4.0 no Mendeley; MIT no GitHub dos autores; fotos de origem declaradas GPL 2 no Kaggle',
 }
 
 /**
- * As fotos são do alfabeto americano. Só entram as letras com o mesmo sinal na Libras:
- * M e N ficam de fora, porque na Libras os dedos apontam para baixo.
+ * As fotos são do alfabeto americano. Só entram as letras feitas como na Libras. M e N ficam
+ * de fora: nas fotos o pulso está embaixo e os dedos descem por cima dele, mas o alfabeto da
+ * Libras mostra a mão pendurada no pulso, e a normalização não corrige a rotação.
  */
 export const LETRAS_COM_O_MESMO_SINAL = [
   'A', 'B', 'C', 'D', 'E', 'I', 'L', 'O', 'R', 'S', 'U', 'V', 'W',
