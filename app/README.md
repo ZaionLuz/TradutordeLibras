@@ -1,6 +1,6 @@
 # app
 
-Aplicativo web (Vite, React, TypeScript). Ele liga a webcam, mostra os 21 pontos da mão, coleta amostras (veja [docs/coleta.md](../docs/coleta.md)) e, quando existe um modelo treinado, mostra a letra reconhecida e a confiança.
+Aplicativo web (Vite, React, TypeScript). Ele liga a webcam, mostra os 21 pontos da mão e coleta amostras (veja [docs/coleta.md](../docs/coleta.md)). Quando existe um modelo treinado, mostra a letra reconhecida, monta palavras e fala o texto.
 
 ## Como rodar
 
@@ -35,6 +35,9 @@ Abra o endereço mostrado (normalmente <http://localhost:5173>) e clique em **Li
 | `src/coleta/gravacao.ts` | Regras da gravação e formato do arquivo |
 | `src/coleta/contagem.ts` | Contagem regressiva que pode ser cancelada |
 | `src/reconhecimento/Reconhecimento.tsx` | Tela de reconhecimento |
+| `src/reconhecimento/Alfabeto.tsx` | Quadro com as 27 letras (regras em `alfabeto.ts`) |
+| `src/texto/montagem.ts` | Monta palavras: quando a letra entra, espaço, apagar e limpar |
+| `src/voz/` | Fala o texto com uma voz local em pt-BR |
 | `src/modelo/carregar.ts` | Carrega o modelo com o onnxruntime-web |
 | `src/modelo/metadados.ts` | Confere se o `letras.json` serve para esta versão do app |
 | `src/modelo/normalizar.ts` | Prepara os pontos para o modelo (mesma conta de `treino/normalizar.py`) |

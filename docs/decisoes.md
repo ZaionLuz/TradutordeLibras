@@ -71,6 +71,25 @@ A documentação diz que o lado informado (direita ou esquerda) é o da pessoa q
 
 **Confirmado em 21/12/2026** em teste manual com a webcam: os pontos acompanham os dedos e o lado de cada mão aparece certo. A normalização depende disso, porque espelha a mão esquerda.
 
+## Montar palavras
+
+(`app/src/texto/montagem.ts`)
+
+- A letra entra depois de **1 segundo** sendo reconhecida. Falhas de menos de 0,3 s não zeram a contagem.
+- Para repetir uma letra (como o RR de "carro"), é preciso desfazer o sinal por 0,3 s.
+- Cada leitura vale no máximo 0,25 s: uma página travada não escreve sozinha.
+- "Nenhum sinal" e "não reconhecido" nunca entram. Desligar a câmera mantém o texto.
+
 ## Voz
 
-Algumas vozes da Web Speech API são processadas em servidor. O app vai usar só vozes locais (`localService`) em pt-BR.
+Algumas vozes da Web Speech API são processadas em servidor, e a CSP do app não alcança esse envio. Por isso o app usa só vozes locais (`localService`) em pt-BR; sem nenhuma, o botão fica desativado e a tela explica. O texto vai em minúsculas, para não ser soletrado.
+
+Em 22/12/2026, neste computador, o navegador ofereceu duas vozes locais (Microsoft Daniel e Maria). O teste conferiu o texto e a voz entregues ao navegador, não o som.
+
+## Visual e acessibilidade
+
+- Vinho `#53003A` como fundo; o âmbar aparece só em progresso, foco e avisos.
+- Letras em Bahnschrift, que vem no Windows: nenhuma fonte é baixada.
+- O quadro do alfabeto mostra o que a versão 1 cobre (tracejadas: letras com movimento), o que o modelo aprendeu e a letra reconhecida.
+- Tudo funciona pelo teclado, e nada depende só de som ou só de cor.
+- A leitura muda o tempo todo, então o leitor de tela não a anuncia: anuncia o texto escrito.
