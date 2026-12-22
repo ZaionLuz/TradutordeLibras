@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from avaliar import aviso_do_modelo, montar_dobras, relatorio, resumir
+from avaliar import aviso_do_modelo, montar_dobras, relatorio, resumir, tabela_de_inclinacao
 from dados import PESSOA_NAO_INFORMADA, Amostra, Conjunto
 
 FONTE = {"nome": "Fotos de exemplo", "doi": "10.0000/exemplo", "licenca": "CC BY 4.0"}
@@ -173,3 +173,23 @@ def test_aviso_do_modelo_diz_o_que_ele_nao_garante():
     assert "uma pessoa só" not in publico
     assert aviso_do_modelo(duas_pessoas, ["A", "nenhum"]) is None
     assert "nenhum sinal" in aviso_do_modelo(duas_pessoas, ["A", "B"])
+
+
+def test_tabela_de_inclinacao_so_conta_o_acerto_com_confianca():
+    certas = np.array([0, 0, 1])
+    em_pe = np.array([[0.9, 0.1], [0.7, 0.3], [0.1, 0.9]])  # a segunda acerta, mas sem confiança
+    inclinada = np.array([[0.1, 0.9], [0.1, 0.9], [0.1, 0.9]])
+
+    texto = tabela_de_inclinacao(["A", "B"], certas, {0: em_pe, 20: inclinada}, 0.8)
+
+    assert "| letra | 0° | 20° |" in texto
+    assert "| A | 50,0% | 0,0% |" in texto
+    assert "| B | 100,0% | 100,0% |" in texto
+    assert "| média | 75,0% | 50,0% |" in texto
+
+
+def test_tabela_de_inclinacao_pula_a_letra_que_nao_foi_testada():
+    texto = tabela_de_inclinacao(["A", "B"], np.array([0]), {0: np.array([[0.9, 0.1]])}, 0.8)
+
+    assert "| B |" not in texto
+    assert "| média | 100,0% |" in texto

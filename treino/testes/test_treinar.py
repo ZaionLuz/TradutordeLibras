@@ -8,7 +8,15 @@ import pytest
 import torch
 
 from dados import carregar
-from treinar import criar_rede, exportar_onnx, main, probabilidades, treinar_rede
+from treinar import (
+    criar_rede,
+    exportar_onnx,
+    girar,
+    inclinar,
+    main,
+    probabilidades,
+    treinar_rede,
+)
 
 
 def salvar_coleta(pasta, pessoa, letras, gravacoes=2, quadros=8, fonte=None):
@@ -87,6 +95,45 @@ def test_a_mesma_entrada_da_o_mesmo_modelo():
     np.testing.assert_array_equal(primeira, segunda)
 
 
+def test_girar_roda_cada_mao_em_torno_do_pulso():
+    maos = torch.zeros(2, 21, 3)
+    maos[:, 9] = torch.tensor([0.0, -1.0, 0.5])  # dedo médio para cima (y cresce para baixo)
+
+    giradas = girar(maos.flatten(1), torch.tensor([90.0, 0.0])).reshape(2, 21, 3)
+
+    np.testing.assert_allclose(giradas[0, 9], [1, 0, 0.5], atol=1e-6)  # a profundidade não muda
+    np.testing.assert_allclose(giradas[1, 9], [0, -1, 0.5], atol=1e-6)
+    np.testing.assert_array_equal(giradas[:, 0], 0)
+
+
+def test_inclinar_leva_todas_as_maos_ao_mesmo_angulo():
+    maos = torch.zeros(2, 21, 3)
+    maos[0, 9] = torch.tensor([1.0, -1.0, 0.0])
+    maos[1, 9] = torch.tensor([-0.5, -2.0, 0.0])
+
+    em_pe = inclinar(maos.flatten(1), 0).reshape(2, 21, 3)[:, 9]
+    para_o_polegar = inclinar(maos.flatten(1), 90).reshape(2, 21, 3)[:, 9]
+
+    np.testing.assert_allclose(em_pe[:, 0], 0, atol=1e-6)
+    assert (em_pe[:, 1] < 0).all()
+    np.testing.assert_allclose(para_o_polegar[:, 1], 0, atol=1e-6)
+    assert (para_o_polegar[:, 0] > 0).all()
+
+
+def test_reconhece_a_mao_inclinada_mesmo_treinando_so_com_ela_em_pe():
+    sorteio = np.random.default_rng(3)
+    # mãos parecidas entre si, como U e V: a inclinação muda mais do que a troca de letra
+    formas = sorteio.normal(0, 1, 63) + sorteio.normal(0, 0.2, (8, 63))
+    entradas = np.repeat(formas, 20, axis=0) + sorteio.normal(0, 0.03, (160, 63))
+    rotulos = np.repeat(np.arange(8), 20)
+
+    rede = treinar_rede(entradas, rotulos, 8, epocas=60)
+
+    for graus in (-30.0, 30.0):
+        respostas = probabilidades(rede, girar(torch.as_tensor(formas).float(), torch.full((8,), graus)))
+        assert (respostas[range(8), range(8)] >= 0.8).all()
+
+
 def test_treino_completo_com_duas_pessoas(tmp_path):
     for pessoa in ("P01", "P02"):
         salvar_coleta(tmp_path / "amostras", pessoa, ["nenhum", "B", "A"])
@@ -101,6 +148,7 @@ def test_treino_completo_com_duas_pessoas(tmp_path):
     assert (metadados["avaliacao"], metadados["pessoas"], metadados["aviso"]) == ("por pessoa", 2, None)
     assert metadados["media"] > 0.9
     assert "Avaliação por pessoa" in texto
+    assert "## Mão inclinada" in texto
 
     amostras = carregar(tmp_path / "amostras").amostras
     respostas = rodar_onnx(saida / "letras.onnx", [a.entrada for a in amostras])
@@ -137,6 +185,7 @@ def test_sem_como_avaliar_ainda_exporta_o_modelo(tmp_path):
 
     assert (metadados["avaliacao"], metadados["media"]) == ("sem dados", None)
     assert "Não deu para avaliar" in texto
+    assert "Mão inclinada" not in texto
     assert (saida / "letras.onnx").exists()
 
 

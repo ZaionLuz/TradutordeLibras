@@ -223,3 +223,27 @@ def relatorio(resultado, conjunto, classes, limiar, epocas, data):
             "modelos, cada um testado no que não viu.",
         ]
     return "\n".join(linhas) + "\n"
+
+
+def tabela_de_inclinacao(classes, certas, respostas, limiar):
+    """`respostas`: ângulo -> probabilidades das mãos de teste giradas até ele."""
+    linhas = [
+        "",
+        "## Mão inclinada",
+        "",
+        "As mesmas mãos de teste, giradas até cada ângulo: 0° é a mão em pé, e os valores positivos "
+        f"inclinam para o lado do polegar. Só conta o acerto com confiança de {_virgula(limiar)} ou mais.",
+        "",
+        "| letra | " + " | ".join(f"{graus}°" for graus in respostas) + " |",
+        "|---" * (len(respostas) + 1) + "|",
+    ]
+    valores = []
+    for k, letra in enumerate(classes):
+        if not (da_letra := certas == k).any():
+            continue
+        valores.append(
+            [((p.argmax(axis=1) == k) & (p.max(axis=1) >= limiar))[da_letra].mean() for p in respostas.values()]
+        )
+        linhas.append(f"| {letra} | " + " | ".join(_porcento(v) for v in valores[-1]) + " |")
+    linhas.append("| média | " + " | ".join(_porcento(v) for v in np.mean(valores, axis=0)) + " |")
+    return "\n".join(linhas) + "\n"

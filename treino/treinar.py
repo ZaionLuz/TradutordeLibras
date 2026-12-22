@@ -14,7 +14,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from avaliar import aviso_do_modelo, montar_dobras, relatorio, resumir
+from avaliar import aviso_do_modelo, montar_dobras, relatorio, resumir, tabela_de_inclinacao
 from dados import CLASSES, PESSOA_NAO_INFORMADA, ArquivoInvalido, carregar
 from normalizar import VERSAO_DA_NORMALIZACAO
 
@@ -25,6 +25,9 @@ LOTE = 64
 TAXA_DE_APRENDIZADO = 1e-3
 LIMIAR = 0.8  # com confiança menor, o app vai mostrar "não reconhecido"
 SEMENTE = 0
+# cada mão é girada ao acaso, até isto para cada lado: ninguém segura a mão sempre no mesmo ângulo
+INCLINACAO_NO_TREINO = 30
+INCLINACOES_DO_TESTE = (-20, 0, 20, 40)
 
 
 def criar_rede(quantas_classes):
@@ -40,6 +43,22 @@ def criar_rede(quantas_classes):
     )
 
 
+def girar(entradas, graus):
+    """Gira cada mão em torno do pulso, no plano da imagem. `graus` tem um valor por mão."""
+    x, y, z = entradas.reshape(-1, 21, 3).unbind(-1)
+    angulo = torch.deg2rad(graus)[:, None]
+    seno, cosseno = angulo.sin(), angulo.cos()
+    return torch.stack([x * cosseno - y * seno, x * seno + y * cosseno, z], dim=-1).flatten(1)
+
+
+def inclinar(entradas, graus):
+    """Gira cada mão até ficar nesse ângulo: 0 é em pé, e positivo é para o lado do polegar."""
+    entradas = torch.as_tensor(np.asarray(entradas), dtype=torch.float32)
+    # do pulso, que é a origem, à base do dedo médio (ponto 9)
+    atual = torch.rad2deg(torch.atan2(entradas[:, 27], -entradas[:, 28]))
+    return girar(entradas, graus - atual)
+
+
 def treinar_rede(entradas, rotulos, quantas_classes, epocas=EPOCAS):
     torch.manual_seed(SEMENTE)
     rede = criar_rede(quantas_classes)
@@ -49,8 +68,9 @@ def treinar_rede(entradas, rotulos, quantas_classes, epocas=EPOCAS):
     rede.train()
     for _ in range(epocas):
         for lote in torch.randperm(len(entradas)).split(LOTE):
+            graus = (2 * torch.rand(len(lote)) - 1) * INCLINACAO_NO_TREINO
             otimizador.zero_grad()
-            nn.functional.cross_entropy(rede(entradas[lote]), rotulos[lote]).backward()
+            nn.functional.cross_entropy(rede(girar(entradas[lote], graus)), rotulos[lote]).backward()
             otimizador.step()
     return rede.eval()
 
@@ -99,11 +119,14 @@ def main(argumentos=None):
 
     tipo, dobras = montar_dobras(amostras)
     testadas, respostas = [], [np.empty((0, len(classes)))]
+    inclinadas = {graus: [] for graus in INCLINACOES_DO_TESTE}
     for dobra in dobras:
         print(f"Avaliando sem {dobra.nome}...")
         rede = treinar_rede(entradas[dobra.treino], rotulos[dobra.treino], len(classes), args.epocas)
         testadas += dobra.teste
         respostas.append(probabilidades(rede, entradas[dobra.teste]))
+        for graus, lista in inclinadas.items():
+            lista.append(probabilidades(rede, inclinar(entradas[dobra.teste], graus)))
     resultado = resumir(amostras, classes, tipo, testadas, np.concatenate(respostas))
 
     print("Treinando o modelo final com todas as amostras...")
@@ -128,6 +151,9 @@ def main(argumentos=None):
     texto_dos_metadados = json.dumps(metadados, ensure_ascii=False, indent=2) + "\n"
     (args.saida / "letras.json").write_text(texto_dos_metadados, encoding="utf-8")
     texto = relatorio(resultado, conjunto, classes, args.limiar, args.epocas, hoje)
+    if dobras:
+        por_angulo = {graus: np.concatenate(lista) for graus, lista in inclinadas.items()}
+        texto += tabela_de_inclinacao(classes, rotulos[testadas], por_angulo, args.limiar)
     (args.saida / "relatorio.md").write_text(texto, encoding="utf-8")
 
     if metadados["aviso"]:

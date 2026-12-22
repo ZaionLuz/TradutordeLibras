@@ -59,4 +59,4 @@ Fora da versão 1: frases, gramática, expressão facial, login, backend e app m
 
 ## Resultados
 
-Só há os do modelo provisório ([detalhes](docs/resultados-provisorios.md)): média de 94,5% nas 13 letras, de 54,7% (O) a 100% (L e V). É um número **otimista**: treino e teste vêm das mesmas sequências de fotos de um conjunto público, e ele não diz como o modelo se sai com a sua mão.
+Só há os do modelo provisório ([detalhes](docs/resultados-provisorios.md)): média de 95,4% nas 13 letras, de 73,4% (O) a 100% (S). É um número **otimista**: treino e teste vêm das mesmas sequências de fotos de um conjunto público, e ele não diz como o modelo se sai com a sua mão.

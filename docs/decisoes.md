@@ -20,7 +20,7 @@ Os 21 pontos viram 63 números, nesta ordem (`app/src/modelo/normalizar.ts` e `t
 3. Se for a mão esquerda, inverter o sinal de `x` (espelhar).
 4. Dividir pela escala da mão: a distância do pulso à base do dedo médio (ponto 9). Se for zero, divide por 1.
 
-A rotação não é corrigida: a orientação da mão ajuda a diferenciar letras.
+A rotação não é corrigida: a orientação da mão ajuda a diferenciar letras. Para o modelo aceitar a mão um pouco inclinada, o treino gira as amostras (abaixo).
 
 Os casos de `fixtures/normalizacao.json` rodam nas duas linguagens, e um teste em Python ainda compara as duas em mãos sorteadas. Se a conta mudar, aumente `VERSAO_DA_NORMALIZACAO` nos dois arquivos e nos casos: um modelo treinado só vale para a mesma versão.
 
@@ -32,6 +32,7 @@ As amostras são coletadas pelo próprio app ([coleta.md](coleta.md)). Enquanto 
 
 - Rede pequena: 63 números → 128 → 64 → uma saída por classe, com ReLU e dropout de 20%. O softmax vai dentro do arquivo ONNX.
 - Épocas (100), taxa de aprendizado (0,001) e limiar de confiança (0,8) são fixos, escolhidos antes de ver qualquer resultado. Sem parada antecipada não é preciso separar um conjunto de validação, e nada é ajustado olhando o teste.
+- A cada época, cada mão é girada ao acaso em torno do pulso, até 30° para cada lado. O valor foi escolhido antes de ver o resultado, como uma inclinação confortável do pulso. O relatório mostra o acerto com as mãos de teste em quatro inclinações.
 - **Com 2 pessoas ou mais**, uma fica de fora por vez: o modelo aprende com as outras e é testado nela. Com exatamente 2, cada modelo aprende com uma pessoa só, então espere números baixos.
 - **Com 1 pessoa**, uma gravação de cada letra fica de fora por vez. Nunca se separa por amostra, porque as de uma mesma gravação são quase iguais. Isso não mede se funciona com outras pessoas, e o relatório avisa.
 - **Com um conjunto público**, que não diz quem aparece nas fotos, as fotos de cada letra são divididas em 5 blocos seguidos, e um bloco de cada letra fica de fora por vez. O relatório diz "Pessoas: não informado", e o modelo leva um aviso que aparece na tela do app.
