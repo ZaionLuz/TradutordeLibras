@@ -18,9 +18,22 @@ A rede recebe os 21 pontos, não os pixels. Assim ela fica pequena, tende a prec
 
 ## Métricas do MediaPipe
 
-O pacote `@mediapipe/tasks-vision` 1.5.0 contém o endereço `odml.pa.googleapis.com/v1/log`. Relatos de outros desenvolvedores indicam envio de dados de uso e desempenho, sem imagem nem pontos.
+O pacote `@mediapipe/tasks-vision` 1.5.0 tenta enviar métricas para `odml.pa.googleapis.com/v1/log` e não tem opção para desligar isso. Relatos de outros desenvolvedores indicam dados de uso e desempenho, sem imagem nem pontos; não inspecionamos o conteúdo.
 
-Plano para a etapa 1: servir o WASM e o modelo `.task` pelo próprio app, bloquear conexões externas com Content Security Policy (`connect-src`) e confirmar na aba Network que nada sai. **Ainda não testado.**
+A versão 0.10.35 não contém esse endereço. Escolhemos ficar na 1.5.0, a mais nova, e bloquear o envio:
+
+- o WebAssembly e o modelo `.task` são servidos pelo próprio app;
+- uma Content Security Policy com `connect-src 'self'` impede conexões externas (`app/csp.ts`).
+
+**Testado em 21/12/2026**, na versão de build, com uma imagem falsa no lugar da webcam: cerca de 68 segundos depois de o detector ser criado, o envio foi tentado e o navegador bloqueou. Os pedidos atendidos foram só para o próprio app.
+
+Efeito esperado: aparecem dois erros de CSP no console do navegador. Eles são o bloqueio funcionando.
+
+Se atualizar o MediaPipe, repita o teste: deixe a câmera ligada por mais de um minuto e confira o console e a aba Network.
+
+## Lado da mão
+
+A documentação diz que o lado informado (direita ou esquerda) é o da pessoa quando o detector recebe a imagem **sem** espelhar. O app espelha só a exibição. Isso precisa ser confirmado com a webcam antes da etapa 2, porque a normalização espelha a mão esquerda.
 
 ## Voz
 

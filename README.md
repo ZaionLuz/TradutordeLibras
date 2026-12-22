@@ -6,7 +6,9 @@ Este projeto **não é um tradutor de Libras**. Libras é uma língua com gramá
 
 ## Situação
 
-Etapa 0 concluída: repositório e estrutura de pastas. Ainda não existe aplicativo nem modelo treinado.
+O aplicativo liga a webcam e mostra os pontos da mão. Ele **ainda não reconhece letras**: não há modelo de classificação treinado.
+
+Para rodar, veja [app/README.md](app/README.md).
 
 ## Versão 1
 
@@ -47,7 +49,7 @@ Fora da versão 1: frases, gramática, expressão facial, login, backend e app m
 ## Etapas
 
 - [x] 0. Repositório, estrutura de pastas e README inicial
-- [ ] 1. Webcam e pontos da mão na tela
+- [ ] 1. Webcam e pontos da mão na tela (pronta, falta testar com uma mão de verdade)
 - [ ] 2. Tela de coleta e exportação
 - [ ] 3. Treino, com acurácia por letra e matriz de confusão
 - [ ] 4. Modelo rodando ao vivo no navegador
