@@ -60,6 +60,7 @@ export default function Reconhecimento({ visivel, cameraPronta, aoQuadroRef }: P
   }, [reconhecendo, modelo, aoQuadroRef])
 
   const reconhecida = reconhecendo && leitura.tipo === 'letra' ? leitura : null
+  const andamento = reconhecida ? progresso(montagem, reconhecida.letra) : 0
 
   function cartao() {
     if (erro) {
@@ -91,11 +92,9 @@ export default function Reconhecimento({ visivel, cameraPronta, aoQuadroRef }: P
             {reconhecida ? (
               <>
                 <p className="estado">Confiança: {Math.floor(reconhecida.confianca * 100)}%</p>
-                <progress value={progresso(montagem)} aria-label="Tempo até a letra entrar no texto" />
+                <progress value={andamento} aria-label="Tempo até a letra entrar no texto" />
                 {/* a legenda separa a barra (tempo) da confiança */}
-                <p className="dica">
-                  {progresso(montagem) < 1 ? 'Segure para escrever.' : 'Letra escrita.'}
-                </p>
+                <p className="dica">{andamento < 1 ? 'Segure para escrever.' : 'Letra escrita.'}</p>
               </>
             ) : (
               <p className="estado">

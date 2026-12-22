@@ -21,8 +21,8 @@ function simular() {
     get texto() {
       return montagem.texto
     },
-    get progresso() {
-      return progresso(montagem)
+    progresso(letra: Classe) {
+      return progresso(montagem, letra)
     },
   }
   return filme
@@ -91,9 +91,14 @@ describe('montar palavras', () => {
 
   it('informa quanto falta para a letra entrar', () => {
     const filme = simular()
-    expect(filme.progresso).toBe(0)
-    expect(filme.ver('A', 550).progresso).toBe(0.5)
-    expect(filme.ver('A', 800).progresso).toBe(1)
-    expect(filme.ver(null, 400).progresso).toBe(0)
+    expect(filme.progresso('A')).toBe(0)
+    expect(filme.ver('A', 550).progresso('A')).toBe(0.5)
+    expect(filme.ver('A', 800).progresso('A')).toBe(1)
+    expect(filme.ver(null, 400).progresso('A')).toBe(0)
+  })
+
+  // indo direto de um sinal para outro, a candidata ainda é a anterior por 0,3 s
+  it('não diz que escreveu a letra nova enquanto ainda conta a anterior', () => {
+    expect(simular().ver('A', 1100).ver('B', 100).progresso('B')).toBe(0)
   })
 })

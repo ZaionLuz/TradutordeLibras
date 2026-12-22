@@ -78,8 +78,9 @@ function ler(montagem: Montagem, letra: Classe | null, agora: number): Montagem 
   return { texto, candidata, estavelMs, foraMs, jaEntrou, ultimaLeitura: agora }
 }
 
-/** De 0 a 1: quanto falta para a candidata ser escrita. */
-export function progresso({ candidata, estavelMs, jaEntrou }: Montagem): number {
-  if (candidata === null) return 0
+/** De 0 a 1: quanto falta para `letra` ser escrita. */
+export function progresso({ candidata, estavelMs, jaEntrou }: Montagem, letra: Classe): number {
+  // indo direto para outra letra, a candidata ainda é a anterior por um instante
+  if (candidata !== letra) return 0
   return jaEntrou ? 1 : estavelMs / TEMPO_PARA_ENTRAR_MS
 }
