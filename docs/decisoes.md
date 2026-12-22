@@ -79,7 +79,7 @@ A documentação diz que o lado informado (direita ou esquerda) é o da pessoa q
 
 - A letra entra depois de **1 segundo** sendo reconhecida. Falhas de menos de 0,3 s não zeram a contagem.
 - Para repetir uma letra (como o RR de "carro"), é preciso desfazer o sinal por 0,3 s.
-- Cada leitura vale no máximo 0,25 s: uma página travada não escreve sozinha. Com poucos quadros, a letra demora mais: a cerca de 1 por segundo (painel do navegador oculto, 22/12/2026), levou de 4,5 a 6 s; no Edge, a 45 a 60, cerca de 1,1 s.
+- Cada leitura vale no máximo 0,25 s: uma página travada não escreve sozinha. Com poucos quadros, a letra demora mais: a cerca de 1 por segundo (painel do navegador oculto, 22/12/2026), levou de 4,5 a 6 s; no Edge, a 39 a 50, cerca de 1,1 s.
 - "Nenhum sinal" e "não reconhecido" nunca entram. Desligar a câmera mantém o texto.
 
 ## Voz

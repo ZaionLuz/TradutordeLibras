@@ -76,7 +76,9 @@ O modelo exportado é treinado com todas as amostras. Os números acima vêm de 
 
 Em 22/12/2026, com o modelo carregado, a webcam foi trocada por um canvas com fotos do próprio conjunto, lidas pelo detector real. Para cada letra foi usada a foto do meio, na ordem da numeração. Como o modelo treinou com essas fotos, isto testa o caminho, **não a precisão**.
 
-### No Edge sem janela, a 45 a 60 quadros por segundo
+### No Edge sem janela
+
+O detector analisou de 39 a 50 quadros por segundo nas letras (25 na primeira, A; 18 na foto de M).
 
 | foto mostrada | o que a tela disse |
 |---|---|
@@ -90,7 +92,7 @@ A página rodava a cerca de 1 quadro por segundo. O que foi diferente:
 
 - a foto de O (`O414`) e a de M (`M722`) saíram como “Nenhuma mão na imagem”;
 - as letras levaram de 4,5 a 6 s para entrar (medido em I, L, R, S, U e V), porque cada leitura vale no máximo 0,25 s;
-- numa rodada logo depois de recarregar a página, as fotos de A, B, C, D, E, I e L também saíram como “Nenhuma mão na imagem”; repetidas em seguida, saíram certas. A causa não foi identificada, e isso não aconteceu no Edge.
+- numa rodada logo depois de recarregar a página, as fotos de A, B, C, D, E, I e L também saíram como “Nenhuma mão na imagem”; repetidas em seguida, saíram certas. A causa não foi identificada, e não aconteceu na única rodada feita no Edge.
 
 Também foram mostradas a primeira foto de M e a de N em que o detector acha a mão analisando a foto parada: `M26` saiu como “Nenhuma mão na imagem”, e `N19`, como **E**, com 98%.
 
