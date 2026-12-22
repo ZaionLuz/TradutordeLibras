@@ -84,7 +84,7 @@ A documentação diz que o lado informado (direita ou esquerda) é o da pessoa q
 
 Algumas vozes da Web Speech API são processadas em servidor, e a CSP do app não alcança esse envio. Por isso o app usa só vozes locais (`localService`) em pt-BR; sem nenhuma, o botão fica desativado e a tela explica. O texto vai em minúsculas, para não ser soletrado.
 
-Em 22/12/2026, neste computador, o navegador ofereceu duas vozes locais (Microsoft Daniel e Maria). O teste conferiu o texto e a voz entregues ao navegador, não o som.
+Em 22/12/2026, no Edge deste computador, as duas vozes locais (Microsoft Daniel e Maria) começaram e terminaram a fala num teste com volume zero: o som em si ninguém ouviu. Num navegador baseado em Electron, o motor respondia que terminou sem ter começado; nesse caso o app não avisa.
 
 ## Visual e acessibilidade
 
@@ -92,4 +92,5 @@ Em 22/12/2026, neste computador, o navegador ofereceu duas vozes locais (Microso
 - Letras em Bahnschrift, que vem no Windows: nenhuma fonte é baixada.
 - O quadro do alfabeto mostra o que a versão 1 cobre (tracejadas: letras com movimento), o que o modelo aprendeu e a letra reconhecida.
 - Tudo funciona pelo teclado, e nada depende só de som ou só de cor.
+- Botões que se desativam ao serem usados (Espaço, Apagar, Gravar) usam `aria-disabled` em vez de `disabled`, que jogaria o foco do teclado para fora deles.
 - A leitura muda o tempo todo, então o leitor de tela não a anuncia: anuncia o texto escrito.
