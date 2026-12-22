@@ -4,6 +4,8 @@ dist/
 coverage/
 *.tsbuildinfo
 npm-debug.log*
+# copiado de node_modules antes de rodar (scripts/copiar-wasm.mjs)
+app/public/wasm/
 
 # Python
 .venv/

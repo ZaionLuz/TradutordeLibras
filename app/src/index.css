@@ -1,0 +1,60 @@
+:root {
+  color-scheme: dark;
+  --fundo: #14070f;
+  --texto: #f6eef2;
+  --destaque: #53003a;
+  --borda: #c9a6bb;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--borda);
+  border-radius: 0.5rem;
+  background: var(--destaque);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* a imagem e os pontos são espelhados juntos, como num espelho */
+.camera {
+  position: relative;
+  margin-top: 1rem;
+  transform: scaleX(-1);
+}
+
+.camera video,
+.camera canvas {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+.camera canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
