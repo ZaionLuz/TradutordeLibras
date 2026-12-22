@@ -4,13 +4,16 @@ import { mensagemDeErro } from '../camera/erros.ts'
 import { desenharMaos } from './desenhar.ts'
 import { quadroDoResultado, type Lado, type Quadro } from './quadro.ts'
 
-/** Tudo vem do próprio app (public/), nada de CDN. */
-async function criarDetector() {
+/**
+ * Tudo vem do próprio app (public/), nada de CDN.
+ * `IMAGE` analisa cada foto sozinha; `VIDEO` acompanha a mão de um quadro para o outro.
+ */
+export async function criarDetector(runningMode: 'VIDEO' | 'IMAGE' = 'VIDEO') {
   const arquivos = await FilesetResolver.forVisionTasks('/wasm')
   const criar = (delegate: 'GPU' | 'CPU') =>
     HandLandmarker.createFromOptions(arquivos, {
       baseOptions: { modelAssetPath: '/models/hand_landmarker.task', delegate },
-      runningMode: 'VIDEO',
+      runningMode,
       numHands: 1,
     })
   // alguns computadores não conseguem usar a placa de vídeo
