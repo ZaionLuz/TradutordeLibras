@@ -45,22 +45,26 @@ export default function App() {
 
   return (
     <main>
-      <h1>Alfabeto manual de Libras</h1>
-      <p>A imagem da câmera é processada neste navegador. Ela não é enviada nem gravada.</p>
-
-      <nav className="botoes" aria-label="Telas">
-        {aba('reconhecer', 'Reconhecer')}
-        {aba('coleta', 'Coletar amostras')}
-      </nav>
+      <header>
+        <div>
+          <h1>Alfabeto manual de Libras</h1>
+          <p>A imagem da câmera é processada neste navegador. Ela não é enviada nem gravada.</p>
+        </div>
+        <nav className="botoes" aria-label="Telas">
+          {aba('reconhecer', 'Reconhecer')}
+          {aba('coleta', 'Coletar amostras')}
+        </nav>
+      </header>
 
       <div className="conteudo">
         <div>
-          <button type="button" onClick={alternarCamera}>
+          <button type="button" className={ligada ? undefined : 'principal'} onClick={alternarCamera}>
             {ligada ? 'Desligar câmera' : 'Ligar câmera'}
           </button>
 
           <p role="status">{situacao}</p>
 
+          {!ligada && <p className="espera">Mostre a mão inteira para a câmera, de frente e com boa luz.</p>}
           <div className="camera" hidden={!ligada}>
             <video ref={videoRef} muted playsInline aria-label="Imagem da sua câmera" />
             <canvas ref={telaRef} aria-hidden="true" />

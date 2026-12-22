@@ -1,14 +1,13 @@
 import { useEffect, useReducer, useState, type RefObject } from 'react'
-import { CLASSES, SEM_SINAL } from '../coleta/gravacao.ts'
 import type { Quadro } from '../maos/quadro.ts'
 import { carregarModelo, type Modelo } from '../modelo/carregar.ts'
 import type { Leitura } from '../modelo/interpretar.ts'
 import { criarReconhecedor } from '../modelo/reconhecedor.ts'
 import { montar, MONTAGEM_VAZIA, progresso } from '../texto/montagem.ts'
 import { useVoz } from '../voz/useVoz.ts'
+import Alfabeto from './Alfabeto.tsx'
 
 const SEM_MAO: Leitura = { tipo: 'sem-mao' }
-const TOTAL_DE_LETRAS = CLASSES.length - 1 // a última classe é "nenhum sinal"
 
 const AVISOS = {
   'sem-mao': 'Nenhuma mão na imagem',
@@ -60,37 +59,52 @@ export default function Reconhecimento({ visivel, cameraPronta, aoQuadroRef }: P
     }
   }, [reconhecendo, modelo, aoQuadroRef])
 
-  function reconhecido() {
-    if (erro) return <p role="alert">{erro}</p>
+  const reconhecida = reconhecendo && leitura.tipo === 'letra' ? leitura : null
+
+  function cartao() {
+    if (erro) {
+      return (
+        <p role="alert" className="ressalva">
+          {erro}
+        </p>
+      )
+    }
     if (modelo === undefined) return <p>Carregando o modelo…</p>
     if (modelo === null) {
       return (
-        <p>
+        <p className="ressalva">
           Ainda não há um modelo treinado, então o app mostra só os pontos da mão. Para treinar, grave
           amostras em “Coletar amostras” e siga o arquivo treino/README.md.
         </p>
       )
     }
-    const letras = modelo.classes.filter((classe) => classe !== SEM_SINAL)
+    const duvida = reconhecendo && leitura.tipo === 'nao-reconhecido'
     return (
       <>
         {modelo.aviso && <p className="ressalva">Atenção: {modelo.aviso}</p>}
-        {letras.length < TOTAL_DE_LETRAS && (
-          <p className="ressalva">Este modelo conhece só estas letras: {letras.join(', ')}.</p>
-        )}
         {/* sem aria-live: a leitura muda o tempo todo e atrapalharia o leitor de tela */}
         <div className="leitura">
-          {!reconhecendo ? (
-            <p>Ligue a câmera para reconhecer.</p>
-          ) : leitura.tipo === 'letra' ? (
-            <>
-              <p className="letra">{leitura.letra}</p>
-              <p>Confiança: {Math.floor(leitura.confianca * 100)}%</p>
-              <progress value={progresso(montagem)} aria-label="Tempo até a letra entrar no texto" />
-            </>
-          ) : (
-            <p className="sem-letra">{AVISOS[leitura.tipo]}</p>
-          )}
+          <p className="ficha" data-acesa={reconhecida !== null} aria-hidden={!reconhecida}>
+            {reconhecida ? reconhecida.letra : duvida ? '?' : ''}
+          </p>
+          <div className="detalhes">
+            {reconhecida ? (
+              <>
+                <p className="estado">Confiança: {Math.floor(reconhecida.confianca * 100)}%</p>
+                <progress value={progresso(montagem)} aria-label="Tempo até a letra entrar no texto" />
+                {/* a legenda separa a barra (tempo) da confiança */}
+                <p className="dica">
+                  {progresso(montagem) < 1 ? 'Segure para escrever.' : 'Letra escrita.'}
+                </p>
+              </>
+            ) : (
+              <p className="estado">
+                {!reconhecendo || leitura.tipo === 'letra'
+                  ? 'Ligue a câmera para reconhecer.'
+                  : AVISOS[leitura.tipo]}
+              </p>
+            )}
+          </div>
         </div>
       </>
     )
@@ -98,8 +112,10 @@ export default function Reconhecimento({ visivel, cameraPronta, aoQuadroRef }: P
 
   return (
     <section className="reconhecimento" aria-labelledby="titulo-reconhecimento" hidden={!visivel}>
-      <h2 id="titulo-reconhecimento">Reconhecer</h2>
-      {reconhecido()}
+      <h2 id="titulo-reconhecimento" className="so-para-leitor">
+        Reconhecer
+      </h2>
+      {cartao()}
 
       <h3>Texto</h3>
       <p className="texto">
@@ -111,7 +127,12 @@ export default function Reconhecimento({ visivel, cameraPronta, aoQuadroRef }: P
         {texto.endsWith(' ') ? 'Espaço' : texto.split(' ').at(-1)}
       </p>
       <div className="botoes">
-        <button type="button" onClick={() => voz.falar(texto)} disabled={!voz.nome || !texto.trim()}>
+        <button
+          type="button"
+          className="principal"
+          onClick={() => voz.falar(texto)}
+          disabled={!voz.nome || !texto.trim()}
+        >
           Falar
         </button>
         <button
@@ -137,6 +158,8 @@ export default function Reconhecimento({ visivel, cameraPronta, aoQuadroRef }: P
           ? `Voz: ${voz.nome}, instalada neste computador.`
           : 'Não há voz em português do Brasil instalada neste computador, então “Falar” fica desativado. No Windows, as vozes são instaladas em Configurações > Hora e idioma > Fala.'}
       </p>
+
+      <Alfabeto atual={reconhecida?.letra ?? null} conhecidas={modelo?.classes ?? null} />
     </section>
   )
 }

@@ -1,13 +1,20 @@
 :root {
   color-scheme: dark;
-  --fundo: #14070f;
-  --texto: #f6eef2;
-  --destaque: #53003a;
-  --borda: #c9a6bb;
-  font-family: system-ui, sans-serif;
+  /* o vinho é a cor principal; o âmbar só marca progresso, foco e avisos */
+  --vinho: #53003a;
+  --vinho-escuro: #2c001f;
+  --papel: #f7f3f5;
+  --cinza: #cdbfc8;
+  --apagado: #a8929f;
+  --ambar: #ffc233;
+  /* a DIN que vem no Windows: letras limpas, sem baixar fonte */
+  --fonte-letras: Bahnschrift, 'DIN Alternate', 'Roboto Condensed', 'Arial Narrow', system-ui,
+    sans-serif;
+  --fonte-texto: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--fonte-texto);
   line-height: 1.5;
-  background: var(--fundo);
-  color: var(--texto);
+  background: var(--vinho);
+  color: var(--papel);
 }
 
 body {
@@ -15,22 +22,62 @@ body {
 }
 
 main {
-  max-width: 68rem;
+  max-width: 70rem;
   margin: 0 auto;
-  padding: 1.5rem 1rem;
+  padding: 1.5rem 1rem 3rem;
 }
 
 [hidden] {
   display: none !important;
 }
 
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+header p {
+  margin: 0.25rem 0 0;
+  color: var(--cinza);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-letras);
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: 2.25rem;
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin: 0 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.conteudo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 2.5rem;
+  align-items: start;
+}
+
 /* em telas largas, a câmera fica ao lado da leitura ou dos controles da coleta */
 @media (min-width: 60rem) {
   .conteudo {
-    display: grid;
-    grid-template-columns: minmax(0, 40rem) minmax(20rem, 1fr);
-    gap: 2rem;
-    align-items: start;
+    grid-template-columns: minmax(0, 40rem) minmax(22rem, 1fr);
   }
 
   .conteudo > div {
@@ -39,181 +86,55 @@ main {
   }
 }
 
-.leitura {
-  background: var(--destaque);
-  border: 2px solid var(--borda);
-  border-radius: 0.5rem;
-  min-height: 9rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-  padding: 0.5rem 1rem;
-}
-
-.leitura p {
-  margin: 0;
-}
-
-.letra {
-  font-size: 5rem;
-  font-weight: 800;
-  line-height: 1.1;
-}
-
-.sem-letra {
-  font-size: 1.5rem;
-  font-weight: 700;
-}
-
-.ressalva {
-  border-left: 4px solid #ffd400;
-  padding-left: 0.75rem;
-}
-
-.leitura progress {
-  width: min(100%, 14rem);
-  margin: 0.5rem auto 0;
-  accent-color: var(--texto);
-}
-
-.texto {
-  min-height: 3.5rem;
-  border: 2px solid var(--borda);
-  border-radius: 0.5rem;
-  padding: 0.5rem 0.75rem;
-  font-size: 2rem;
-  font-weight: 700;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.vazio {
-  font-size: 1rem;
-  font-weight: 400;
-}
-
-/* marca onde a próxima letra entra: sem isso um espaço no fim não aparece */
-.cursor {
-  display: inline-block;
-  width: 0.6em;
-  border-bottom: 3px solid var(--texto);
-  margin-left: 2px;
-}
-
-.so-para-leitor {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-nav {
-  margin-bottom: 1rem;
-}
-
 .botoes {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-button[aria-pressed='true'] {
-  background: var(--texto);
-  color: var(--destaque);
-  font-weight: 700;
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.coleta label {
-  display: block;
-  margin-top: 0.75rem;
-}
-
-.coleta input[type='number'],
-.coleta select {
-  display: block;
-  font: inherit;
-  margin-top: 0.25rem;
-  padding: 0.4rem 0.6rem;
-  border: 2px solid var(--borda);
-  border-radius: 0.5rem;
-  background: var(--fundo);
-  color: var(--texto);
-}
-
-.coleta .caixa {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-}
-
-fieldset {
-  border: 1px solid var(--borda);
-  border-radius: 0.5rem;
-  margin: 0.75rem 0 0;
-}
-
-.dica {
-  margin: 0.25rem 0 0.75rem;
-  font-size: 0.9rem;
-}
-
-.andamento {
-  font-size: 1.3rem;
-  font-weight: 700;
-}
-
-.contagem {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
-  gap: 0.25rem;
-  padding: 0;
-  list-style: none;
-}
-
-.contagem li {
-  border: 1px solid var(--borda);
-  border-radius: 0.25rem;
-  padding: 0.1rem 0.4rem;
-  font-weight: 700;
-}
-
-.contagem li[data-vazia='true'] {
-  border-style: dashed;
-  font-weight: 400;
-}
-
-.confirmacao {
-  margin-top: 0.75rem;
-  border: 2px solid #ffd400;
-  border-radius: 0.5rem;
-  padding: 0 0.75rem 0.75rem;
-}
-
-h1 {
-  font-size: 1.6rem;
-}
-
 button {
   font: inherit;
-  padding: 0.6rem 1.2rem;
-  border: 2px solid var(--borda);
+  padding: 0.5rem 0.9rem;
+  border: 2px solid var(--cinza);
   border-radius: 0.5rem;
-  background: var(--destaque);
-  color: #fff;
+  background: transparent;
+  color: var(--papel);
   cursor: pointer;
 }
 
-button:focus-visible {
-  outline: 3px solid #fff;
+button.principal,
+button[aria-pressed='true'] {
+  background: var(--papel);
+  border-color: var(--papel);
+  color: var(--vinho);
+  font-weight: 700;
+}
+
+button:hover:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--cinza);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ambar);
   outline-offset: 2px;
+}
+
+/* câmera desligada: ocupa o lugar do vídeo */
+.espera {
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  margin: 1rem 0 0;
+  padding: 1rem;
+  text-align: center;
+  color: var(--cinza);
+  background: var(--vinho-escuro);
+  border-radius: 0.75rem;
 }
 
 /* a imagem e os pontos são espelhados juntos, como num espelho */
@@ -227,11 +148,244 @@ button:focus-visible {
 .camera canvas {
   display: block;
   width: 100%;
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
 }
 
 .camera canvas {
   position: absolute;
   inset: 0;
   height: 100%;
+}
+
+.leitura {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.leitura p {
+  margin: 0;
+}
+
+.ficha {
+  flex: none;
+  width: 8.5rem;
+  height: 8.5rem;
+  display: grid;
+  place-items: center;
+  font-family: var(--fonte-letras);
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--cinza);
+  border: 2px dashed var(--cinza);
+  border-radius: 0.75rem;
+}
+
+.ficha[data-acesa='true'] {
+  background: var(--papel);
+  border: 2px solid var(--papel);
+  color: var(--vinho);
+}
+
+.detalhes {
+  flex: 1;
+  min-width: 0;
+}
+
+.estado {
+  font-family: var(--fonte-letras);
+  font-size: 1.35rem;
+}
+
+progress {
+  appearance: none;
+  width: 100%;
+  height: 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--vinho-escuro);
+}
+
+progress::-webkit-progress-bar {
+  background: var(--vinho-escuro);
+}
+
+progress::-webkit-progress-value {
+  background: var(--ambar);
+}
+
+progress::-moz-progress-bar {
+  background: var(--ambar);
+}
+
+/* o texto é escrito sobre uma linha, como num caderno */
+.texto {
+  min-height: 3.75rem;
+  margin: 0 0 0.75rem;
+  border-bottom: 3px solid var(--cinza);
+  font-family: var(--fonte-letras);
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.vazio {
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--cinza);
+}
+
+/* marca onde a próxima letra entra: sem isso um espaço no fim não aparece */
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  margin-left: 2px;
+  border-bottom: 3px solid var(--ambar);
+}
+
+.alfabeto {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 0.35rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alfabeto li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-family: var(--fonte-letras);
+  font-size: 1.25rem;
+  font-weight: 700;
+  background: var(--vinho-escuro);
+  border: 2px solid transparent;
+  border-radius: 0.4rem;
+}
+
+.alfabeto li[data-estado='movimento'] {
+  background: transparent;
+  border: 2px dashed var(--apagado);
+  color: var(--apagado);
+  font-weight: 400;
+}
+
+.alfabeto li[data-estado='desconhecida'] {
+  color: var(--apagado);
+  font-weight: 300;
+}
+
+.alfabeto li[data-estado='atual'] {
+  background: var(--papel);
+  color: var(--vinho);
+  transform: scale(1.15);
+}
+
+/* avisos e ressalvas */
+.ressalva {
+  margin: 0 0 1rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--ambar);
+}
+
+.dica {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.9rem;
+  color: var(--cinza);
+}
+
+.so-para-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.coleta label {
+  display: block;
+  margin-top: 0.75rem;
+}
+
+.coleta input[type='number'],
+.coleta select {
+  display: block;
+  font: inherit;
+  margin-top: 0.25rem;
+  padding: 0.4rem 0.6rem;
+  border: 2px solid var(--cinza);
+  border-radius: 0.5rem;
+  background: var(--vinho-escuro);
+  color: var(--papel);
+}
+
+.coleta .caixa {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.coleta input[type='checkbox'] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--ambar);
+}
+
+fieldset {
+  border: 1px solid var(--cinza);
+  border-radius: 0.5rem;
+  margin: 0.75rem 0 0;
+}
+
+.andamento {
+  font-family: var(--fonte-letras);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.contagem {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  gap: 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.contagem li {
+  padding: 0.1rem 0.5rem;
+  font-weight: 700;
+  background: var(--vinho-escuro);
+  border: 2px solid transparent;
+  border-radius: 0.4rem;
+}
+
+.contagem li[data-vazia='true'] {
+  background: transparent;
+  border: 2px dashed var(--apagado);
+  font-weight: 400;
+}
+
+.confirmacao {
+  margin-top: 0.75rem;
+  border: 2px solid var(--ambar);
+  border-radius: 0.5rem;
+  padding: 0 0.75rem 0.75rem;
+}
+
+/* no alto contraste do Windows os fundos somem: o que está marcado ganha contorno */
+@media (forced-colors: active) {
+  button[aria-pressed='true'],
+  .ficha[data-acesa='true'],
+  .alfabeto li[data-estado='atual'] {
+    outline: 3px solid Highlight;
+  }
 }
