@@ -2,6 +2,7 @@ import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision'
 import { useEffect, useState, type RefObject } from 'react'
 import { mensagemDeErro } from '../camera/erros.ts'
 import { desenharMaos } from './desenhar.ts'
+import { quadroDoResultado, type Lado, type Quadro } from './quadro.ts'
 
 /** Tudo vem do próprio app (public/), nada de CDN. */
 async function criarDetector() {
@@ -16,10 +17,9 @@ async function criarDetector() {
   return criar('GPU').catch(() => criar('CPU'))
 }
 
-export type Lado = 'direita' | 'esquerda'
-
 /**
  * Enquanto `ligada` for true: abre a webcam, procura a mão em cada quadro e desenha os pontos.
+ * Cada quadro analisado é entregue à função guardada em `aoQuadroRef`.
  * Ao desligar, libera a câmera e o detector.
  */
 export function useDetectorDeMaos(
@@ -27,6 +27,7 @@ export function useDetectorDeMaos(
   videoRef: RefObject<HTMLVideoElement | null>,
   telaRef: RefObject<HTMLCanvasElement | null>,
   aoFalhar: (mensagem: string) => void,
+  aoQuadroRef: RefObject<((quadro: Quadro | null) => void) | null>,
 ) {
   const [pronto, setPronto] = useState(false)
   const [mao, setMao] = useState<Lado | null>(null)
@@ -65,9 +66,9 @@ export function useDetectorDeMaos(
           }
           const resultado = detector.detectForVideo(video, performance.now())
           desenharMaos(contexto, resultado.landmarks, HandLandmarker.HAND_CONNECTIONS)
-          // o detector recebe a imagem sem espelhar, então o lado é o da pessoa
-          const lado = resultado.handedness[0]?.[0]?.categoryName
-          setMao(lado ? (lado === 'Left' ? 'esquerda' : 'direita') : null)
+          const quadro = quadroDoResultado(resultado, video.videoWidth, video.videoHeight)
+          setMao(quadro?.mao ?? null)
+          aoQuadroRef.current?.(quadro)
         }
       } catch (erro) {
         falhar(erro)
@@ -104,7 +105,7 @@ export function useDetectorDeMaos(
       setPronto(false)
       setMao(null)
     }
-  }, [ligada, videoRef, telaRef, aoFalhar])
+  }, [ligada, videoRef, telaRef, aoFalhar, aoQuadroRef])
 
   return { pronto, mao }
 }
