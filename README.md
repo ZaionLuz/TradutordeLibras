@@ -6,9 +6,9 @@ Este projeto **não é um tradutor de Libras**. Libras é uma língua com gramá
 
 ## Situação
 
-O aplicativo liga a webcam e mostra os pontos da mão. Ele **ainda não reconhece letras**: não há modelo de classificação treinado.
+O aplicativo liga a webcam, mostra os pontos da mão e coleta amostras. Ele **ainda não reconhece letras**: não há modelo de classificação treinado.
 
-Para rodar, veja [app/README.md](app/README.md).
+Para rodar, veja [app/README.md](app/README.md). Para coletar amostras, [docs/coleta.md](docs/coleta.md).
 
 ## Versão 1
 
@@ -50,7 +50,7 @@ Fora da versão 1: frases, gramática, expressão facial, login, backend e app m
 
 - [x] 0. Repositório, estrutura de pastas e README inicial
 - [x] 1. Webcam e pontos da mão na tela
-- [ ] 2. Tela de coleta e exportação
+- [x] 2. Tela de coleta e exportação
 - [ ] 3. Treino, com acurácia por letra e matriz de confusão
 - [ ] 4. Modelo rodando ao vivo no navegador
 - [ ] 5. Montagem de palavras, voz e visual
