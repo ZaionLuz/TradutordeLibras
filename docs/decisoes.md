@@ -24,6 +24,10 @@ A rotação não é corrigida: a orientação da mão ajuda a diferenciar letras
 
 Os casos de `fixtures/normalizacao.json` rodam nas duas linguagens, e um teste em Python ainda compara as duas em mãos sorteadas. Se a conta mudar, aumente `VERSAO_DA_NORMALIZACAO` nos dois arquivos e nos casos: um modelo treinado só vale para a mesma versão.
 
+## Dados
+
+As amostras são coletadas pelo próprio app ([coleta.md](coleta.md)). Os datasets públicos pesquisados, com as licenças, estão em [datasets.md](datasets.md).
+
 ## Treino e avaliação
 
 - Rede pequena: 63 números → 128 → 64 → uma saída por classe, com ReLU e dropout de 20%. O softmax vai dentro do arquivo ONNX.
