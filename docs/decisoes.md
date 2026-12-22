@@ -24,6 +24,16 @@ A rotação não é corrigida: a orientação da mão ajuda a diferenciar letras
 
 Os casos de `fixtures/normalizacao.json` rodam nas duas linguagens, e um teste em Python ainda compara as duas em mãos sorteadas. Se a conta mudar, aumente `VERSAO_DA_NORMALIZACAO` nos dois arquivos e nos casos: um modelo treinado só vale para a mesma versão.
 
+## Treino e avaliação
+
+- Rede pequena: 63 números → 128 → 64 → uma saída por classe, com ReLU e dropout de 20%. O softmax vai dentro do arquivo ONNX.
+- Épocas (100), taxa de aprendizado (0,001) e limiar de confiança (0,8) são fixos, escolhidos antes de ver qualquer resultado. Sem parada antecipada não é preciso separar um conjunto de validação, e nada é ajustado olhando o teste.
+- **Com 2 pessoas ou mais**, uma fica de fora por vez: o modelo aprende com as outras e é testado nela. Com exatamente 2, cada modelo aprende com uma pessoa só, então espere números baixos.
+- **Com 1 pessoa**, uma gravação de cada letra fica de fora por vez. Nunca se separa por amostra, porque as de uma mesma gravação são quase iguais. Isso não mede se funciona com outras pessoas, e o relatório avisa.
+- Uma letra sem como testar aparece como "não avaliável" e fica fora da média.
+- O modelo exportado é treinado com todas as amostras; os números do relatório vêm dos modelos de teste.
+- ONNX com opset 20 e entrada fixa `[1, 63]`: uma mão por vez.
+
 ## Métricas do MediaPipe
 
 O pacote `@mediapipe/tasks-vision` 1.5.0 tenta enviar métricas para `odml.pa.googleapis.com/v1/log` e não tem opção para desligar isso. Relatos de outros desenvolvedores indicam dados de uso e desempenho, sem imagem nem pontos; não inspecionamos o conteúdo.

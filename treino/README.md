@@ -1,5 +1,39 @@
 # treino
 
-Treino do modelo (Python, PyTorch). Começa na etapa 3.
+Treina o modelo que reconhece as letras a partir dos pontos da mão (Python e PyTorch). Como ele é avaliado está em [docs/decisoes.md](../docs/decisoes.md).
 
-Treino e teste são separados por pessoa: amostras de uma mesma pessoa nunca ficam nos dois lados.
+## Preparar (uma vez)
+
+Os comandos abaixo rodam dentro desta pasta. Use o Python 3.14: o `onnxruntime` 1.32.0 ainda não tem pacote para o 3.15.
+
+```powershell
+py -3.14 -m venv .venv
+```
+
+```powershell
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+## Treinar
+
+Com os arquivos exportados pela tela de coleta em `dados/amostras/`:
+
+```powershell
+.venv\Scripts\python treinar.py
+```
+
+Saem três arquivos em `treino/saida/`, que o git ignora:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `relatorio.md` | Acurácia por letra, matriz de confusão e confiança |
+| `letras.onnx` | O modelo que o app vai usar |
+| `letras.json` | Ordem das classes, versão da normalização e limiar |
+
+## Testar
+
+```powershell
+.venv\Scripts\python -m pytest
+```
+
+Os testes usam mãos inventadas, então não medem a qualidade do reconhecimento. Três deles comparam Python com TypeScript e precisam do Node 22.18 ou mais novo.

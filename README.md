@@ -6,9 +6,9 @@ Este projeto **não é um tradutor de Libras**. Libras é uma língua com gramá
 
 ## Situação
 
-O aplicativo liga a webcam, mostra os pontos da mão e coleta amostras. Ele **ainda não reconhece letras**: não há modelo de classificação treinado.
+O aplicativo liga a webcam, mostra os pontos da mão e coleta amostras. O código de treino está pronto, mas ainda não há amostras de pessoas. O app **ainda não reconhece letras**: não há modelo treinado.
 
-Para rodar, veja [app/README.md](app/README.md). Para coletar amostras, [docs/coleta.md](docs/coleta.md).
+Para rodar, veja [app/README.md](app/README.md). Para coletar amostras, [docs/coleta.md](docs/coleta.md). Para treinar, [treino/README.md](treino/README.md).
 
 ## Versão 1
 
@@ -42,7 +42,7 @@ Fora da versão 1: frases, gramática, expressão facial, login, backend e app m
 |---|---|
 | `app/` | Aplicativo web (Vite, React, TypeScript) |
 | `treino/` | Treino do modelo (Python, PyTorch) |
-| `fixtures/` | Pontos inventados para testar a normalização nas duas linguagens |
+| `fixtures/` | Dados inventados para testar TypeScript e Python com os mesmos casos |
 | `dados/amostras/` | Amostras coletadas (ignoradas pelo git) |
 | `docs/` | Decisões e fontes |
 
@@ -51,7 +51,7 @@ Fora da versão 1: frases, gramática, expressão facial, login, backend e app m
 - [x] 0. Repositório, estrutura de pastas e README inicial
 - [x] 1. Webcam e pontos da mão na tela
 - [x] 2. Tela de coleta e exportação
-- [ ] 3. Treino, com acurácia por letra e matriz de confusão
+- [ ] 3. Treino, com acurácia por letra e matriz de confusão (código pronto; falta treinar com amostras reais)
 - [ ] 4. Modelo rodando ao vivo no navegador
 - [ ] 5. Montagem de palavras, voz e visual
 - [ ] 6. README final com demo, arquitetura, resultados e limitações
