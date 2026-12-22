@@ -42,7 +42,7 @@ Descompacte **fora do repositório**. O que interessa é a pasta que tem uma sub
 Dentro de `app/`, com o caminho dessa pasta:
 
 ```powershell
-node scripts/extrair-pontos.mjs C:\caminho\das\letras
+node scripts/extrair-pontos.mjs "C:\caminho\das\letras"
 ```
 
 Abra <http://localhost:5174/extrair>. A página passa cada foto pelo mesmo detector do app, e o script encerra sozinho. Só os pontos vão para `dados/publico/`, que o git ignora.
@@ -61,7 +61,7 @@ Dentro de `treino/`:
 
 ### O que o número não vai dizer
 
-- As fotos de cada letra, na ordem da numeração, são divididas em 5 blocos seguidos, para que fotos quase iguais não fiquem uma no treino e outra no teste.
+- As fotos de cada letra, na ordem da numeração, são divididas em 5 blocos seguidos. Isso diminui a chance de fotos quase iguais ficarem uma no treino e outra no teste, mas não a elimina: nas bordas dos blocos elas se separam, e ainda falta conferir se a numeração segue a ordem em que foram tiradas.
 - Treino e teste vêm do **mesmo conjunto**: a acurácia não diz como o modelo se sai com a sua mão.
 - Não há a classe "nenhum sinal": uma mão parada, ou uma letra que ele não aprendeu, pode sair como uma das 13.
 

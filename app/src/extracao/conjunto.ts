@@ -28,7 +28,10 @@ export interface Foto {
 
 export type AmostraDeFoto = Quadro & Pick<Foto, 'letra' | 'gravacao'>
 
-/** Fotos de números seguidos são quase iguais, então precisam ficar no mesmo bloco. */
+/**
+ * Blocos seguidos na numeração: se ela segue a ordem em que as fotos foram tiradas, as quase
+ * iguais ficam juntas, menos nas bordas de cada bloco.
+ */
 export function emBlocos(letra: Classe, nomes: string[]): Foto[] {
   const numero = (nome: string) => Number(nome.match(/\d+/)?.[0])
   const emOrdem = [...nomes].sort((a, b) => numero(a) - numero(b))
