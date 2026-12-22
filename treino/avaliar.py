@@ -122,7 +122,7 @@ def _motivo(da_letra, varias_pessoas):
     return "faltam dados"
 
 
-def relatorio(resultado, conjunto, classes, limiar, data):
+def relatorio(resultado, conjunto, classes, limiar, epocas, data):
     amostras = conjunto.amostras
     pessoas = {a.pessoa for a in amostras}
     linhas = [
@@ -134,6 +134,7 @@ def relatorio(resultado, conjunto, classes, limiar, data):
         f"- Amostras: {len(amostras)}",
         f"- Amostras repetidas ignoradas: {conjunto.repetidas}",
         f"- MediaPipe: {', '.join(sorted(conjunto.versoes_do_mediapipe))}",
+        f"- Épocas de treino: {epocas}",
         "",
     ]
     if aviso := aviso_de_uma_pessoa(amostras):
@@ -183,8 +184,8 @@ def relatorio(resultado, conjunto, classes, limiar, data):
         ]
         linhas += [
             "",
-            f"O limiar gravado no modelo é {_virgula(limiar)}, escolhido antes de ver este resultado. "
-            "Se trocar olhando esta tabela, o número fica otimista.",
+            f"Limiar gravado no modelo: {_virgula(limiar)}. Se ele foi escolhido olhando esta tabela, "
+            "o acerto fica otimista.",
             "",
             "O modelo exportado é treinado com todas as amostras. Os números acima vêm de outros "
             "modelos, cada um testado no que não viu.",

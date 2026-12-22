@@ -94,7 +94,7 @@ def test_treino_completo_com_duas_pessoas(tmp_path):
     assert metadados["classes"] == ["A", "B", "nenhum"]  # a ordem das saídas do modelo
     assert metadados["versaoDaNormalizacao"] == 1
     assert metadados["mediapipe"] == ["1.5.0"]
-    assert metadados["limiar"] == 0.8
+    assert (metadados["limiar"], metadados["epocas"]) == (0.8, 60)
     assert (metadados["avaliacao"], metadados["pessoas"], metadados["aviso"]) == ("por pessoa", 2, None)
     assert metadados["media"] > 0.9
     assert "Avaliação por pessoa" in texto

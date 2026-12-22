@@ -110,7 +110,7 @@ def test_resumo_bate_com_a_conta_na_mao():
 def test_relatorio_diz_o_que_nao_foi_avaliado():
     amostras, resultado = exemplo_na_mao()
 
-    texto = relatorio(resultado, Conjunto(amostras, 5, {"1.5.0"}), ["A", "B", "C"], 0.8, "2026-12-22")
+    texto = relatorio(resultado, Conjunto(amostras, 5, {"1.5.0"}), ["A", "B", "C"], 0.8, 100, "2026-12-22")
 
     assert "| A | 75,0% | 4 | 4 | 2 |" in texto
     assert "| C | não avaliável (só 1 pessoa gravou) | 1 | 1 | 1 |" in texto
@@ -118,13 +118,17 @@ def test_relatorio_diz_o_que_nao_foi_avaliado():
     assert "Sem nenhuma amostra: D, E, F, G" in texto
     assert "Amostras repetidas ignoradas: 5" in texto
     assert "uma pessoa só" not in texto
+    assert "- Épocas de treino: 100" in texto
+    # quem rodar de novo com outro --limiar não pode receber uma frase falsa
+    assert "Limiar gravado no modelo: 0,8. Se ele foi escolhido olhando esta tabela" in texto
+    assert "escolhido antes" not in texto
 
 
 def test_relatorio_avisa_quando_so_ha_uma_pessoa():
     amostras = gravacoes("P01", "A", 1) + gravacoes("P01", "B", 1)
     resultado = resumir(amostras, ["A", "B"], "sem dados", [], np.empty((0, 2)))
 
-    texto = relatorio(resultado, Conjunto(amostras, 0, {"1.5.0"}), ["A", "B"], 0.8, "2026-12-22")
+    texto = relatorio(resultado, Conjunto(amostras, 0, {"1.5.0"}), ["A", "B"], 0.8, 100, "2026-12-22")
 
     assert "não prova que funciona com outras pessoas" in texto
     assert "| A | não avaliável (só 1 gravação) | 3 | 1 | 1 |" in texto

@@ -7,7 +7,7 @@
 3. A pessoa lê o consentimento e marca a caixa.
 4. Ligue a câmera, escolha a letra e clique em **Gravar**. Há 3 segundos para posicionar a mão.
 5. Cada gravação guarda até 30 amostras, cerca de 10 por segundo, só enquanto há mão na imagem.
-6. Faça pelo menos 2 gravações de cada letra, variando a posição da mão.
+6. Faça pelo menos 2 gravações de cada letra, variando a posição da mão. Cada pessoa grava **todas** as letras e o "nenhum": se dividirem o alfabeto entre si, cada letra fica com uma pessoa só, não dá para avaliar, e o modelo pode aprender a reconhecer a pessoa em vez da letra.
 7. Clique em **Exportar JSON** e mova o arquivo para `dados/amostras/`.
 8. Para a próxima pessoa, clique em **Nova pessoa**.
 

@@ -116,6 +116,7 @@ def main(argumentos=None):
         "versaoDaNormalizacao": VERSAO_DA_NORMALIZACAO,
         "mediapipe": sorted(conjunto.versoes_do_mediapipe),
         "limiar": args.limiar,
+        "epocas": args.epocas,
         "avaliacao": tipo,
         "media": resultado.media,
         "pessoas": len({a.pessoa for a in amostras}),
@@ -124,7 +125,7 @@ def main(argumentos=None):
     }
     texto_dos_metadados = json.dumps(metadados, ensure_ascii=False, indent=2) + "\n"
     (args.saida / "letras.json").write_text(texto_dos_metadados, encoding="utf-8")
-    texto = relatorio(resultado, conjunto, classes, args.limiar, hoje)
+    texto = relatorio(resultado, conjunto, classes, args.limiar, args.epocas, hoje)
     (args.saida / "relatorio.md").write_text(texto, encoding="utf-8")
 
     if metadados["aviso"]:

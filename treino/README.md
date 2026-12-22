@@ -36,4 +36,4 @@ Saem três arquivos em `treino/saida/`, que o git ignora:
 .venv\Scripts\python -m pytest
 ```
 
-Os testes usam mãos inventadas, então não medem a qualidade do reconhecimento. Três deles comparam Python com TypeScript e precisam do Node 22.18 ou mais novo.
+Os testes usam mãos inventadas, então não medem a qualidade do reconhecimento. Dois deles comparam Python com TypeScript e precisam do Node 22.18 ou mais novo.

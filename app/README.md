@@ -30,6 +30,7 @@ Abra o endereço mostrado (normalmente <http://localhost:5173>) e clique em **Li
 | `src/coleta/Coleta.tsx` | Tela de coleta: consentimento, gravação e exportação |
 | `src/coleta/gravacao.ts` | Regras da gravação e formato do arquivo |
 | `src/coleta/contagem.ts` | Contagem regressiva que pode ser cancelada |
+| `src/modelo/normalizar.ts` | Prepara os pontos para o modelo (mesma conta de `treino/normalizar.py`) |
 | `src/camera/erros.ts` | Mensagens de erro da câmera |
 | `csp.ts` | Regra que bloqueia conexões externas |
 | `scripts/copiar-wasm.mjs` | Copia o WebAssembly do MediaPipe para `public/` |
