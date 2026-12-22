@@ -6,7 +6,7 @@ Este projeto **não é um tradutor de Libras**. Libras é uma língua com gramá
 
 ## Situação
 
-O aplicativo liga a webcam, mostra os pontos da mão e coleta amostras. O código de treino está pronto, mas ainda não há amostras de pessoas. O app **ainda não reconhece letras**: não há modelo treinado.
+O aplicativo liga a webcam, mostra os pontos da mão e coleta amostras. O código de treino e o de reconhecimento ao vivo estão prontos, mas ainda não há amostras de pessoas. Sem modelo treinado, o app **ainda não reconhece letras**.
 
 Para rodar, veja [app/README.md](app/README.md). Para coletar amostras, [docs/coleta.md](docs/coleta.md). Para treinar, [treino/README.md](treino/README.md).
 
@@ -22,7 +22,7 @@ Ficam para a fase 2 as letras com movimento: Ç H J K X Y Z. Por isso a versão 
 
 Fora da versão 1: frases, gramática, expressão facial, login, backend e app mobile.
 
-## Como funciona (planejado)
+## Como funciona
 
 1. O MediaPipe Hand Landmarker encontra 21 pontos na mão.
 2. Os pontos são normalizados (relativos ao pulso, na escala da mão, mão esquerda espelhada).
@@ -52,7 +52,7 @@ Fora da versão 1: frases, gramática, expressão facial, login, backend e app m
 - [x] 1. Webcam e pontos da mão na tela
 - [x] 2. Tela de coleta e exportação
 - [ ] 3. Treino, com acurácia por letra e matriz de confusão (código pronto; falta treinar com amostras reais)
-- [ ] 4. Modelo rodando ao vivo no navegador
+- [ ] 4. Modelo rodando ao vivo no navegador (código pronto; falta um modelo real)
 - [ ] 5. Montagem de palavras, voz e visual
 - [ ] 6. README final com demo, arquitetura, resultados e limitações
 

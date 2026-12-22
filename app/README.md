@@ -1,6 +1,6 @@
 # app
 
-Aplicativo web (Vite, React, TypeScript). Hoje ele liga a webcam, mostra os 21 pontos da mão e coleta amostras (veja [docs/coleta.md](../docs/coleta.md)).
+Aplicativo web (Vite, React, TypeScript). Ele liga a webcam, mostra os 21 pontos da mão, coleta amostras (veja [docs/coleta.md](../docs/coleta.md)) e, quando existe um modelo treinado, mostra a letra reconhecida e a confiança.
 
 ## Como rodar
 
@@ -20,6 +20,10 @@ Abra o endereço mostrado (normalmente <http://localhost:5173>) e clique em **Li
 | `npm run preview` | Serve a versão final, com o bloqueio de rede completo |
 | `npm run lint` | Procura problemas no código |
 
+## Modelo
+
+`npm run dev` e `npm run build` copiam `letras.onnx` e `letras.json` de [`treino/saida/`](../treino/README.md) para `public/modelo/`. Depois de treinar, reinicie o `npm run dev`. Sem modelo, o app avisa na tela e mostra só os pontos.
+
 ## Onde está cada coisa
 
 | Arquivo | Função |
@@ -30,8 +34,14 @@ Abra o endereço mostrado (normalmente <http://localhost:5173>) e clique em **Li
 | `src/coleta/Coleta.tsx` | Tela de coleta: consentimento, gravação e exportação |
 | `src/coleta/gravacao.ts` | Regras da gravação e formato do arquivo |
 | `src/coleta/contagem.ts` | Contagem regressiva que pode ser cancelada |
+| `src/reconhecimento/Reconhecimento.tsx` | Tela de reconhecimento |
+| `src/modelo/carregar.ts` | Carrega o modelo com o onnxruntime-web |
+| `src/modelo/metadados.ts` | Confere se o `letras.json` serve para esta versão do app |
 | `src/modelo/normalizar.ts` | Prepara os pontos para o modelo (mesma conta de `treino/normalizar.py`) |
+| `src/modelo/reconhecedor.ts` | Passa os quadros ao modelo, uma conta por vez |
+| `src/modelo/interpretar.ts` | Decide entre letra, "nenhum sinal" e "não reconhecido" |
 | `src/camera/erros.ts` | Mensagens de erro da câmera |
 | `csp.ts` | Regra que bloqueia conexões externas |
 | `scripts/copiar-wasm.mjs` | Copia o WebAssembly do MediaPipe para `public/` |
-| `public/models/` | Modelo do detector de mãos |
+| `scripts/copiar-modelo.mjs` | Copia o modelo treinado para `public/` |
+| `public/models/` | Modelo do detector de mãos (MediaPipe) |

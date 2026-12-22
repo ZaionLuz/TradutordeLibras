@@ -30,6 +30,8 @@ Saem três arquivos em `treino/saida/`, que o git ignora:
 | `letras.onnx` | O modelo que o app vai usar |
 | `letras.json` | Ordem das classes, versão da normalização e limiar |
 
+Para usar o modelo, reinicie o `npm run dev` na pasta `app/`: ele copia os dois últimos para o app.
+
 ## Testar
 
 ```powershell

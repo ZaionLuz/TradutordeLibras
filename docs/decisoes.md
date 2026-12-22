@@ -38,6 +38,18 @@ As amostras são coletadas pelo próprio app ([coleta.md](coleta.md)). Os datase
 - O modelo exportado é treinado com todas as amostras; os números do relatório vêm dos modelos de teste.
 - ONNX com opset 20 e entrada fixa `[1, 63]`: uma mão por vez.
 
+## Modelo no navegador
+
+- `onnxruntime-web` 1.31.1, só a parte em WebAssembly, com **uma thread**: várias exigiriam cabeçalhos especiais no servidor, e a rede é pequena.
+- O WebAssembly (cerca de 15 MB) é servido pelo próprio app, porque a CSP bloqueia CDN. Ele só é baixado quando existe um modelo.
+- O app recusa um modelo feito com outra normalização, outra versão do MediaPipe, classes desconhecidas ou limiar inválido, e roda o modelo uma vez ao carregar.
+- A letra só aparece com confiança igual ou maior que o limiar. Abaixo disso, a tela diz "Não reconhecido", sem mostrar o palpite.
+- Uma conta por vez: o quadro que chega durante a conta é descartado, e um resultado que chega depois de a mão sumir é ignorado.
+
+**Limitação:** a confiança é a saída da rede, não a chance de acertar. Uma pose que ela nunca viu pode receber confiança alta.
+
+**Testado em 22/12/2026** com um modelo treinado só com pontos inventados, descartado em seguida (não mede reconhecimento): no modo de desenvolvimento, o navegador deu as mesmas probabilidades do Python até a sexta casa; a versão de build carregou o modelo e não atendeu nenhum pedido externo.
+
 ## Métricas do MediaPipe
 
 O pacote `@mediapipe/tasks-vision` 1.5.0 tenta enviar métricas para `odml.pa.googleapis.com/v1/log` e não tem opção para desligar isso. Relatos de outros desenvolvedores indicam dados de uso e desempenho, sem imagem nem pontos; não inspecionamos o conteúdo.
