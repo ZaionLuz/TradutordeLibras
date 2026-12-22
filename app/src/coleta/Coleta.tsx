@@ -90,6 +90,7 @@ export default function Coleta({ visivel, cameraPronta, aoQuadroRef }: Props) {
   }, [exportado])
 
   function comecar() {
+    if (!podeGravar) return
     setAviso('')
     // contagem regressiva, para dar tempo de posicionar a mão
     cancelarContagemRef.current = contagemRegressiva(SEGUNDOS_DE_PREPARO, setContagem, () => {
@@ -100,6 +101,7 @@ export default function Coleta({ visivel, cameraPronta, aoQuadroRef }: Props) {
   }
 
   function apagarUltima() {
+    if (!amostras.length || ocupado) return
     const restantes = apagarUltimaGravacao(amostras)
     setAmostras(restantes)
     setExportado(restantes.length === 0)
@@ -196,7 +198,8 @@ export default function Coleta({ visivel, cameraPronta, aoQuadroRef }: Props) {
       </p>
 
       <div className="botoes">
-        <button type="button" onClick={comecar} disabled={!podeGravar}>
+        {/* aria-disabled: assim o foco do teclado fica aqui, para gravar de novo com Enter */}
+        <button type="button" onClick={comecar} aria-disabled={!podeGravar}>
           Gravar {rotulo(letra)}
         </button>
         {ocupado && (
@@ -228,7 +231,7 @@ export default function Coleta({ visivel, cameraPronta, aoQuadroRef }: Props) {
       </ul>
 
       <div className="botoes">
-        <button type="button" onClick={apagarUltima} disabled={!amostras.length || ocupado}>
+        <button type="button" onClick={apagarUltima} aria-disabled={!amostras.length || ocupado}>
           Apagar última gravação
         </button>
         <button

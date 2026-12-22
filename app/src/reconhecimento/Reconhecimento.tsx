@@ -125,26 +125,28 @@ export default function Reconhecimento({ visivel, cameraPronta, aoQuadroRef }: P
       <p role="status" className="so-para-leitor">
         {texto.endsWith(' ') ? 'Espaço' : texto.split(' ').at(-1)}
       </p>
+      {/* aria-disabled, e não disabled: um botão que se desativa ao ser usado perde o foco do
+          teclado. Sem efeito quando desativados: quem ignora a ação é a montagem e a voz. */}
       <div className="botoes">
         <button
           type="button"
           className="principal"
           onClick={() => voz.falar(texto)}
-          disabled={!voz.nome || !texto.trim()}
+          aria-disabled={!voz.nome || !texto.trim()}
         >
           Falar
         </button>
         <button
           type="button"
           onClick={() => acionar({ tipo: 'espaco' })}
-          disabled={!texto || texto.endsWith(' ')}
+          aria-disabled={!texto || texto.endsWith(' ')}
         >
           Espaço
         </button>
-        <button type="button" onClick={() => acionar({ tipo: 'apagar' })} disabled={!texto}>
+        <button type="button" onClick={() => acionar({ tipo: 'apagar' })} aria-disabled={!texto}>
           Apagar
         </button>
-        <button type="button" onClick={() => acionar({ tipo: 'limpar' })} disabled={!texto}>
+        <button type="button" onClick={() => acionar({ tipo: 'limpar' })} aria-disabled={!texto}>
           Limpar
         </button>
       </div>

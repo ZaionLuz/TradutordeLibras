@@ -110,11 +110,12 @@ button[aria-pressed='true'] {
   font-weight: 700;
 }
 
-button:hover:not(:disabled) {
+button:hover:not(:disabled, [aria-disabled='true']) {
   box-shadow: 0 0 0 2px var(--cinza);
 }
 
-button:disabled {
+button:disabled,
+button[aria-disabled='true'] {
   opacity: 0.45;
   cursor: not-allowed;
 }
