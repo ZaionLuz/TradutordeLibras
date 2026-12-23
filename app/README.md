@@ -1,6 +1,6 @@
 # app
 
-Aplicativo web (Vite, React, TypeScript). Ele liga a webcam, mostra os 21 pontos da mão e coleta amostras (veja [docs/coleta.md](../docs/coleta.md)). Quando existe um modelo treinado, mostra a letra reconhecida, monta palavras e fala o texto.
+Aplicativo web (Vite, React, TypeScript). Ele liga a webcam, mostra os 21 pontos da mão, ensina a fazer cada sinal e coleta amostras (veja [docs/coleta.md](../docs/coleta.md)). Quando existe um modelo treinado, mostra a letra reconhecida, monta palavras e fala o texto.
 
 ## Como rodar
 
@@ -28,22 +28,28 @@ Abra o endereço mostrado (normalmente <http://localhost:5173>) e clique em **Li
 
 | Arquivo | Função |
 |---|---|
-| `src/maos/useDetectorDeMaos.ts` | Abre a câmera e procura a mão em cada quadro |
-| `src/maos/desenhar.ts` | Desenha os pontos e as linhas |
+| `src/App.tsx` | Troca as telas e entrega cada quadro da câmera a quem usa |
+| `src/Abertura.tsx`, `src/Sobre.tsx` | A primeira tela e as explicações do fim da página |
+| `src/camera/Camera.tsx` | A imagem da câmera e o botão de ligar (mensagens de erro em `erros.ts`) |
+| `src/maos/useDetectorDeMaos.ts` | Abre a câmera, baixa o detector e procura a mão em cada quadro |
+| `src/maos/desenhar.ts` | Desenha os pontos e as linhas (quais pontos se ligam: `ligacoes.ts`) |
 | `src/maos/quadro.ts` | Transforma o resultado do detector nos dados de um quadro |
 | `src/coleta/Coleta.tsx` | Tela de coleta: consentimento, gravação e exportação |
 | `src/coleta/gravacao.ts` | Regras da gravação e formato do arquivo |
 | `src/coleta/contagem.ts` | Contagem regressiva que pode ser cancelada |
-| `src/reconhecimento/Reconhecimento.tsx` | Tela de reconhecimento |
-| `src/reconhecimento/Alfabeto.tsx` | Quadro com as 27 letras (regras em `alfabeto.ts`) |
+| `src/sinais/sinais.ts` | Os 13 sinais desenhados: os 21 pontos de cada um e como fazer |
+| `src/sinais/desenho.ts` | Transforma os 21 pontos no contorno da mão (na tela: `Mao.tsx`) |
+| `src/sinais/Guia.tsx` | Mostra como fazer cada letra |
+| `src/sinais/Escrita.tsx` | O texto, com a mão de cada letra em cima |
+| `src/reconhecimento/Reconhecimento.tsx` | Liga a câmera ao modelo e mostra a letra, a confiança e o texto |
+| `src/reconhecimento/alfabeto.ts` | Separa as 27 letras: as que o modelo conhece, as que faltam e as que têm movimento |
 | `src/texto/montagem.ts` | Monta palavras: quando a letra entra, espaço, apagar e limpar |
 | `src/voz/` | Fala o texto com uma voz local em pt-BR |
-| `src/modelo/carregar.ts` | Carrega o modelo com o onnxruntime-web |
+| `src/modelo/carregar.ts` | Baixa o modelo e o onnxruntime-web quando a câmera é ligada |
 | `src/modelo/metadados.ts` | Confere se o `letras.json` serve para esta versão do app |
 | `src/modelo/normalizar.ts` | Prepara os pontos para o modelo (mesma conta de `treino/normalizar.py`) |
 | `src/modelo/reconhecedor.ts` | Passa os quadros ao modelo, uma conta por vez |
 | `src/modelo/interpretar.ts` | Decide entre letra, "nenhum sinal" e "não reconhecido" |
-| `src/camera/erros.ts` | Mensagens de erro da câmera |
 | `src/extracao/` | Tira os pontos das fotos de um conjunto público ([passos](../docs/datasets.md)) |
 | `csp.ts` | Regra que bloqueia conexões externas |
 | `scripts/copiar-wasm.mjs` | Copia o WebAssembly do MediaPipe para `public/` |

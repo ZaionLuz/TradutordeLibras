@@ -6,7 +6,9 @@ Este projeto **não é um tradutor de Libras**. Libras é uma língua com gramá
 
 ## Situação
 
-O aplicativo liga a webcam, mostra os pontos da mão e coleta amostras. O reconhecimento ao vivo e a montagem de palavras rodam com um modelo **provisório**, treinado com fotos de um conjunto público ([como gerar](docs/datasets.md)). Ele conhece 13 letras (A B C D E I L O R S U V W) e ainda não foi testado com a mão de uma pessoa. O modelo não vem no repositório: sem gerá-lo ou treinar um próprio, o app **não reconhece letras**. Ainda não há amostras de pessoas.
+O aplicativo liga a webcam, mostra os pontos da mão, reconhece a letra, monta palavras e fala o texto. Também mostra como fazer cada sinal e coleta amostras.
+
+O modelo é **provisório**: foi treinado com fotos de um conjunto público ([como gerar](docs/datasets.md)) e conhece 13 letras (A B C D E I L O R S U V W). Uma pessoa usou o app com a webcam e contou que funcionou bem, sem contar os acertos por letra; o modelo atual, treinado depois disso, ainda não foi testado com a mão de uma pessoa. O modelo não vem no repositório: sem gerá-lo ou treinar um próprio, o app **não reconhece letras**. Ainda não há amostras de pessoas.
 
 Para rodar, veja [app/README.md](app/README.md). Para coletar amostras, [docs/coleta.md](docs/coleta.md). Para treinar, [treino/README.md](treino/README.md).
 
@@ -53,8 +55,8 @@ Fora da versão 1: frases, gramática, expressão facial, login, backend e app m
 - [x] 1. Webcam e pontos da mão na tela
 - [x] 2. Tela de coleta e exportação
 - [ ] 3. Treino, com acurácia por letra e matriz de confusão (só há o modelo provisório; falta treinar com amostras de pessoas)
-- [ ] 4. Modelo rodando ao vivo no navegador (testado com fotos no lugar da webcam; falta testar com uma pessoa)
-- [ ] 5. Montagem de palavras, voz e visual (montagem testada com fotos no lugar da webcam e voz à parte, no Edge; falta testar com uma pessoa)
+- [x] 4. Modelo rodando ao vivo no navegador (com o modelo provisório)
+- [x] 5. Montagem de palavras, voz e visual
 - [ ] 6. README final com demo, arquitetura, resultados e limitações
 
 ## Resultados

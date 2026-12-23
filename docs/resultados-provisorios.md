@@ -99,11 +99,25 @@ Houve um custo: sem girar as mãos de teste, a acurácia de R caiu de 97,3% para
 
 ## Teste no app
 
-Feito com o modelo anterior, treinado sem girar as mãos.
+### Com a webcam e a mão de uma pessoa
 
-Em 22/12/2026, com o modelo carregado, a webcam foi trocada por um canvas com fotos do próprio conjunto, lidas pelo detector real. Para cada letra foi usada a foto do meio, na ordem da numeração. Como o modelo treinou com essas fotos, isto testa o caminho, **não a precisão**.
+Em 22/12/2026, uma pessoa usou o app no Opera GX, com o **modelo anterior**, treinado sem girar as mãos. O relato: o app captou os sinais e funcionou bem, mas alguns sinais foram difíceis de fazer. Os acertos por letra não foram contados.
 
-### No Edge sem janela
+**Falta testar** o modelo atual com a webcam e a mão de pessoas, contando os acertos por letra.
+
+### Com fotos no lugar da webcam
+
+A webcam foi trocada por um canvas com fotos do próprio conjunto, lidas pelo detector real. Para cada letra foi usada a foto do meio, na ordem da numeração. Como o modelo treinou com essas fotos, isto testa o caminho, **não a precisão**.
+
+#### Modelo atual: Opera GX sem janela, versão de build, 22/12/2026
+
+| foto mostrada | o que a tela disse |
+|---|---|
+| A, B, C, D, E, I, L, O, R, S, U, V, W | a letra certa em duas rodadas (de 97% a 99% de confiança), escrita em 1,1 a 1,3 s |
+| M (`M722`) e N (`N19`), que o modelo não aprendeu | **E**, com 90% e 99%, e a letra entrou no texto |
+| outra de M (`M26`) e o quadro vazio | nenhuma mão na imagem |
+
+#### Modelo anterior: Edge sem janela, 22/12/2026
 
 O detector analisou de 39 a 50 quadros por segundo nas letras (25 na primeira, A; 18 na foto de M).
 
@@ -113,7 +127,7 @@ O detector analisou de 39 a 50 quadros por segundo nas letras (25 na primeira, A
 | M (`M722`), que o modelo não aprendeu | **E**, com 97%, e a letra entrou no texto |
 | quadro vazio | nenhuma mão na imagem |
 
-### No navegador embutido usado no desenvolvimento, com o painel oculto
+#### Modelo anterior: navegador embutido usado no desenvolvimento, com o painel oculto
 
 A página rodava a cerca de 1 quadro por segundo. O que foi diferente:
 
@@ -122,5 +136,3 @@ A página rodava a cerca de 1 quadro por segundo. O que foi diferente:
 - numa rodada logo depois de recarregar a página, as fotos de A, B, C, D, E, I e L também saíram como “Nenhuma mão na imagem”; repetidas em seguida, saíram certas. A causa não foi identificada, e não aconteceu na única rodada feita no Edge.
 
 Também foram mostradas a primeira foto de M e a de N em que o detector acha a mão analisando a foto parada: `M26` saiu como “Nenhuma mão na imagem”, e `N19`, como **E**, com 98%.
-
-**Falta testar** com a webcam e a mão de uma pessoa.

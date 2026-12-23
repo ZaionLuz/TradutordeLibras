@@ -44,7 +44,8 @@ As amostras são coletadas pelo próprio app ([coleta.md](coleta.md)). Enquanto 
 ## Modelo no navegador
 
 - `onnxruntime-web` 1.31.1, só a parte em WebAssembly, com **uma thread**: várias exigiriam cabeçalhos especiais no servidor, e a rede é pequena.
-- O WebAssembly (cerca de 15 MB) é servido pelo próprio app, porque a CSP bloqueia CDN. Ele só é baixado quando existe um modelo.
+- O WebAssembly (cerca de 15 MB) é servido pelo próprio app, porque a CSP bloqueia CDN.
+- O modelo, o onnxruntime e o detector só são baixados quando a câmera é ligada. Na versão de build, com compressão, abrir a página baixa 0,12 MB, e ligar a câmera pela primeira vez, mais 13,7 MB (medido em 22/12/2026). Se o download falhar, ligar a câmera de novo tenta outra vez.
 - O app recusa um modelo feito com outra normalização, outra versão do MediaPipe, classes desconhecidas ou limiar inválido, e roda o modelo uma vez ao carregar.
 - A letra só aparece com confiança igual ou maior que o limiar. Abaixo disso, a tela diz "Não reconhecido", sem mostrar o palpite.
 - Uma conta por vez: o quadro que chega durante a conta é descartado, e um resultado que chega depois de a mão sumir é ignorado.
@@ -87,13 +88,19 @@ A documentação diz que o lado informado (direita ou esquerda) é o da pessoa q
 
 Algumas vozes da Web Speech API são processadas em servidor, e a CSP do app não alcança esse envio. Por isso o app usa só vozes locais (`localService`) em pt-BR; sem nenhuma, o botão fica desativado e a tela explica. O texto vai em minúsculas, para não ser soletrado.
 
-Em 22/12/2026, no Edge deste computador, as duas vozes locais (Microsoft Daniel e Maria) começaram e terminaram a fala num teste com volume zero: o som em si ninguém ouviu. Num navegador baseado em Electron, o motor respondia que terminou sem ter começado; nesse caso o app não avisa.
+Em 22/12/2026, no Edge deste computador, as duas vozes locais (Microsoft Daniel e Maria) começaram e terminaram a fala num teste com volume zero: o som em si ninguém ouviu. No Opera GX, a voz Daniel também terminou a fala com volume zero. Num navegador baseado em Electron, o motor respondia que terminou sem ter começado; nesse caso o app não avisa.
 
 ## Visual e acessibilidade
 
-- Vinho `#53003A` como fundo; o âmbar aparece só em progresso, foco e avisos.
-- Letras em Bahnschrift, que vem no Windows: nenhuma fonte é baixada.
-- O quadro do alfabeto mostra o que a versão 1 cobre (tracejadas: letras com movimento), o que o modelo aprendeu e a letra reconhecida.
+- A mão é o centro do visual: a abertura escreve LIBRAS com seis sinais, e o texto mostra a mão de cada letra.
+- As mãos foram desenhadas para este projeto (`app/src/sinais/`). Não são fotos nem amostras de ninguém. Cada sinal é uma lista dos mesmos 21 pontos do detector, e o programa traça a mão em volta deles.
+- Os 13 desenhos foram conferidos com o modelo, que leu todos como a letra certa, com 90% ou mais. É só uma conferência: o desenho tem x e y, e a profundidade usada na conta foi aproximada.
+- O guia mostra a mão como num espelho, igual à imagem da câmera, e pode ser trocado para a mão esquerda.
+- Em uso, a câmera, a letra e o texto cabem juntos na tela, para ninguém precisar rolar a página enquanto faz o sinal. O guia fica ao lado da câmera; no celular, abaixo do texto.
+- Vinho `#53003A` no fundo e carmim `#610019` na faixa do texto. O âmbar aparece só no que o app está lendo (pontos e progresso), no foco do teclado e no botão principal.
+- Letras em Atkinson Hyperlegible Next, do Braille Institute (licença OFL), feita para não confundir letras parecidas, como I e L. É servida pelo próprio app, porque a CSP bloqueia CDN.
+- As animações (os pontos que acendem na abertura e a troca de tela) não rodam para quem as desligou no sistema.
+- O menor contraste de texto medido foi de 8,4 para 1, em 22/12/2026; a recomendação WCAG AA é 4,5. No alto contraste do Windows, as mãos usam as cores do sistema.
 - Tudo funciona pelo teclado, e nada depende só de som ou só de cor.
 - Botões que se desativam ao serem usados (Espaço, Apagar, Gravar) usam `aria-disabled` em vez de `disabled`, que jogaria o foco do teclado para fora deles.
 - A leitura muda o tempo todo, então o leitor de tela não a anuncia: anuncia o texto escrito.
