@@ -23,11 +23,11 @@ Coletar as próprias amostras continua sendo o melhor caminho. Enquanto não há
 
 ## Sinais
 
-Só o `Landmarks.zip` do LIBRAS-EQT-UECE foi baixado, com autorização, em 23/12/2026. O que daria para fazer com eles está em [sinais.md](sinais.md).
+Só o `Landmarks.zip` do LIBRAS-EQT-UECE foi baixado, com autorização, em 23/12/2026. Como ele foi usado está em [sinais.md](sinais.md).
 
 | Dataset | Licença declarada | Conteúdo | Pessoas |
 |---|---|---|---|
-| [LIBRAS-EQT-UECE](https://zenodo.org/records/21398895) | **CC BY-NC 4.0** (não comercial) na versão mais nova e no [artigo](https://ieeexplore.ieee.org/document/11614423); a [versão anterior](https://zenodo.org/records/20497363), com o mesmo arquivo de pontos, dizia CC BY 4.0. Vale a mais restrita | 55 sinais isolados e 123 frases, 6 repetições; os pontos já extraídos somam 773,6 MB | 5 |
+| [LIBRAS-EQT-UECE](https://zenodo.org/records/21398895) | **CC BY-NC 4.0** (não comercial) na versão mais nova e no [artigo](https://ieeexplore.ieee.org/document/11614423); a [versão anterior](https://zenodo.org/records/20497363), com o mesmo arquivo de pontos, dizia CC BY 4.0. Vale a mais restrita | 178 pastas de sinais e frases, 6 repetições; 45 pastas têm uma palavra só; os pontos já extraídos somam 773,6 MB | 5 por sinal, 6 ao todo |
 | [MINDS-Libras](https://zenodo.org/records/2667329) | CC BY 4.0 | 20 sinais, em vídeo (cerca de 60 GB) | 12 |
 
 O [SignEdu-LIBRAS](https://www.libras.com.br/v5__app/open-archives/view.php?id=6027) também é de sinais; a licença não foi conferida. No V-LIBRASIL, as fontes divergem sobre a licença.

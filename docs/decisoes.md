@@ -17,6 +17,8 @@ Hoje o app lê as 27, de três jeitos:
 
 O X e o Y são lidos parados, porque a mão deles já é diferente de todas as outras.
 
+Os sinais inteiros têm outra rede e outra tela: veja [sinais.md](sinais.md).
+
 ## Pontos da mão em vez de imagem
 
 A rede recebe os 21 pontos, não os pixels. Assim ela fica pequena, tende a precisar de menos dados e nenhuma foto precisa ser guardada.
@@ -84,6 +86,7 @@ As amostras são coletadas pelo próprio app ([coleta.md](coleta.md)). Enquanto 
 - Uma letra sem como testar aparece como "não avaliável" e fica fora da média.
 - O modelo exportado é treinado com todas as amostras; os números do relatório vêm dos modelos de teste.
 - ONNX com opset 20 e entrada fixa `[1, 63]`: uma mão por vez.
+- A rede dos sinais tem regras próprias, em [sinais.md](sinais.md#como-foi-avaliado).
 
 ## Modelo no navegador
 
@@ -159,4 +162,5 @@ Em 22/12/2026, no Edge deste computador, as duas vozes locais (Microsoft Daniel 
 - O menor contraste de texto medido foi de 8,4 para 1, em 22/12/2026; a recomendação WCAG AA é 4,5. No alto contraste do Windows, as mãos usam as cores do sistema.
 - Tudo funciona pelo teclado, e nada depende só de som ou só de cor.
 - Botões que se desativam ao serem usados (Espaço, Apagar, Gravar) usam `aria-disabled` em vez de `disabled`, que jogaria o foco do teclado para fora deles.
+- No modo Sinais, cada exemplo é uma gravação do conjunto, só com pontos, sem rosto. Ele toca uma vez, e só quando a pessoa pede se ela desligou as animações no sistema.
 - A leitura muda o tempo todo, então o leitor de tela não a anuncia: anuncia o texto escrito.

@@ -1,40 +1,136 @@
-# Caminho para ler sinais
+# Leitura de sinais
 
-Hoje o app lê letras. Este documento diz o que falta para ler **sinais** de Libras e o que não dá para prometer.
-
-## O que é possível
+Além das letras, o app lê **28 sinais** isolados de Libras, um por vez. Este documento diz como, quanto ele acerta e o que não dá para prometer.
 
 | Meta | Situação |
 |---|---|
 | Soletrar com as 27 letras | Feito, falta medir com pessoas |
-| Um vocabulário fechado, com algumas dezenas de sinais isolados | Possível com dados públicos |
-| Um conjunto fechado de frases prontas | Possível, com menos dados e mais risco |
+| Uma lista fechada de sinais isolados | Feito com 28 sinais, medido em gravações; **falta medir com a câmera do site** |
+| Um conjunto fechado de frases prontas | Não feito |
 | Traduzir qualquer conversa em Libras | **Fora do alcance deste projeto** |
 
-Uma tradução de verdade depende da gramática da Libras, do rosto, do corpo e do espaço em volta de quem sinaliza, com muito mais dados e pessoas surdas na equipe. Regras escritas à mão funcionaram para letras porque cada uma é uma forma ou um traço simples. Para sinais, não: sem exemplos reais, seria inventar.
+Uma tradução de verdade depende da gramática da Libras, do rosto, do corpo e do espaço em volta de quem sinaliza, com muito mais dados e pessoas surdas na equipe.
 
-## O que muda no app
+## Resultado
 
-- **Duas mãos e o corpo.** Muitos sinais usam as duas mãos ou tocam o rosto e o peito. Os 21 pontos de uma mão não bastam: entram os da outra mão e os do tronco.
-- **Tempo.** A entrada deixa de ser um quadro e passa a ser um trecho de 1 a 3 segundos.
-- **Outra rede.** Uma que lê sequências, ainda pequena o bastante para o navegador.
-- **"Nenhum sinal".** Precisa de exemplos de pessoas paradas ou fazendo outra coisa, para o app não chutar.
+Medido nas gravações do conjunto, sempre com uma pessoa que a rede não viu no treino. A escolha dos sinais e do limiar também foi refeita sem ela.
+
+| O que acontece | Taxa |
+|---|---|
+| Escreve o sinal certo | 76,9% |
+| Não responde ("Não reconhecido") | 22,9% |
+| Escreve um sinal errado | 0,1% (1 de 767 gravações) |
+| Aceita um sinal que não está na lista | 9,4% (de 276 gravações) |
+
+O acerto por pessoa vai de 62,9% a 87,0%. Com metade dos quadros por segundo, como numa câmera lenta, o acerto é de 74,6%. Com as mãos trocadas (canhotos), 77,8%, mas a rede aceita mais sinais de fora da lista: 13,4%.
+
+As mesmas gravações também passaram pelo código do site, quadro a quadro, e cada pessoa foi lida pela rede que não a viu. Dos 28 sinais finais, o site escreveu certo 76,5% a 30 quadros por segundo e 78,4% a 15. Esse número é um pouco favorável, porque a lista final foi escolhida olhando as seis pessoas.
+
+**O que isso não prova:**
+
+- As gravações têm fundo, luz e distância parecidos, e os pontos já vêm prontos, de outra versão do detector. Com uma webcam comum, o acerto pode ser bem menor. Ninguém mediu ainda.
+- São só seis pessoas.
+- Nenhuma pessoa surda ou fluente em Libras revisou a lista, os exemplos nem os textos.
+- Um sinal pode ter outra forma em outra região.
+
+## Os sinais
+
+A regra foi escrita antes dos resultados: entra no app o sinal com **80% de acerto na média e pelo menos 50% com cada pessoa**, medido em quem a rede não viu. Aqui o acerto conta o sinal mais provável, sem o limiar de confiança. Os 44 sinais juntos têm média de 84,3%, e 28 passaram.
+
+| sinal | acerto | A | B | C | D | E | F | no app |
+|---|---|---|---|---|---|---|---|---|
+| ALGUNS | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | — | 100,0% | sim |
+| CAIR | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | — | 100,0% | sim |
+| CÔMODO | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | — | 100,0% | sim |
+| DEZ | 100,0% | 100,0% | 100,0% | 100,0% | — | 100,0% | 100,0% | sim |
+| HAVER | 100,0% | — | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | sim |
+| INFORMAR | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | — | 100,0% | sim |
+| INTERVENÇÃO | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | — | 100,0% | sim |
+| JÁ | 100,0% | — | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | sim |
+| QUERO | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | — | sim |
+| SOLICITAR | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | — | 100,0% | sim |
+| TERCEIROS | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | — | 100,0% | sim |
+| TODA | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | — | 100,0% | sim |
+| TRINTA | 100,0% | 100,0% | 100,0% | 100,0% | — | 100,0% | 100,0% | sim |
+| URGÊNCIA | 100,0% | — | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | sim |
+| VENCIMENTO | 100,0% | 100,0% | 100,0% | 100,0% | — | 100,0% | 100,0% | sim |
+| DIGITAL | 96,7% | 83,3% | 100,0% | 100,0% | — | 100,0% | 100,0% | sim |
+| E-MAIL | 96,7% | 100,0% | 83,3% | 100,0% | 100,0% | 100,0% | — | sim |
+| RUA | 96,7% | 100,0% | 100,0% | 100,0% | 83,3% | — | 100,0% | sim |
+| WHATSAPP | 96,7% | 100,0% | 100,0% | 100,0% | 100,0% | 83,3% | — | sim |
+| ÁRVORE | 96,7% | 100,0% | 100,0% | 100,0% | 83,3% | — | 100,0% | sim |
+| SIM | 93,3% | 100,0% | 100,0% | 100,0% | 100,0% | 66,7% | — | sim |
+| DATA | 90,0% | 100,0% | 50,0% | 100,0% | — | 100,0% | 100,0% | sim |
+| INSTÁVEL | 90,0% | 83,3% | 100,0% | 100,0% | 66,7% | — | 100,0% | sim |
+| MENOS | 90,0% | 66,7% | 100,0% | 100,0% | 83,3% | — | 100,0% | sim |
+| PÁGINA | 90,0% | — | 83,3% | 100,0% | 66,7% | 100,0% | 100,0% | sim |
+| SERVIÇO | 86,7% | 100,0% | 100,0% | 100,0% | 100,0% | — | 33,3% | não |
+| MAIS | 83,3% | 100,0% | 16,7% | 100,0% | 100,0% | — | 100,0% | não |
+| PAGO | 83,3% | — | 100,0% | 83,3% | 50,0% | 100,0% | 83,3% | sim |
+| AINDA | 80,0% | — | 66,7% | 100,0% | 50,0% | 100,0% | 83,3% | sim |
+| CADASTRAR | 80,0% | 50,0% | 83,3% | 100,0% | — | 83,3% | 83,3% | sim |
+| POSTE | 80,0% | 0,0% | 100,0% | 100,0% | 100,0% | — | 100,0% | não |
+| QUINZE | 80,0% | 100,0% | 100,0% | 100,0% | — | 100,0% | 0,0% | não |
+| FALTAR | 76,7% | 100,0% | 100,0% | 0,0% | 83,3% | — | 100,0% | não |
+| PRÓXIMA | 76,7% | — | 100,0% | 83,3% | 100,0% | 100,0% | 0,0% | não |
+| MOTIVO | 73,3% | 66,7% | 83,3% | 100,0% | 16,7% | — | 100,0% | não |
+| RAIO | 73,3% | 83,3% | 100,0% | 16,7% | 66,7% | — | 100,0% | não |
+| ANTERIOR | 70,0% | — | 83,3% | 66,7% | 66,7% | 83,3% | 50,0% | não |
+| COMUM | 63,3% | — | 0,0% | 16,7% | 100,0% | 100,0% | 100,0% | não |
+| OSCILAR | 61,7% | 58,3% | 75,0% | 41,7% | 75,0% | — | 58,3% | não |
+| LUZ | 60,0% | 100,0% | 100,0% | 100,0% | 0,0% | — | 0,0% | não |
+| MESMO | 60,0% | 100,0% | 100,0% | 100,0% | 0,0% | — | 0,0% | não |
+| AVANÇAR | 52,8% | — | 16,7% | 100,0% | 0,0% | 50,0% | 100,0% | não |
+| ENERGIA | 50,0% | 0,0% | 0,0% | 100,0% | 100,0% | — | 50,0% | não |
+| RELIGAR | 10,0% | 0,0% | 16,7% | 16,7% | 0,0% | — | 16,7% | não |
+
+As letras A a F são as pessoas; o traço indica quem não gravou aquele sinal.
 
 ## Os dados
 
-| Conjunto | A favor | Contra |
-|---|---|---|
-| LIBRAS-EQT-UECE | 55 sinais e 123 frases, com os pontos já extraídos (773,6 MB) | Só 5 pessoas; licença não comercial (CC BY-NC 4.0) |
-| MINDS-Libras | 12 pessoas e licença clara | Só 20 sinais, e cerca de 60 GB de vídeo para processar |
+O [LIBRAS-EQT-UECE](https://doi.org/10.5281/zenodo.21398895), da Universidade Estadual do Ceará, tem 178 pastas de sinais e frases de atendimento ao público, cada uma com 6 gravações de 5 pessoas. Só foi baixado o arquivo de pontos, o `Landmarks.zip` (773,6 MB). A licença é a **CC BY-NC 4.0**: uso não comercial, com crédito. Ela vale também para o que saiu do conjunto e está no site: a rede dos sinais e os exemplos animados.
 
-A escolha é começar pelo da UECE, que só permite **uso não comercial**, com crédito aos autores. O arquivo é o `Landmarks.zip`, na [página do conjunto](https://zenodo.org/records/21398895).
+São 45 pastas com uma palavra só. Duas têm o mesmo sinal, OSCILAR, então são 44 sinais e 1.355 gravações.
 
-## As etapas
+**Quem é quem.** As pastas se chamam "INFORMANTE 1" a "INFORMANTE 5", mas o número recomeça a cada sessão de gravação: o 1 de uma sessão é outra pessoa na seguinte. Separar treino e teste por esse número misturaria a mesma pessoa nos dois lados. A tabela em `treino/conjunto_uece.py` desfaz a confusão: ao todo são **seis pessoas**, e em 25 sinais as pastas ainda trocam no meio. Ela foi montada pelos números dos arquivos e conferida pelo formato do rosto: em cada uma das cinco sessões, de 98,1% a 99,6% das gravações se parecem com a pessoa que a tabela indica. As letras A a F não identificam ninguém.
 
-1. Baixar o arquivo e conferir se ele diz **quem** aparece em cada gravação. Sem isso, não dá para testar por pessoa.
-2. Treinar com os 55 sinais isolados, deixando uma pessoa de fora por vez.
-3. Pôr no site só os sinais que passarem de um corte fixado antes: 80% com pessoas que o modelo não viu.
-4. Mostrar o vocabulário na tela, para ninguém esperar que o app conheça outros sinais.
-5. Pedir a uma pessoa surda ou fluente que teste e revise.
+O MINDS-Libras tem 12 pessoas e licença livre, mas são 20 sinais em cerca de 60 GB de vídeo, e ficou de fora.
 
-Como referência, um [estudo com o MINDS-Libras](https://arxiv.org/abs/2404.19148) relata cerca de 93% deixando uma pessoa de fora por vez, com 20 sinais. Com mais sinais e menos pessoas, o esperado é menos que isso.
+## Como funciona
+
+1. **Achar o sinal** (`app/src/vocabulario/separador.ts`). O sinal termina quando as mãos ficam paradas por 0,7 s. Nas gravações, 98,5% não têm pausa interna maior que isso.
+2. **Recortar** (`treino/trecho_de_sinal.py` e `trecho.ts`). A subida e a descida das mãos saem, porque dependem de onde elas descansam. O resto vira 32 passos no tempo, com o tamanho medido em palmas da mão. A mão que não se mexe é ignorada. Um teste compara as duas linguagens.
+3. **Reconhecer.** Uma rede pequena (353 KB), com três camadas de convolução no tempo, recebe as duas mãos e devolve uma probabilidade por sinal.
+4. **Recusar.** A classe "outro" aprendeu com metade dos sinais reprovados; a outra metade a rede nunca viu, e serve para medir os enganos. O limiar é o menor que aceita no máximo 10% deles: 0,8.
+
+O rosto e o tronco não entram. Com os ombros, o acerto foi quase igual (76,4% contra 76,2%), e o site teria de baixar outro detector.
+
+## Como foi avaliado
+
+- **Uma pessoa fica de fora por vez**, inclusive na escolha dos sinais e do limiar. São 64 treinos, cerca de 10 minutos sem placa de vídeo.
+- **Controle contra atalhos.** Uma rede que só vê a duração, a posição e o tamanho das mãos acerta 15,2%, e o acaso, 2,3%. O resto vem do movimento e da forma das mãos.
+- **Um ajuste feito depois do primeiro resultado.** A primeira medida, sem tirar a subida e a descida das mãos, deu 76,2% nos 44 sinais; com o recorte, 84,6%. Como a ideia veio depois de ver o número, parte do ganho pode ser sorte. Depois disso nada mais foi ajustado.
+
+## Repetir
+
+Com o `Landmarks.zip` em `dados/publico/uece/`, dentro de `treino/`:
+
+```powershell
+.venv\Scripts\python treinar_sinais.py
+```
+
+```powershell
+.venv\Scripts\python exemplos_de_sinais.py --gravacoes "C:\uma\pasta\vazia"
+```
+
+E, dentro de `app/`, para passar as gravações pelo código do site:
+
+```powershell
+node scripts/medir-sinais.mjs "C:\uma\pasta\vazia"
+```
+
+## Próximos passos
+
+1. Pedir a uma pessoa surda ou fluente que teste e revise os sinais.
+2. Contar os acertos com a webcam e com pessoas diferentes.
+3. Só depois, pensar em mais sinais: os reprovados precisam de mais pessoas gravadas.

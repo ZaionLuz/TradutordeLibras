@@ -1,6 +1,6 @@
 # app
 
-Aplicativo web (Vite, React, TypeScript). Ele liga a webcam, mostra os 21 pontos da mão, ensina a fazer cada sinal e coleta amostras (veja [docs/coleta.md](../docs/coleta.md)). Quando existe um modelo treinado, mostra a letra reconhecida, monta palavras e fala o texto.
+Aplicativo web (Vite, React, TypeScript). Ele liga a webcam, mostra os 21 pontos da mão, ensina a fazer cada sinal e coleta amostras (veja [docs/coleta.md](../docs/coleta.md)). Quando existe um modelo treinado, mostra a letra ou o sinal reconhecido, monta o texto e fala.
 
 ## Como rodar
 
@@ -23,7 +23,7 @@ Abra o endereço mostrado (normalmente <http://localhost:5173>) e clique em **Li
 
 ## Modelo
 
-`npm run dev` e `npm run build` copiam `letras.onnx` e `letras.json` de [`treino/saida/`](../treino/README.md) para `public/modelo/`. Depois de treinar, reinicie o `npm run dev`. Sem modelo, o app avisa na tela e mostra só os pontos.
+`npm run dev` e `npm run build` copiam `letras.onnx` e `letras.json` de [`treino/saida/`](../treino/README.md) para `public/modelo/`, e também `sinais.onnx`, `sinais.json` e `exemplos.json`, se existirem. Sem esses três, o app só lê letras. Depois de treinar, reinicie o `npm run dev`. Sem modelo, o app avisa na tela e mostra só os pontos.
 
 ## Onde está cada coisa
 
@@ -48,18 +48,27 @@ Abra o endereço mostrado (normalmente <http://localhost:5173>) e clique em **Li
 | `src/voz/` | Fala o texto com uma voz local em pt-BR |
 | `src/modelo/carregar.ts` | Baixa o modelo e o onnxruntime-web quando a câmera é ligada |
 | `src/modelo/metadados.ts` | Confere se o `letras.json` serve para esta versão do app |
+| `src/modelo/sessao.ts` | Abre um arquivo ONNX no onnxruntime-web (letras e sinais) |
 | `src/modelo/normalizar.ts` | Prepara os pontos para o modelo (mesma conta de `treino/normalizar.py`) |
 | `src/modelo/formas.ts` | Lê por regras de geometria as letras que o modelo não aprendeu |
 | `src/movimento/movimento.ts` | Lê Ç, H, J, K e Z pelo caminho da mão ([como](../docs/decisoes.md#letras-com-movimento)) |
 | `src/movimento/filme.ts` | Só para testes: uma câmera que filma os desenhos do guia |
 | `src/modelo/reconhecedor.ts` | Passa os quadros às regras e ao modelo, uma conta por vez |
 | `src/modelo/interpretar.ts` | Decide entre letra, "nenhum sinal" e "não reconhecido" |
+| `src/vocabulario/Vocabulario.tsx` | A tela dos sinais: leitura, frase e lista |
+| `src/vocabulario/GuiaDeSinais.tsx`, `Animacao.tsx` | A lista dos sinais e o exemplo animado de cada um |
+| `src/vocabulario/momento.ts` | Separa a mão esquerda da direita em cada quadro |
+| `src/vocabulario/separador.ts` | Diz onde cada sinal começa e termina |
+| `src/vocabulario/trecho.ts` | Prepara o sinal para a rede (mesma conta de `treino/trecho_de_sinal.py`) |
+| `src/vocabulario/leitor.ts` | Junta tudo e decide entre um sinal e "não reconhecido" |
+| `src/vocabulario/carregar.ts`, `metadados.ts` | Baixam a rede dos sinais e conferem se ela serve |
 | `src/extracao/` | Tira os pontos das fotos de um conjunto público ([passos](../docs/datasets.md)) |
 | `csp.ts` | Regra que bloqueia conexões externas |
 | `scripts/copiar-wasm.mjs` | Copia o WebAssembly do MediaPipe para `public/` |
 | `scripts/copiar-modelo.mjs` | Copia o modelo treinado para `public/` |
 | `scripts/medir-formas.mjs` | Conta quantas mãos reais as regras tomariam por engano |
 | `scripts/medir-movimento.mjs` | Mede as letras com movimento, com movimentos simulados |
+| `scripts/medir-sinais.mjs` | Passa as gravações do conjunto pelo código que lê os sinais |
 | `scripts/publicar.mjs` | Envia `dist/` para o ramo `gh-pages` |
 | `scripts/extrair-pontos.mjs` | Serve as fotos à página de extração e salva os pontos em `dados/publico/` |
 | `public/models/` | Modelo do detector de mãos (MediaPipe) |

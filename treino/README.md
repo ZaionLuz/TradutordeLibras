@@ -34,10 +34,21 @@ Saem três arquivos em `treino/saida/`, que o git ignora:
 
 Para usar o modelo, reinicie o `npm run dev` na pasta `app/`: ele copia os dois últimos para o app.
 
+## Sinais
+
+Os sinais têm outra rede, treinada com um conjunto público (veja [docs/sinais.md](../docs/sinais.md#repetir)):
+
+| Arquivo | O que faz |
+|---|---|
+| `conjunto_uece.py` | Lê as gravações e diz quem aparece em cada uma |
+| `trecho_de_sinal.py` | Recorta o sinal e prepara a entrada da rede (mesma conta de `app/src/vocabulario/trecho.ts`) |
+| `treinar_sinais.py` | Treina, avalia por pessoa e grava `sinais.onnx`, `sinais.json` e `relatorio-sinais.md` |
+| `exemplos_de_sinais.py` | Separa uma gravação de cada sinal para o app mostrar (`exemplos.json`) |
+
 ## Testar
 
 ```powershell
 .venv\Scripts\python -m pytest
 ```
 
-Os testes usam mãos inventadas, então não medem a qualidade do reconhecimento. Dois deles comparam Python com TypeScript e precisam do Node 22.18 ou mais novo.
+Os testes usam mãos inventadas, então não medem a qualidade do reconhecimento. Alguns comparam Python com TypeScript e precisam do Node 22.18 ou mais novo.

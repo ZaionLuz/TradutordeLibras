@@ -1,21 +1,25 @@
 # TradutordeLibras
 
-Lê o **alfabeto manual de Libras** pela webcam, monta a palavra e fala o texto. Tudo roda no navegador.
+Lê o **alfabeto manual de Libras** e **28 sinais** pela webcam, monta o texto e fala. Tudo roda no navegador.
 
 **[Abrir o site](https://zaionluz.github.io/TradutordeLibras/)** (precisa de uma webcam; a imagem não sai do seu computador)
 
 [![Seis mãos desenhadas soletram LIBRAS](app/public/compartilhar.png)](https://zaionluz.github.io/TradutordeLibras/)
 
-Apesar do nome do repositório, ele **não é um tradutor de Libras**. Libras é uma língua com gramática própria, que usa também o corpo e o rosto. Ele lê as **27 letras** do alfabeto manual, uma por vez: 13 com uma rede neural, medida em fotos, e 14 com regras, cujo acerto com pessoas ainda não foi medido.
+Apesar do nome do repositório, ele **não é um tradutor de Libras**. Libras é uma língua com gramática própria, que usa também o corpo e o rosto. Ele lê uma coisa por vez, e não entende frases:
+
+- as **27 letras** do alfabeto manual: 13 com uma rede neural, medida em fotos, e 14 com regras, cujo acerto com pessoas ainda não foi medido;
+- **28 sinais** de uma lista fechada, com outra rede, medida em gravações de pessoas que ela não conhecia.
 
 ## O que ele faz
 
 - Mostra os 21 pontos da mão, a letra reconhecida e a confiança.
 - Põe a letra no texto quando ela fica parada por cerca de 1 segundo. Tem espaço, apagar e limpar.
 - Segue o caminho da mão nas letras que têm movimento, como o J e o Z.
+- No modo Sinais, lê o movimento inteiro das duas mãos e escreve o sinal quando elas param.
 - Fala o texto em português do Brasil.
 - Mostra "não reconhecido" quando a confiança é baixa, em vez de chutar.
-- Ensina a fazer cada letra, com desenhos para a mão direita e a esquerda.
+- Ensina a fazer cada letra, com desenhos para a mão direita e a esquerda, e cada sinal, com um exemplo animado.
 - Coleta amostras para treinar um modelo próprio, com consentimento e só com os pontos da mão.
 
 ## Como funciona
@@ -37,6 +41,7 @@ flowchart TB
 - **Pontos, não imagem.** A rede recebe só a posição dos 21 pontos, então é pequena (78 KB) e não vê o fundo, a roupa nem a pele.
 - **Normalização.** Os pontos são contados a partir do pulso e divididos pelo tamanho da mão, e a mão esquerda é espelhada. Longe ou perto, direita ou esquerda, o mesmo sinal gera quase os mesmos números.
 - **Rede onde há fotos, regras onde não há.** A rede lê A B C D E I L O R S U V W. Sem fotos públicas válidas das outras, F G M N P Q T X Y saem de regras sobre os dedos, e Ç H J K Z, do caminho que a mão faz.
+- **Sinais são movimento.** Um sinal vira 32 passos no tempo, com as duas mãos, e uma rede de convolução (353 KB) lê o conjunto. Ela também aprendeu a recusar sinais que não estão na lista.
 - **Python e TypeScript iguais.** O treino e o site fazem essa conta em linguagens diferentes. Os dois passam pelos mesmos casos de teste, em `fixtures/`.
 
 O porquê de cada escolha está em [docs/decisoes.md](docs/decisoes.md).
@@ -50,16 +55,27 @@ O porquê de cada escolha está em [docs/decisoes.md](docs/decisoes.md).
 | H K | Regras de movimento | De 94% a 98% em simulação com pontos, sem passar pelo detector |
 | F G M N P Q T X Y | Regras sobre os dedos | O acerto **não foi medido**: faltam fotos dessas letras |
 
-O modelo é **provisório** e o número dele é otimista: treino e teste vêm das mesmas sequências de fotos, e o conjunto não diz quantas pessoas aparecem. Nos movimentos, nenhuma pessoa de verdade foi filmada. Com webcam, só uma pessoa usou o app até agora, com uma versão anterior de 13 letras, e os acertos não foram contados. Detalhes em [resultados](docs/resultados-provisorios.md).
+Os sinais, em gravações do conjunto LIBRAS-EQT-UECE, sempre com uma pessoa que a rede não viu:
+
+| Sinal da lista | Taxa |
+|---|---|
+| Escrito certo | 76,9% |
+| Sem resposta | 22,9% |
+| Escrito errado | 0,1% |
+
+De cada 100 gravações de sinais **fora** da lista, 9 foram aceitas por engano. Isso não foi medido com a câmera do site. O resultado de cada sinal e como a medida foi feita estão em [docs/sinais.md](docs/sinais.md).
+
+O modelo das letras é **provisório** e o número dele é otimista: treino e teste vêm das mesmas sequências de fotos, e o conjunto não diz quantas pessoas aparecem. Nos movimentos, nenhuma pessoa de verdade foi filmada. Com webcam, só uma pessoa usou o app até agora, com uma versão anterior de 13 letras, e os acertos não foram contados. Detalhes em [resultados](docs/resultados-provisorios.md).
 
 ## Limitações
 
 - As 14 letras lidas por regras precisam de teste com pessoas fazendo o sinal.
-- O J pode falhar se a curva for curta ou se o computador estiver lento.
-- O modelo não conhece "nenhum sinal": uma mão qualquer, ou uma letra que ele não aprendeu, pode sair como uma letra.
+- O J pode falhar se a curva for curta. Num computador lento, que lê perto de 20 imagens por segundo, as letras com movimento falham mais.
+- Dos sinais, só conhece os 28 da lista. Ele deixa passar cerca de um em cada quatro, e com a webcam pode ser pior.
+- O modelo das letras não conhece "nenhum sinal": uma mão qualquer, ou uma letra que ele não aprendeu, pode sair como uma letra.
 - Não foi medido com pessoas diferentes.
-- Nenhuma pessoa surda ou fluente em Libras revisou os desenhos nem os textos.
-- Não lê sinais, frases nem expressão facial. O caminho para isso está em [docs/sinais.md](docs/sinais.md).
+- Nenhuma pessoa surda ou fluente em Libras revisou os desenhos, os exemplos nem os textos.
+- Não lê frases nem expressão facial.
 
 ## Privacidade e acessibilidade
 
@@ -85,10 +101,11 @@ O modelo não vem no repositório: sem ele, o app mostra os pontos e avisa que n
 | [`treino/`](treino/README.md) | Treino do modelo (Python, PyTorch) |
 | `fixtures/` | Casos inventados que testam TypeScript e Python |
 | `dados/` | Amostras e pontos, que ficam só no computador |
-| `docs/` | [Decisões](docs/decisoes.md), [conjuntos de dados](docs/datasets.md), [coleta](docs/coleta.md), [resultados](docs/resultados-provisorios.md) e [caminho para ler sinais](docs/sinais.md) |
+| `docs/` | [Decisões](docs/decisoes.md), [conjuntos de dados](docs/datasets.md), [coleta](docs/coleta.md), [resultados das letras](docs/resultados-provisorios.md) e [leitura de sinais](docs/sinais.md) |
 
 ## Créditos
 
 - Fotos do treino: [Brazilian Sign Language Alphabet](https://doi.org/10.17632/k4gs3bmx5k.5), de Passos, Fernandes e Comunello (CC BY 4.0), que reúne imagens do ASL Alphabet, do Kaggle. O que cada licença diz está em [docs/datasets.md](docs/datasets.md).
+- Sinais e exemplos animados: [LIBRAS-EQT-UECE](https://doi.org/10.5281/zenodo.21398895), da Universidade Estadual do Ceará (**CC BY-NC 4.0**), adaptado. A rede dos sinais e os exemplos do site só podem ter **uso não comercial**.
 - [MediaPipe](https://github.com/google-ai-edge/mediapipe), do Google (Apache 2.0), e [ONNX Runtime](https://github.com/microsoft/onnxruntime), da Microsoft (MIT).
 - Letra [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), do Braille Institute (OFL 1.1).
