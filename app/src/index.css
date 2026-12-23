@@ -706,6 +706,14 @@ progress::-moz-progress-bar {
   }
 }
 
+/* cinco botões não cabem numa linha: vão três em cima e dois embaixo */
+@media (max-width: 23rem) {
+  .controles .botoes {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 /* ---------- guia ---------- */
 
 .guia {
