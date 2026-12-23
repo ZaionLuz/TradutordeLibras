@@ -24,6 +24,8 @@ export interface Cena {
   lida?: (quadro: number) => Letra | null
   /** Com a mão depressa, a imagem borra e o detector encurta o indicador em alguns quadros. */
   borrada?: boolean
+  /** Os dedos de trás ficam escondidos, e o detector os põe num lugar diferente a cada quadro. */
+  escondidos?: boolean
 }
 
 export interface Camera {
@@ -66,7 +68,7 @@ export function filmar(cenas: readonly Cena[], { fps = 30, esquerda = false, tam
   const lidos: MovimentoLido[] = []
   let agora = 0
   let de: Vetor = [0, 0]
-  for (const { letra, ms, andar = () => [0, 0], girar = () => 0, semMao, borrada, lida } of cenas) {
+  for (const { letra, ms, andar = () => [0, 0], girar = () => 0, semMao, borrada, escondidos, lida } of cenas) {
     const quadros = Math.max(1, Math.round((ms * fps) / 1000))
     for (let i = 1; i <= quadros; i++) {
       agora += 1000 / fps
@@ -79,6 +81,8 @@ export function filmar(cenas: readonly Cena[], { fps = 30, esquerda = false, tam
         0,
       ])
       if (borrada && sortear() < 0.5) pontos[8] = pontos[7] = pontos[6]
+      const pulo = ((i % 2 ? 0.09 : -0.09) * tamanho) / 640
+      if (escondidos) for (let p = 9; p <= 20; p++) pontos[p] = [pontos[p][0] + pulo, pontos[p][1], 0]
       const quadro: Quadro = {
         largura: 640,
         altura: 480,

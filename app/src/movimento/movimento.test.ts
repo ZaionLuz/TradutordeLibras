@@ -71,6 +71,10 @@ describe('os movimentos do guia', () => {
     expect(filmar([parada('C'), { ...MOVIMENTOS.Ç(1300), lida }]).letras).toBe('Ç')
   })
 
+  it('um C parado não vira Ç quando só os dedos escondidos pulam', () => {
+    expect(filmar([{ ...parada('C', 4000), escondidos: true }]).letras).toBe('')
+  })
+
   it('J é lido quando só o modelo reconhece o I', () => {
     // os pontos mostram outros dedos esticados: o detector erra nos dedos dobrados
     const outraMao: Pick<Cena, 'letra' | 'lida'> = { letra: 'U', lida: () => 'I' }

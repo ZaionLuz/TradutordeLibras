@@ -124,9 +124,8 @@ function localizar(partida: Partida, { pontos, largura, altura }: Quadro) {
       const base = [indicador[0] - minimo[0], indicador[1] - minimo[1]]
       return [...pulso, (palma[0] * base[1] - palma[1] * base[0]) / escala]
     }
-    // o C balança em volta do pulso ou anda inteiro: a média da palma e das pontas vê os dois
-    const pontosDoC = [0, 5, 9, 13, 17, 8, 12].map(px)
-    return [0, 1].map((eixo) => pontosDoC.reduce((soma, ponto) => soma + ponto[eixo], 0) / pontosDoC.length)
+    // a ponta do polegar: no C ela está sempre à vista, e os dedos escondidos tremem sozinhos no detector
+    return px(4)
   }
   return { escala, onde: onde() }
 }
