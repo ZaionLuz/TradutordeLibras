@@ -1,17 +1,22 @@
-import { LETRAS, type Classe } from '../coleta/gravacao.ts'
+import type { Classe } from '../coleta/gravacao.ts'
 
-const ALFABETO = [...'ABCÇDEFGHIJKLMNOPQRSTUVWXYZ']
+/** As 27 letras do alfabeto manual, na ordem. */
+export const ALFABETO = [
+  'A', 'B', 'C', 'Ç', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+  'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
+] as const
+export type Letra = (typeof ALFABETO)[number]
 
-/**
- * Separa as 27 letras pelo que o app consegue ler. `conhecidas` são as classes do modelo
- * (null sem modelo); as letras fora de LETRAS têm movimento e ficaram para a fase 2.
- */
-export function separarAlfabeto(conhecidas: readonly Classe[] | null) {
-  const paradas: readonly string[] = LETRAS
-  const aprendeu = (letra: string) => !conhecidas || (conhecidas as readonly string[]).includes(letra)
-  return {
-    conhece: paradas.filter(aprendeu),
-    aindaNao: paradas.filter((letra) => !aprendeu(letra)),
-    comMovimento: ALFABETO.filter((letra) => !paradas.includes(letra)),
-  }
+/** Lidas por regras de geometria (modelo/formas.ts) enquanto o modelo não as aprende. */
+const POR_REGRA: readonly Letra[] = ['F', 'G', 'M', 'N', 'P', 'Q', 'T', 'X', 'Y']
+const COM_MOVIMENTO: readonly Letra[] = ['Ç', 'H', 'J', 'K', 'Z']
+
+export type Leitor = 'modelo' | 'regra' | 'movimento' | 'ninguem'
+
+/** Quem lê a letra no app. `conhecidas` são as classes do modelo (null sem modelo). */
+export function quemLe(letra: Letra, conhecidas: readonly Classe[] | null): Leitor {
+  if ((conhecidas as readonly string[] | null)?.includes(letra)) return 'modelo'
+  if (POR_REGRA.includes(letra)) return 'regra'
+  if (COM_MOVIMENTO.includes(letra)) return 'movimento'
+  return conhecidas ? 'ninguem' : 'modelo'
 }

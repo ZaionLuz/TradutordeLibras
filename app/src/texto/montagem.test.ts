@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Classe } from '../coleta/gravacao.ts'
+import type { Letra } from '../reconhecimento/alfabeto.ts'
 import { montar, MONTAGEM_VAZIA, progresso, type Acao } from './montagem.ts'
 
 /** Uma leitura a cada 50 ms, como se fosse a câmera. */
@@ -7,7 +7,7 @@ function simular() {
   let montagem = MONTAGEM_VAZIA
   let agora = 0
   const filme = {
-    ver(letra: Classe | null, ms: number) {
+    ver(letra: Letra | null, ms: number) {
       for (let passou = 0; passou < ms; passou += 50) {
         agora += 50
         montagem = montar(montagem, { tipo: 'leitura', letra, agora })
@@ -21,7 +21,7 @@ function simular() {
     get texto() {
       return montagem.texto
     },
-    progresso(letra: Classe) {
+    progresso(letra: Letra) {
       return progresso(montagem, letra)
     },
   }

@@ -1,7 +1,6 @@
 import type { CSSProperties } from 'react'
-import type { Classe } from '../coleta/gravacao.ts'
+import type { Letra } from '../reconhecimento/alfabeto.ts'
 import Mao from './Mao.tsx'
-import { temDesenho } from './sinais.ts'
 
 /** Com mais letras que isto, as mãos somem e fica só o texto. */
 const MAXIMO_COM_MAOS = 24
@@ -9,7 +8,7 @@ const MAXIMO_COM_MAOS = 24
 interface Props {
   texto: string
   /** A letra que está entrando e quanto do tempo já passou, de 0 a 1. */
-  entrando: { letra: Classe; andamento: number } | null
+  entrando: { letra: Letra; andamento: number } | null
 }
 
 /** O texto, com a mão de cada letra em cima dela. */
@@ -24,7 +23,7 @@ export default function Escrita({ texto, entrando }: Props) {
       className="tipo proxima"
       style={{ '--andamento': letra ? entrando?.andamento : 0 } as CSSProperties}
     >
-      {maos && letra && temDesenho(letra) && <Mao letra={letra} />}
+      {maos && letra && <Mao letra={letra} />}
       <b>{letra ?? ''}</b>
     </span>
   )
@@ -42,7 +41,7 @@ export default function Escrita({ texto, entrando }: Props) {
           <span key={i} className="escrita">
             {[...palavra].map((escrita, j) => (
               <span key={j} className="tipo">
-                {maos && temDesenho(escrita) && <Mao letra={escrita} />}
+                {maos && <Mao letra={escrita as Letra} />}
                 <b>{escrita}</b>
               </span>
             ))}

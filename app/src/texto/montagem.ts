@@ -1,4 +1,4 @@
-import type { Classe } from '../coleta/gravacao.ts'
+import type { Letra } from '../reconhecimento/alfabeto.ts'
 
 /** A letra entra depois deste tempo sendo reconhecida. */
 export const TEMPO_PARA_ENTRAR_MS = 1000
@@ -10,7 +10,7 @@ const MAIOR_INTERVALO_MS = 250
 export interface Montagem {
   texto: string
   /** A letra que está sendo cronometrada. */
-  candidata: Classe | null
+  candidata: Letra | null
   estavelMs: number
   /** Há quanto tempo a leitura é diferente da candidata. */
   foraMs: number
@@ -30,7 +30,7 @@ export const MONTAGEM_VAZIA: Montagem = {
 
 export type Acao =
   /** `letra` é null quando não há mão, não há sinal ou a confiança é baixa. */
-  | { tipo: 'leitura'; letra: Classe | null; agora: number }
+  | { tipo: 'leitura'; letra: Letra | null; agora: number }
   | { tipo: 'interromper' }
   | { tipo: 'espaco' }
   | { tipo: 'apagar' }
@@ -52,7 +52,7 @@ export function montar(montagem: Montagem, acao: Acao): Montagem {
   }
 }
 
-function ler(montagem: Montagem, letra: Classe | null, agora: number): Montagem {
+function ler(montagem: Montagem, letra: Letra | null, agora: number): Montagem {
   const { ultimaLeitura } = montagem
   const passou = ultimaLeitura === null ? 0 : Math.min(agora - ultimaLeitura, MAIOR_INTERVALO_MS)
   let { texto, candidata, estavelMs, foraMs, jaEntrou } = montagem
@@ -79,7 +79,7 @@ function ler(montagem: Montagem, letra: Classe | null, agora: number): Montagem 
 }
 
 /** De 0 a 1: quanto falta para `letra` ser escrita. */
-export function progresso({ candidata, estavelMs, jaEntrou }: Montagem, letra: Classe): number {
+export function progresso({ candidata, estavelMs, jaEntrou }: Montagem, letra: Letra): number {
   // indo direto para outra letra, a candidata ainda é a anterior por um instante
   if (candidata !== letra) return 0
   return jaEntrou ? 1 : estavelMs / TEMPO_PARA_ENTRAR_MS

@@ -1,11 +1,15 @@
 import { SEM_SINAL, type Classe } from '../coleta/gravacao.ts'
+import type { Letra } from '../reconhecimento/alfabeto.ts'
 
 /** O que mostrar na tela para um quadro. */
 export type Leitura =
   | { tipo: 'sem-mao' }
   | { tipo: 'nenhum' }
   | { tipo: 'nao-reconhecido' }
-  | { tipo: 'letra'; letra: Classe; confianca: number }
+  /** A mão de H e K, que só vira letra com o movimento. */
+  | { tipo: 'falta-movimento' }
+  /** `confianca` é null quando a letra foi lida por uma regra: só o modelo sabe dizer quanto confia. */
+  | { tipo: 'letra'; letra: Letra; confianca: number | null }
 
 /** Com confiança baixa, não diz qual era o palpite. */
 export function interpretar(
@@ -19,6 +23,6 @@ export function interpretar(
   }
   const confianca = probabilidades[melhor]
   if (!(confianca >= limiar)) return { tipo: 'nao-reconhecido' }
-  if (classes[melhor] === SEM_SINAL) return { tipo: 'nenhum' }
-  return { tipo: 'letra', letra: classes[melhor], confianca }
+  const classe = classes[melhor]
+  return classe === SEM_SINAL ? { tipo: 'nenhum' } : { tipo: 'letra', letra: classe, confianca }
 }

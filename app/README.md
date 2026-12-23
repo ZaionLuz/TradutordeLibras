@@ -38,23 +38,25 @@ Abra o endereço mostrado (normalmente <http://localhost:5173>) e clique em **Li
 | `src/coleta/Coleta.tsx` | Tela de coleta: consentimento, gravação e exportação |
 | `src/coleta/gravacao.ts` | Regras da gravação e formato do arquivo |
 | `src/coleta/contagem.ts` | Contagem regressiva que pode ser cancelada |
-| `src/sinais/sinais.ts` | Os 13 sinais desenhados: os 21 pontos de cada um e como fazer |
+| `src/sinais/sinais.ts` | Os 27 sinais desenhados: os 21 pontos de cada um e como fazer |
 | `src/sinais/desenho.ts` | Transforma os 21 pontos no contorno da mão (na tela: `Mao.tsx`) |
 | `src/sinais/Guia.tsx` | Mostra como fazer cada letra |
 | `src/sinais/Escrita.tsx` | O texto, com a mão de cada letra em cima |
 | `src/reconhecimento/Reconhecimento.tsx` | Liga a câmera ao modelo e mostra a letra, a confiança e o texto |
-| `src/reconhecimento/alfabeto.ts` | Separa as 27 letras: as que o modelo conhece, as que faltam e as que têm movimento |
+| `src/reconhecimento/alfabeto.ts` | As 27 letras e quem lê cada uma: o modelo, uma regra ou, no futuro, o movimento |
 | `src/texto/montagem.ts` | Monta palavras: quando a letra entra, espaço, apagar e limpar |
 | `src/voz/` | Fala o texto com uma voz local em pt-BR |
 | `src/modelo/carregar.ts` | Baixa o modelo e o onnxruntime-web quando a câmera é ligada |
 | `src/modelo/metadados.ts` | Confere se o `letras.json` serve para esta versão do app |
 | `src/modelo/normalizar.ts` | Prepara os pontos para o modelo (mesma conta de `treino/normalizar.py`) |
-| `src/modelo/reconhecedor.ts` | Passa os quadros ao modelo, uma conta por vez |
+| `src/modelo/formas.ts` | Lê por regras de geometria as letras que o modelo não aprendeu |
+| `src/modelo/reconhecedor.ts` | Passa os quadros às regras e ao modelo, uma conta por vez |
 | `src/modelo/interpretar.ts` | Decide entre letra, "nenhum sinal" e "não reconhecido" |
 | `src/extracao/` | Tira os pontos das fotos de um conjunto público ([passos](../docs/datasets.md)) |
 | `csp.ts` | Regra que bloqueia conexões externas |
 | `scripts/copiar-wasm.mjs` | Copia o WebAssembly do MediaPipe para `public/` |
 | `scripts/copiar-modelo.mjs` | Copia o modelo treinado para `public/` |
+| `scripts/medir-formas.mjs` | Conta quantas mãos reais as regras tomariam por engano |
 | `scripts/publicar.mjs` | Envia `dist/` para o ramo `gh-pages` |
 | `scripts/extrair-pontos.mjs` | Serve as fotos à página de extração e salva os pontos em `dados/publico/` |
 | `public/models/` | Modelo do detector de mãos (MediaPipe) |

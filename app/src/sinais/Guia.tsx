@@ -1,21 +1,29 @@
 import { memo, useState } from 'react'
 import type { Classe } from '../coleta/gravacao.ts'
-import { separarAlfabeto } from '../reconhecimento/alfabeto.ts'
+import { ALFABETO, quemLe, type Leitor, type Letra } from '../reconhecimento/alfabeto.ts'
 import Mao from './Mao.tsx'
-import { LETRAS_DESENHADAS, SINAIS, type LetraDesenhada } from './sinais.ts'
+import { SINAIS } from './sinais.ts'
+
+/** O que avisar sobre a letra escolhida. As do modelo foram medidas em fotos de mãos reais. */
+const NOTAS: Partial<Record<Leitor, string>> = {
+  regra: 'Letra nova: ainda não foi testada com mãos reais.',
+  movimento: 'Tem movimento: o app ainda não lê.',
+  ninguem: 'O modelo atual ainda não reconhece esta letra.',
+}
 
 interface Props {
   /** A letra que a câmera está reconhecendo agora. */
-  atual: Classe | null
+  atual: Letra | null
   /** As classes do modelo; null quando não há modelo. */
   conhecidas: readonly Classe[] | null
 }
 
-/** Mostra como fazer cada letra que o app reconhece. */
+/** Mostra como fazer cada letra do alfabeto. */
 function Guia({ atual, conhecidas }: Props) {
-  const [escolhida, setEscolhida] = useState<LetraDesenhada>('L')
+  const [escolhida, setEscolhida] = useState<Letra>('L')
   const [esquerda, setEsquerda] = useState(false)
-  const { aindaNao, comMovimento } = separarAlfabeto(conhecidas)
+  const nota = NOTAS[quemLe(escolhida, conhecidas)]
+  const lidasPor = (leitor: Leitor) => ALFABETO.filter((letra) => quemLe(letra, conhecidas) === leitor).join(' ')
 
   const lado = (paraEsquerda: boolean, nome: string) => (
     <button type="button" aria-pressed={esquerda === paraEsquerda} onClick={() => setEsquerda(paraEsquerda)}>
@@ -35,11 +43,12 @@ function Guia({ atual, conhecidas }: Props) {
         <Mao letra={escolhida} esquerda={esquerda} />
         <p>
           <b>{escolhida}</b> <span>{SINAIS[escolhida].comoFazer}</span>
+          {nota && <small>{nota}</small>}
         </p>
       </div>
 
       <ul className="tipos">
-        {LETRAS_DESENHADAS.map((letra) => (
+        {ALFABETO.map((letra) => (
           <li key={letra}>
             <button
               type="button"
@@ -56,13 +65,11 @@ function Guia({ atual, conhecidas }: Props) {
 
       <div className="faltam">
         <p className="dica">A câmera funciona como um espelho: copie o desenho do jeito que você o vê.</p>
-        {aindaNao.length > 0 && (
-          <p>
-            <b>{aindaNao.join(' ')}</b> Ainda não reconhece.
-          </p>
-        )}
         <p>
-          <b>{comMovimento.join(' ')}</b> Têm movimento e ficam para a próxima versão.
+          <b>{lidasPor('regra')}</b> São novas: ainda não foram testadas com mãos reais.
+        </p>
+        <p>
+          <b>{lidasPor('movimento')}</b> Têm movimento e ficam para a próxima versão.
         </p>
       </div>
     </section>

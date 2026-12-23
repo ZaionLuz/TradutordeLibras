@@ -192,6 +192,15 @@ button.ligacao {
   fill: var(--fundo);
 }
 
+/* o movimento do sinal */
+.mao .seta {
+  stroke-linecap: round;
+}
+
+.mao .seta:not(.vao) {
+  stroke: var(--seta, var(--ambar));
+}
+
 .mao .pontos line {
   stroke: #8a2b52;
   stroke-width: 0.03;
@@ -713,6 +722,13 @@ progress::-moz-progress-bar {
   line-height: 1.35;
 }
 
+.modelo small {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--areia);
+}
+
 .modelo b {
   display: block;
   font-size: 3.5rem;
@@ -769,6 +785,7 @@ progress::-moz-progress-bar {
 .tipos button[aria-pressed='true'] .mao {
   --tinta: var(--vinho);
   --fundo: var(--marfim);
+  --seta: #b3003f;
 }
 
 .tipos button[aria-pressed='true']::before {
@@ -832,12 +849,12 @@ progress::-moz-progress-bar {
 
   .guia .tipos {
     grid-area: tipos;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(9, 1fr);
     row-gap: 1.25rem;
   }
 
   .guia .tipos .mao {
-    height: 8.2rem;
+    height: 5.5rem;
   }
 
   .guia .faltam {
@@ -931,7 +948,7 @@ progress::-moz-progress-bar {
   }
 
   .pagina[data-tela='uso'] .guia .tipos {
-    grid-template-columns: repeat(13, 1fr);
+    grid-template-columns: repeat(14, 1fr);
     row-gap: 0.25rem;
   }
 

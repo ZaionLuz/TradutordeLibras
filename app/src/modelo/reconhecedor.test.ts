@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { Classe } from '../coleta/gravacao.ts'
 import type { Ponto, Quadro } from '../maos/quadro.ts'
+import { naPosicao } from '../sinais/desenho.ts'
+import { SINAIS } from '../sinais/sinais.ts'
 import { normalizar } from './normalizar.ts'
 import { criarReconhecedor } from './reconhecedor.ts'
 
@@ -14,15 +16,20 @@ const quadro: Quadro = {
   pontosMundo: pontos,
 }
 
+/** A câmera vendo o desenho de uma letra. */
+function quadroDe(letra: keyof typeof SINAIS): Quadro {
+  const vistos = naPosicao(SINAIS[letra]).map(([x, y]): Ponto => [0.5 - x / 8, 0.6 - y / 6, 0])
+  return { ...quadro, pontos: vistos }
+}
+
 /** O modelo só responde quando o teste manda, para dar para simular a demora. */
-function montar() {
+function montar(classes: Classe[] = ['A', 'B', 'nenhum']) {
   const pedidos: {
     entrada: number[]
     responder: (probabilidades: number[]) => Promise<void>
     falhar: (erro: Error) => Promise<void>
   }[] = []
   const esperar = () => new Promise<void>((resolve) => setTimeout(resolve))
-  const classes: Classe[] = ['A', 'B', 'nenhum']
   const aoLer = vi.fn()
   const aoFalhar = vi.fn()
   const reconhecedor = criarReconhecedor(
@@ -79,6 +86,34 @@ describe('criarReconhecedor', () => {
     expect(aoLer).toHaveBeenCalledExactlyOnceWith({ tipo: 'sem-mao' })
     await pedidos[0].responder([0.9, 0.05, 0.05])
     expect(aoLer).toHaveBeenCalledTimes(1)
+  })
+
+  it('lê por regra, na hora e sem o modelo, uma letra que ele não aprendeu', () => {
+    const { reconhecedor, pedidos, aoLer } = montar()
+    reconhecedor.receber(quadroDe('Y'))
+    expect(aoLer).toHaveBeenCalledExactlyOnceWith({ tipo: 'letra', letra: 'Y', confianca: null })
+    expect(pedidos).toHaveLength(0)
+  })
+
+  it('deixa a letra com o modelo quando ele aprendeu', () => {
+    const { reconhecedor, pedidos, aoLer } = montar(['A', 'F'])
+    reconhecedor.receber(quadroDe('F'))
+    expect(aoLer).not.toHaveBeenCalled()
+    expect(pedidos).toHaveLength(1)
+  })
+
+  it('a mão de H e K parada avisa que falta o movimento', () => {
+    const { reconhecedor, aoLer } = montar()
+    reconhecedor.receber(quadroDe('K'))
+    expect(aoLer).toHaveBeenCalledExactlyOnceWith({ tipo: 'falta-movimento' })
+  })
+
+  it('ignora o resultado atrasado do modelo quando uma regra já leu a mão nova', async () => {
+    const { reconhecedor, pedidos, aoLer } = montar()
+    reconhecedor.receber(quadro)
+    reconhecedor.receber(quadroDe('Y'))
+    await pedidos[0].responder([0.9, 0.05, 0.05])
+    expect(aoLer).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ letra: 'Y' }))
   })
 
   it('não entrega nada depois de parar', async () => {

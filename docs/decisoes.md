@@ -24,6 +24,17 @@ A rotação não é corrigida: a orientação da mão ajuda a diferenciar letras
 
 Os casos de `fixtures/normalizacao.json` rodam nas duas linguagens, e um teste em Python ainda compara as duas em mãos sorteadas. Se a conta mudar, aumente `VERSAO_DA_NORMALIZACAO` nos dois arquivos e nos casos: um modelo treinado só vale para a mesma versão.
 
+## Letras lidas por regras
+
+O conjunto público não tem fotos válidas de F G M N P Q T X Y. A primeira tentativa foi montar mãos de treino trocando dedos entre mãos reais. Para testar, uma letra que tem fotos foi treinada só com mãos montadas e medida nas fotos dela. O critério, fixado antes, era uma média de 80% em I, V, U e W. O resultado foi I 98,7%, W 91,6%, V 56,3% e U 0%, média de 62%: reprovado. A montagem funciona quando muda um dedo inteiro e falha quando a diferença é fina, como entre U e R.
+
+Por isso essas letras saem de regras de geometria (`app/src/modelo/formas.ts`): quais dedos estão esticados, onde está o polegar e para onde a mão aponta. As regras só valem para letras que o modelo não aprendeu. As formas seguem o [quadro do libras.com.br](https://www.libras.com.br/ct__images/artigos/alfabeto-manual/_v/alfabeto-manual/alfabeto-manual-800x1155.webp).
+
+- **Medido:** em 3.646 mãos reais das 13 letras do modelo, as regras tomariam 16 por engano (0,44%). Para repetir: `node scripts/medir-formas.mjs`, em `app/`.
+- **Não medido:** o acerto das letras novas, porque não há mãos reais fazendo-as. O app avisa isso no guia.
+
+H e K têm a mesma mão, e Ç, J e Z têm a de C, I e do indicador esticado: dependem do movimento, que o app ainda não lê.
+
 ## Dados
 
 As amostras são coletadas pelo próprio app ([coleta.md](coleta.md)). Enquanto não há nenhuma, um conjunto público pode gerar um modelo provisório: o arquivo de pontos declara a fonte e a licença no lugar de pessoa e consentimento. Os conjuntos pesquisados, com as licenças e os passos, estão em [datasets.md](datasets.md).

@@ -16,6 +16,7 @@ const AVISOS = {
   'sem-mao': 'Mostre a mão para a câmera',
   nenhum: 'Nenhum sinal',
   'nao-reconhecido': 'Não reconhecido',
+  'falta-movimento': 'H ou K: falta o movimento',
 }
 
 interface Props {
@@ -115,7 +116,11 @@ export default function Reconhecimento(props: Props) {
         <div>
           {reconhecida ? (
             <>
-              <p className="estado">Confiança: {Math.floor(reconhecida.confianca * 100)}%</p>
+              <p className="estado">
+                {reconhecida.confianca === null
+                  ? 'Lida pela forma da mão'
+                  : `Confiança: ${Math.floor(reconhecida.confianca * 100)}%`}
+              </p>
               <progress value={andamento} aria-label="Tempo até a letra entrar no texto" />
               {/* a legenda separa a barra (tempo) da confiança */}
               <p className="dica">{andamento < 1 ? 'Segure para escrever.' : 'Letra escrita.'}</p>
