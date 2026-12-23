@@ -70,6 +70,7 @@ O modelo das letras é **provisório** e o número dele é otimista: treino e te
 ## Limitações
 
 - As 14 letras lidas por regras precisam de teste com pessoas fazendo o sinal.
+- Num teste com fotos viradas de cabeça para baixo, o detector não achou a mão do M, e a letra não saiu.
 - O J pode falhar se a curva for curta. Num computador lento, que lê perto de 20 imagens por segundo, as letras com movimento falham mais.
 - Dos sinais, só conhece os 28 da lista. Ele deixa passar cerca de um em cada quatro, e com a webcam pode ser pior.
 - O modelo das letras não conhece "nenhum sinal": uma mão qualquer, ou uma letra que ele não aprendeu, pode sair como uma letra.

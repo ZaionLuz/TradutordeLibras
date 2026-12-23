@@ -29,7 +29,7 @@ As mesmas gravações também passaram pelo código do site, quadro a quadro, e 
 **O que isso não prova:**
 
 - As gravações têm fundo, luz e distância parecidos, e os pontos já vêm prontos, de outra versão do detector. Com uma webcam comum, o acerto pode ser bem menor. Ninguém mediu ainda.
-- São só seis pessoas.
+- São só seis pessoas, filmadas da cabeça à cintura. Perto demais da câmera, uma das mãos pode sair da imagem.
 - Nenhuma pessoa surda ou fluente em Libras revisou a lista, os exemplos nem os textos.
 - Um sinal pode ter outra forma em outra região.
 
@@ -99,7 +99,7 @@ O MINDS-Libras tem 12 pessoas e licença livre, mas são 20 sinais em cerca de 6
 ## Como funciona
 
 1. **Achar o sinal** (`app/src/vocabulario/separador.ts`). O sinal termina quando as mãos ficam paradas por 0,7 s. Nas gravações, 98,5% não têm pausa interna maior que isso.
-2. **Recortar** (`treino/trecho_de_sinal.py` e `trecho.ts`). A subida e a descida das mãos saem, porque dependem de onde elas descansam. O resto vira 32 passos no tempo, com o tamanho medido em palmas da mão. A mão que não se mexe é ignorada. Um teste compara as duas linguagens.
+2. **Recortar** (`treino/trecho_de_sinal.py` e `trecho.ts`). A subida e a descida das mãos saem, porque dependem de onde elas descansam. O resto vira 32 passos no tempo, com o tamanho medido em palmas da mão. A mão que não se mexe é ignorada. Esquerda e direita são as da pessoa, no conjunto e no site: conferido em 445 gravações, em 99,5% dos casos o pulso está junto do braço do mesmo lado. Um teste compara as duas linguagens.
 3. **Reconhecer.** Uma rede pequena (353 KB), com três camadas de convolução no tempo, recebe as duas mãos e devolve uma probabilidade por sinal.
 4. **Recusar.** A classe "outro" aprendeu com metade dos sinais reprovados; a outra metade a rede nunca viu, e serve para medir os enganos. O limiar é o menor que aceita no máximo 10% deles: 0,8.
 
@@ -109,7 +109,7 @@ O rosto e o tronco não entram. Com os ombros, o acerto foi quase igual (76,4% c
 
 - **Uma pessoa fica de fora por vez**, inclusive na escolha dos sinais e do limiar. São 64 treinos, cerca de 10 minutos sem placa de vídeo.
 - **Controle contra atalhos.** Uma rede que só vê a duração, a posição e o tamanho das mãos acerta 15,2%, e o acaso, 2,3%. O resto vem do movimento e da forma das mãos.
-- **Um ajuste feito depois do primeiro resultado.** A primeira medida, sem tirar a subida e a descida das mãos, deu 76,2% nos 44 sinais; com o recorte, 84,6%. Como a ideia veio depois de ver o número, parte do ganho pode ser sorte. Depois disso nada mais foi ajustado.
+- **Um ajuste feito depois do primeiro resultado.** A primeira medida, sem tirar a subida e a descida das mãos, deu 76,2% nos 44 sinais; com o recorte, 84,6% nesse teste e 84,3% no treino final, o da tabela. Como a ideia veio depois de ver o número, parte do ganho pode ser sorte. Depois disso nada mais foi ajustado.
 
 ## Repetir
 
