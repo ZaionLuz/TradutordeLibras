@@ -12,6 +12,7 @@
     "prebuild": "node scripts/copiar-wasm.mjs && node scripts/copiar-modelo.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
+    "publicar": "npm run build && node scripts/publicar.mjs",
     "test": "vitest run",
     "lint": "oxlint"
   },

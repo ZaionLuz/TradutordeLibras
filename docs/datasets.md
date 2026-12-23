@@ -70,4 +70,4 @@ Dentro de `treino/`:
 
 Baixar só com autorização e citar os autores (a CC BY exige). Para o do Mendeley: Passos, Bianka Tallita; Fernandes, Anita M. R.; Comunello, Eros (2020), "Brazilian Sign Language Alphabet", Mendeley Data, v5, <https://doi.org/10.17632/k4gs3bmx5k.5>.
 
-Por causa do conflito de licença, as fotos, os pontos e o modelo gerados a partir dele ficam só no computador.
+Por causa do conflito de licença, as fotos e os pontos ficam só no computador. O modelo treinado com eles foi publicado junto com o site (ramo `gh-pages`), com crédito aos autores das fotos. O ramo principal não o inclui: quem baixa o código precisa gerar o seu.

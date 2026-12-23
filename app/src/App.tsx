@@ -133,12 +133,14 @@ export default function App() {
       <footer className="rodape">
         <p>
           Feito por <a href="https://zaionluz.github.io/Portifolio/">Zaion</a>, estudante de Ciência da
-          Computação.
+          Computação. O{' '}
+          <a href="https://github.com/ZaionLuz/TradutordeLibras">código está no GitHub</a>.
         </p>
         <p>
           O modelo aprendeu com fotos do conjunto{' '}
           <a href="https://doi.org/10.17632/k4gs3bmx5k.5">Brazilian Sign Language Alphabet</a>, de
-          Passos, Fernandes e Comunello.
+          Passos, Fernandes e Comunello, publicado com a licença{' '}
+          <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a>.
         </p>
         {tela !== 'coleta' && (
           <p>

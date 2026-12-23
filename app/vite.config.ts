@@ -19,6 +19,8 @@ const politicaNoHtml: Plugin = {
 }
 
 export default defineConfig({
+  // endereços relativos: o mesmo dist/ funciona na raiz e em /TradutordeLibras/ (GitHub Pages)
+  base: './',
   plugins: [react(), politicaNoHtml],
   // prepara os dois na partida: sem isso o Vite recarrega a página quando a câmera é ligada
   optimizeDeps: { include: ['@mediapipe/tasks-vision', 'onnxruntime-web/wasm'] },

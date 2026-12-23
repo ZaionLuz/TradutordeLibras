@@ -54,6 +54,16 @@ As amostras são coletadas pelo próprio app ([coleta.md](coleta.md)). Enquanto 
 
 **Testado em 22/12/2026** com um modelo treinado só com pontos inventados, descartado em seguida (não mede reconhecimento): no modo de desenvolvimento, o navegador deu as mesmas probabilidades do Python até a sexta casa; a versão de build carregou o modelo e não atendeu nenhum pedido externo.
 
+## Publicação
+
+O site fica no GitHub Pages, no ramo `gh-pages`. Para atualizar, rode `npm run publicar` dentro de `app/`.
+
+- A versão é gerada neste computador, e não no GitHub Actions, porque o modelo treinado fica fora do git: o Actions publicaria um site que não reconhece nada. O comando para se faltar o modelo ou se houver mudanças sem commit.
+- Os endereços dos arquivos são relativos, então a mesma pasta funciona na raiz e em `/TradutordeLibras/`.
+- Do MediaPipe vai só a variante que o app usa. As outras somavam 50 MB.
+- O GitHub Pages não deixa configurar cabeçalhos, por isso a CSP vai numa `<meta>` da página.
+- A imagem da câmera continua só no navegador. Como em qualquer site, a hospedagem vê o acesso: o GitHub [registra o endereço IP](https://docs.github.com/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) de quem visita.
+
 ## Métricas do MediaPipe
 
 O pacote `@mediapipe/tasks-vision` 1.5.0 tenta enviar métricas para `odml.pa.googleapis.com/v1/log` e não tem opção para desligar isso. Relatos de outros desenvolvedores indicam dados de uso e desempenho, sem imagem nem pontos; não inspecionamos o conteúdo.

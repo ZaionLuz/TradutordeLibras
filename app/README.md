@@ -19,6 +19,7 @@ Abra o endereço mostrado (normalmente <http://localhost:5173>) e clique em **Li
 | `npm run build` | Confere os tipos e gera a versão final |
 | `npm run preview` | Serve a versão final, com o bloqueio de rede completo |
 | `npm run lint` | Procura problemas no código |
+| `npm run publicar` | Gera a versão final e envia para o site ([como funciona](../docs/decisoes.md#publicação)) |
 
 ## Modelo
 
@@ -54,5 +55,6 @@ Abra o endereço mostrado (normalmente <http://localhost:5173>) e clique em **Li
 | `csp.ts` | Regra que bloqueia conexões externas |
 | `scripts/copiar-wasm.mjs` | Copia o WebAssembly do MediaPipe para `public/` |
 | `scripts/copiar-modelo.mjs` | Copia o modelo treinado para `public/` |
+| `scripts/publicar.mjs` | Envia `dist/` para o ramo `gh-pages` |
 | `scripts/extrair-pontos.mjs` | Serve as fotos à página de extração e salva os pontos em `dados/publico/` |
 | `public/models/` | Modelo do detector de mãos (MediaPipe) |
