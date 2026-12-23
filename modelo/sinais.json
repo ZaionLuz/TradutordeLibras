@@ -1,0 +1,51 @@
+{
+  "classes": [
+    "AINDA",
+    "ALGUNS",
+    "CADASTRAR",
+    "CAIR",
+    "CÔMODO",
+    "DATA",
+    "DEZ",
+    "DIGITAL",
+    "E-MAIL",
+    "HAVER",
+    "INFORMAR",
+    "INSTÁVEL",
+    "INTERVENÇÃO",
+    "JÁ",
+    "MENOS",
+    "PAGO",
+    "PÁGINA",
+    "QUERO",
+    "RUA",
+    "SIM",
+    "SOLICITAR",
+    "TERCEIROS",
+    "TODA",
+    "TRINTA",
+    "URGÊNCIA",
+    "VENCIMENTO",
+    "WHATSAPP",
+    "ÁRVORE",
+    "outro"
+  ],
+  "limiar": 0.8,
+  "versaoDoTrecho": 1,
+  "pessoas": 6,
+  "medido": {
+    "gravacoes": 767,
+    "maisProvavelCerto": 0.9074315514993481,
+    "certos": 0.7692307692307693,
+    "trocados": 0.001303780964797914,
+    "semResposta": 0.22946544980443284,
+    "desconhecidos": 276,
+    "desconhecidosAceitos": 0.09420289855072464
+  },
+  "fonte": {
+    "nome": "LIBRAS-EQT-UECE",
+    "endereco": "https://doi.org/10.5281/zenodo.21398895",
+    "licenca": "CC BY-NC 4.0"
+  },
+  "criadoEm": "2026-12-23"
+}
