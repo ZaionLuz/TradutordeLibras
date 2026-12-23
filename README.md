@@ -1,64 +1,85 @@
 # TradutordeLibras
 
-Reconhecedor do **alfabeto manual de Libras** que roda no navegador: a webcam lê a mão, o app identifica a letra e monta um texto que pode ser falado em voz alta.
+Lê o **alfabeto manual de Libras** pela webcam, monta a palavra e fala o texto. Tudo roda no navegador.
 
-Este projeto **não é um tradutor de Libras**. Libras é uma língua com gramática própria; a versão 1 reconhece apenas letras sem movimento.
+**[Abrir o site](https://zaionluz.github.io/TradutordeLibras/)** (precisa de uma webcam; a imagem não sai do seu computador)
 
-## Situação
+[![Seis mãos desenhadas soletram LIBRAS](app/public/compartilhar.png)](https://zaionluz.github.io/TradutordeLibras/)
 
-O aplicativo liga a webcam, mostra os pontos da mão, reconhece a letra, monta palavras e fala o texto. Também mostra como fazer cada sinal e coleta amostras.
+Apesar do nome do repositório, ele **não é um tradutor de Libras**. Libras é uma língua com gramática própria, que usa também o corpo e o rosto. A versão atual lê 13 letras que não têm movimento: A B C D E I L O R S U V W.
 
-O modelo é **provisório**: foi treinado com fotos de um conjunto público ([como gerar](docs/datasets.md)) e conhece 13 letras (A B C D E I L O R S U V W). Uma pessoa usou o app com a webcam e contou que funcionou bem, sem contar os acertos por letra; o modelo atual, treinado depois disso, ainda não foi testado com a mão de uma pessoa. O modelo não vem no repositório: sem gerá-lo ou treinar um próprio, o app **não reconhece letras**. Ainda não há amostras de pessoas.
+## O que ele faz
 
-Para rodar, veja [app/README.md](app/README.md). Para coletar amostras, [docs/coleta.md](docs/coleta.md). Para treinar, [treino/README.md](treino/README.md).
-
-## Versão 1
-
-- Reconhecer 20 letras sem movimento: A B C D E F G I L M N O P Q R S T U V W.
-- Classe extra "nenhum sinal"; com confiança baixa, mostrar "não reconhecido".
-- Montar palavras: a letra entra quando fica estável por cerca de 1 segundo. Espaço, apagar e limpar.
-- Falar o texto em português (pt-BR).
-- Mostrar os pontos da mão, a letra prevista e a confiança.
-
-Ficam para a fase 2 as letras com movimento: Ç H J K X Y Z. Por isso a versão 1 não consegue escrever palavras que usem essas letras.
-
-Fora da versão 1: frases, gramática, expressão facial, login, backend e app mobile.
+- Mostra os 21 pontos da mão, a letra reconhecida e a confiança.
+- Põe a letra no texto quando ela fica parada por cerca de 1 segundo. Tem espaço, apagar e limpar.
+- Fala o texto em português do Brasil.
+- Mostra "não reconhecido" quando a confiança é baixa, em vez de chutar.
+- Ensina a fazer cada letra, com desenhos para a mão direita e a esquerda.
+- Coleta amostras para treinar um modelo próprio, com consentimento e só com os pontos da mão.
 
 ## Como funciona
 
-1. O MediaPipe Hand Landmarker encontra 21 pontos na mão.
-2. Os pontos são normalizados (relativos ao pulso, na escala da mão, mão esquerda espelhada).
-3. Uma rede neural pequena (MLP), treinada em PyTorch, classifica os pontos.
-4. O modelo é exportado em ONNX e roda no navegador com onnxruntime-web.
+```mermaid
+flowchart TB
+  subgraph treino ["Treino: uma vez, no computador"]
+    direction LR
+    fotos["Fotos de um<br/>conjunto público"] --> p1["MediaPipe:<br/>21 pontos da mão"] --> n1["Normalização<br/>em Python"] --> rede["Rede pequena<br/>em PyTorch"] --> onnx["Modelo<br/>em ONNX"]
+  end
+  subgraph site ["Site: a cada quadro, no navegador"]
+    direction LR
+    cam["Webcam"] --> p2["MediaPipe:<br/>21 pontos da mão"] --> n2["Normalização<br/>em TypeScript"] --> ort["Modelo no<br/>ONNX Runtime Web"] --> txt["Palavra<br/>e voz"]
+  end
+  treino --> site
+```
 
-## Privacidade e acessibilidade
+- **Pontos, não imagem.** A rede recebe só a posição dos 21 pontos, então é pequena (66 KB) e não vê o fundo, a roupa nem a pele.
+- **Normalização.** Os pontos são contados a partir do pulso e divididos pelo tamanho da mão, e a mão esquerda é espelhada. Longe ou perto, direita ou esquerda, o mesmo sinal gera quase os mesmos números.
+- **Python e TypeScript iguais.** O treino e o site fazem essa conta em linguagens diferentes. Os dois passam pelos mesmos casos de teste, em `fixtures/`.
 
-- A imagem da câmera não sai do navegador.
-- A coleta de dados guarda só os pontos da mão, nunca foto ou vídeo, e pede consentimento.
-- Amostras de pessoas não são enviadas para o GitHub.
-- Interface com bom contraste, uso por teclado e nada que dependa só de som.
-
-## Estrutura
-
-| Pasta | Conteúdo |
-|---|---|
-| `app/` | Aplicativo web (Vite, React, TypeScript) |
-| `treino/` | Treino do modelo (Python, PyTorch) |
-| `fixtures/` | Dados inventados para testar TypeScript e Python com os mesmos casos |
-| `dados/amostras/` | Amostras coletadas (ignoradas pelo git) |
-| `dados/publico/` | Pontos tirados de conjuntos públicos (ignorados pelo git) |
-| `docs/` | Decisões e fontes |
-
-## Etapas
-
-- [x] 0. Repositório, estrutura de pastas e README inicial
-- [x] 1. Webcam e pontos da mão na tela
-- [x] 2. Tela de coleta e exportação
-- [ ] 3. Treino, com acurácia por letra e matriz de confusão (só há o modelo provisório; falta treinar com amostras de pessoas)
-- [x] 4. Modelo rodando ao vivo no navegador (com o modelo provisório)
-- [x] 5. Montagem de palavras, voz e visual
-- [ ] 6. README final com demo, arquitetura, resultados e limitações
+O porquê de cada escolha está em [docs/decisoes.md](docs/decisoes.md).
 
 ## Resultados
 
-Só há os do modelo provisório ([detalhes](docs/resultados-provisorios.md)): média de 95,4% nas 13 letras, de 73,4% (O) a 100% (S). É um número **otimista**: treino e teste vêm das mesmas sequências de fotos de um conjunto público, e ele não diz como o modelo se sai com a sua mão.
+O modelo é **provisório**. A média é de **95,4%** nas 13 letras, de 73,4% (O) a 100% (S), medida em 3.646 mãos de um conjunto público de fotos. Veja a [tabela por letra e a matriz de confusão](docs/resultados-provisorios.md).
+
+É um número otimista: treino e teste vêm das mesmas sequências de fotos, e o conjunto não diz quantas pessoas aparecem. Com webcam, só uma pessoa usou o app até agora, com o modelo anterior, e os acertos não foram contados.
+
+## Limitações
+
+- Faltam 14 letras: F G M N P Q T, sem movimento, e Ç H J K X Y Z, com movimento.
+- O modelo não conhece "nenhum sinal": uma mão qualquer, ou uma letra que ele não aprendeu, pode sair como uma letra.
+- Não foi medido com pessoas diferentes.
+- Nenhuma pessoa surda ou fluente em Libras revisou os desenhos nem os textos.
+- Não lê sinais, frases nem expressão facial.
+
+## Privacidade e acessibilidade
+
+- A imagem da câmera não é enviada nem gravada, e uma regra da página bloqueia conexões para outros sites.
+- A coleta guarda só os pontos da mão, nunca foto ou vídeo, em um arquivo que fica com quem coletou.
+- Funciona por teclado, tem textos para leitor de tela, bom contraste e nada que dependa só de som.
+
+## Rodar no computador
+
+Precisa do Node 22.12 ou mais novo.
+
+```
+cd app
+npm install
+npm run dev
+```
+
+O modelo não vem no repositório: sem ele, o app mostra os pontos e avisa que não reconhece letras. Para gerar um, veja [treino/README.md](treino/README.md).
+
+| Pasta | Conteúdo |
+|---|---|
+| [`app/`](app/README.md) | Site (Vite, React, TypeScript) |
+| [`treino/`](treino/README.md) | Treino do modelo (Python, PyTorch) |
+| `fixtures/` | Casos inventados que testam TypeScript e Python |
+| `dados/` | Amostras e pontos, que ficam só no computador |
+| `docs/` | [Decisões](docs/decisoes.md), [conjuntos de dados](docs/datasets.md), [coleta](docs/coleta.md) e [resultados](docs/resultados-provisorios.md) |
+
+## Créditos
+
+- Fotos do treino: [Brazilian Sign Language Alphabet](https://doi.org/10.17632/k4gs3bmx5k.5), de Passos, Fernandes e Comunello (CC BY 4.0), que reúne imagens do ASL Alphabet, do Kaggle. O que cada licença diz está em [docs/datasets.md](docs/datasets.md).
+- [MediaPipe](https://github.com/google-ai-edge/mediapipe), do Google (Apache 2.0), e [ONNX Runtime](https://github.com/microsoft/onnxruntime), da Microsoft (MIT).
+- Letra [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), do Braille Institute (OFL 1.1).
