@@ -1,4 +1,5 @@
 import { SEM_SINAL, type Classe } from '../coleta/gravacao.ts'
+import type { MovimentoLido } from '../movimento/movimento.ts'
 import type { Letra } from '../reconhecimento/alfabeto.ts'
 
 /** O que mostrar na tela para um quadro. */
@@ -10,6 +11,8 @@ export type Leitura =
   | { tipo: 'falta-movimento' }
   /** `confianca` é null quando a letra foi lida por uma regra: só o modelo sabe dizer quanto confia. */
   | { tipo: 'letra'; letra: Letra; confianca: number | null }
+  /** Entregue uma vez, quando o movimento termina. */
+  | ({ tipo: 'movimento' } & MovimentoLido)
 
 /** Com confiança baixa, não diz qual era o palpite. */
 export function interpretar(

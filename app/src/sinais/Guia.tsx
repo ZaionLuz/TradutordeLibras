@@ -4,12 +4,13 @@ import { ALFABETO, quemLe, type Leitor, type Letra } from '../reconhecimento/alf
 import Mao from './Mao.tsx'
 import { SINAIS } from './sinais.ts'
 
-/** O que avisar sobre a letra escolhida. As do modelo foram medidas em fotos de mãos reais. */
+/** O que avisar sobre a letra escolhida. */
 const NOTAS: Partial<Record<Leitor, string>> = {
-  regra: 'Letra nova: ainda não foi testada com mãos reais.',
-  movimento: 'Tem movimento: o app ainda não lê.',
+  movimento: 'Comece e termine com a mão parada.',
   ninguem: 'O modelo atual ainda não reconhece esta letra.',
 }
+/** O J começa com a mão do I e o substitui: sem soltar entre os dois, "beijo" viraria "bejo". */
+const NOTA_DO_J = ' Em “beijo”, desfaça o sinal entre o I e o J.'
 
 interface Props {
   /** A letra que a câmera está reconhecendo agora. */
@@ -23,7 +24,7 @@ function Guia({ atual, conhecidas }: Props) {
   const [escolhida, setEscolhida] = useState<Letra>('L')
   const [esquerda, setEsquerda] = useState(false)
   const nota = NOTAS[quemLe(escolhida, conhecidas)]
-  const lidasPor = (leitor: Leitor) => ALFABETO.filter((letra) => quemLe(letra, conhecidas) === leitor).join(' ')
+  const semMedida = ALFABETO.filter((letra) => ['regra', 'movimento'].includes(quemLe(letra, conhecidas)))
 
   const lado = (paraEsquerda: boolean, nome: string) => (
     <button type="button" aria-pressed={esquerda === paraEsquerda} onClick={() => setEsquerda(paraEsquerda)}>
@@ -43,7 +44,12 @@ function Guia({ atual, conhecidas }: Props) {
         <Mao letra={escolhida} esquerda={esquerda} />
         <p>
           <b>{escolhida}</b> <span>{SINAIS[escolhida].comoFazer}</span>
-          {nota && <small>{nota}</small>}
+          {nota && (
+            <small>
+              {nota}
+              {escolhida === 'J' && NOTA_DO_J}
+            </small>
+          )}
         </p>
       </div>
 
@@ -66,10 +72,7 @@ function Guia({ atual, conhecidas }: Props) {
       <div className="faltam">
         <p className="dica">A câmera funciona como um espelho: copie o desenho do jeito que você o vê.</p>
         <p>
-          <b>{lidasPor('regra')}</b> São novas: ainda não foram testadas com mãos reais.
-        </p>
-        <p>
-          <b>{lidasPor('movimento')}</b> Têm movimento e ficam para a próxima versão.
+          <b>{semMedida.join(' ')}</b> São letras novas: ainda não medimos quanto o app acerta nelas.
         </p>
       </div>
     </section>

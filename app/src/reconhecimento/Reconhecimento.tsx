@@ -12,11 +12,25 @@ import { useVoz } from '../voz/useVoz.ts'
 
 const SEM_MAO: Leitura = { tipo: 'sem-mao' }
 
-const AVISOS = {
-  'sem-mao': 'Mostre a mão para a câmera',
-  nenhum: 'Nenhum sinal',
-  'nao-reconhecido': 'Não reconhecido',
-  'falta-movimento': 'H ou K: falta o movimento',
+type LetraLida = Extract<Leitura, { letra: unknown }>
+
+/** O que dizer quando não há letra e, se ajudar, o que fazer. */
+const AVISOS: Record<Exclude<Leitura['tipo'], LetraLida['tipo']>, { estado: string; dica?: string }> = {
+  'sem-mao': { estado: 'Mostre a mão para a câmera' },
+  nenhum: { estado: 'Nenhum sinal' },
+  'nao-reconhecido': { estado: 'Não reconhecido', dica: 'Compare a sua mão com o desenho.' },
+  'falta-movimento': {
+    estado: 'H ou K: falta o movimento',
+    dica: 'Para o H, gire o punho. Para o K, suba a mão.',
+  },
+}
+
+function comoFoiLida(lida: LetraLida) {
+  if (lida.tipo === 'movimento') return 'Lida pelo movimento'
+  // só o modelo sabe dizer quanto confia
+  return lida.confianca === null
+    ? 'Lida pela forma da mão'
+    : `Confiança: ${Math.floor(lida.confianca * 100)}%`
 }
 
 interface Props {
@@ -64,10 +78,10 @@ export default function Reconhecimento(props: Props) {
     if (!reconhecendo || !modelo) return
     const reconhecedor = criarReconhecedor(
       modelo,
-      (lida) => {
+      (lida, agora) => {
         setLeitura(lida)
-        const letra = lida.tipo === 'letra' ? lida.letra : null
-        acionar({ tipo: 'leitura', letra, agora: performance.now() })
+        if (lida.tipo === 'movimento') acionar(lida)
+        else acionar({ tipo: 'leitura', letra: lida.tipo === 'letra' ? lida.letra : null, agora })
       },
       (falha) => setErro(`O reconhecimento parou. ${falha}`),
     )
@@ -81,13 +95,17 @@ export default function Reconhecimento(props: Props) {
     }
   }, [reconhecendo, modelo, acionar, aoQuadroRef])
 
-  const reconhecida = reconhecendo && leitura.tipo === 'letra' ? leitura : null
-  const andamento = reconhecida ? progresso(montagem, reconhecida.letra) : 0
+  const reconhecida = reconhecendo && 'letra' in leitura ? leitura : null
+  // a letra do movimento já entrou quando aparece
+  const andamento =
+    reconhecida?.tipo === 'letra' ? progresso(montagem, reconhecida.letra) : reconhecida ? 1 : 0
 
-  function estado() {
-    if (!ligada) return 'Ligue a câmera para continuar'
-    if (!cameraPronta || modelo === undefined) return 'Preparando o reconhecimento…'
-    return leitura.tipo === 'letra' ? '' : AVISOS[leitura.tipo]
+  function aviso() {
+    if (!ligada) return { estado: 'Ligue a câmera para continuar' }
+    if (!cameraPronta || modelo === undefined || 'letra' in leitura) {
+      return { estado: 'Preparando o reconhecimento…' }
+    }
+    return AVISOS[leitura.tipo]
   }
 
   function painel() {
@@ -107,6 +125,7 @@ export default function Reconhecimento(props: Props) {
       )
     }
     const duvida = cameraPronta && leitura.tipo === 'nao-reconhecido'
+    const { estado, dica } = aviso()
     return (
       <>
         {/* sem aria-live: a leitura muda o tempo todo e atrapalharia o leitor de tela */}
@@ -116,19 +135,15 @@ export default function Reconhecimento(props: Props) {
         <div>
           {reconhecida ? (
             <>
-              <p className="estado">
-                {reconhecida.confianca === null
-                  ? 'Lida pela forma da mão'
-                  : `Confiança: ${Math.floor(reconhecida.confianca * 100)}%`}
-              </p>
+              <p className="estado">{comoFoiLida(reconhecida)}</p>
               <progress value={andamento} aria-label="Tempo até a letra entrar no texto" />
               {/* a legenda separa a barra (tempo) da confiança */}
               <p className="dica">{andamento < 1 ? 'Segure para escrever.' : 'Letra escrita.'}</p>
             </>
           ) : (
             <>
-              <p className="estado">{estado()}</p>
-              {duvida && <p className="dica">Compare a sua mão com o desenho.</p>}
+              <p className="estado">{estado}</p>
+              {dica && <p className="dica">{dica}</p>}
             </>
           )}
         </div>

@@ -30,7 +30,7 @@ const tamanho = (a: Vetor) => Math.hypot(...a)
 const graus = (radianos: number) => (radianos * 180) / Math.PI
 
 /** Mede a mão a partir dos 63 números normalizados (a mão esquerda já chega espelhada). */
-function medir(entrada: readonly number[]) {
+export function medir(entrada: readonly number[]) {
   const ponto = (i: number): Vetor => [entrada[3 * i], entrada[3 * i + 1]]
   const palma = ponto(BASES.medio)
   const escala = tamanho(palma) || 1
@@ -62,8 +62,12 @@ function medir(entrada: readonly number[]) {
 }
 
 /** `desenho` tem um sinal por dedo, do indicador ao mindinho: 1 esticado, 0 dobrado. */
-const temOsDedos = (dedos: readonly number[], desenho: string) =>
+export const temOsDedos = (dedos: readonly number[], desenho: string) =>
   dedos.every((reta, i) => (desenho[i] === '1' ? reta > ESTICADO : reta < DOBRADO))
+
+/** O indicador esticado e os outros dedos fechados ou curvos, como no D. */
+export const soOIndicador = ([indicador, ...outros]: readonly number[]) =>
+  indicador > ESTICADO && outros.every((reta) => reta < ESTICADO)
 
 /** A forma que as regras reconhecem, ou null quando quem decide é o modelo. */
 export function lerForma(entrada: readonly number[]): Forma | null {

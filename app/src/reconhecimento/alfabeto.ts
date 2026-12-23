@@ -9,7 +9,9 @@ export type Letra = (typeof ALFABETO)[number]
 
 /** Lidas por regras de geometria (modelo/formas.ts) enquanto o modelo não as aprende. */
 const POR_REGRA: readonly Letra[] = ['F', 'G', 'M', 'N', 'P', 'Q', 'T', 'X', 'Y']
-const COM_MOVIMENTO: readonly Letra[] = ['Ç', 'H', 'J', 'K', 'Z']
+/** Só viram letra com o movimento (movimento/movimento.ts). */
+const COM_MOVIMENTO = ['Ç', 'H', 'J', 'K', 'Z'] as const satisfies readonly Letra[]
+export type LetraComMovimento = (typeof COM_MOVIMENTO)[number]
 
 export type Leitor = 'modelo' | 'regra' | 'movimento' | 'ninguem'
 
@@ -17,6 +19,6 @@ export type Leitor = 'modelo' | 'regra' | 'movimento' | 'ninguem'
 export function quemLe(letra: Letra, conhecidas: readonly Classe[] | null): Leitor {
   if ((conhecidas as readonly string[] | null)?.includes(letra)) return 'modelo'
   if (POR_REGRA.includes(letra)) return 'regra'
-  if (COM_MOVIMENTO.includes(letra)) return 'movimento'
+  if ((COM_MOVIMENTO as readonly Letra[]).includes(letra)) return 'movimento'
   return conhecidas ? 'ninguem' : 'modelo'
 }

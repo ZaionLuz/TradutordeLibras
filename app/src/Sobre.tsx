@@ -41,10 +41,10 @@ function Sobre({ aviso }: Props) {
             <div className="quadro">
               <span className="ficha">L</span>
             </div>
-            <h3>Uma rede neural escolhe a letra</h3>
+            <h3>As medidas viram uma letra</h3>
             <p>
-              Ela foi treinada em PyTorch para este projeto. Com pouca confiança, o app diz que não
-              reconheceu, em vez de chutar.
+              Uma rede neural, treinada para este projeto, lê as letras que têm fotos de treino. As
+              outras seguem regras: que dedos estão esticados e que caminho a mão faz.
             </p>
           </li>
         </ol>

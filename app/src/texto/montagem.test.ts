@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Letra } from '../reconhecimento/alfabeto.ts'
+import type { Letra, LetraComMovimento } from '../reconhecimento/alfabeto.ts'
 import { montar, MONTAGEM_VAZIA, progresso, type Acao } from './montagem.ts'
 
 /** Uma leitura a cada 50 ms, como se fosse a câmera. */
@@ -14,7 +14,12 @@ function simular() {
       }
       return filme
     },
-    fazer(tipo: Exclude<Acao['tipo'], 'leitura'>) {
+    /** Um movimento que começou com a mão que apareceu há `ms` e que, parada, mostrava `partida`. */
+    mover(letra: LetraComMovimento, ms: number, partida: Letra[]) {
+      montagem = montar(montagem, { tipo: 'movimento', letra, desde: agora - ms, substitui: partida })
+      return filme
+    },
+    fazer(tipo: Exclude<Acao['tipo'], 'leitura' | 'movimento'>) {
       montagem = montar(montagem, { tipo })
       return filme
     },
@@ -87,6 +92,33 @@ describe('montar palavras', () => {
 
   it('apagar com a letra ainda na mão não a escreve de novo', () => {
     expect(simular().ver('A', 1100).fazer('apagar').ver('A', 2000).texto).toBe('')
+  })
+
+  it('o movimento escreve a letra na hora', () => {
+    expect(simular().ver('A', 1100).ver('I', 400).mover('J', 400, ['I']).texto).toBe('AJ')
+  })
+
+  it('a letra de partida, escrita na mesma pose, vira a letra do movimento', () => {
+    expect(simular().ver('A', 1100).ver('C', 1500).mover('Ç', 1500, ['C']).texto).toBe('AÇ')
+  })
+
+  it('a letra de outra mão continua, mesmo sem soltar entre as duas', () => {
+    expect(simular().ver('L', 1100).ver('G', 400).mover('Z', 1500, ['D', 'G']).texto).toBe('LZ')
+  })
+
+  it('a mesma letra escrita antes, em outra pose, continua no texto', () => {
+    const filme = simular().ver('T', 1100).ver('I', 1400).ver(null, 400).ver('I', 400)
+    expect(filme.mover('J', 400, ['I']).texto).toBe('TIJ')
+  })
+
+  it('o movimento não apaga nada quando a letra de partida já saiu do fim do texto', () => {
+    expect(simular().ver('C', 1500).fazer('apagar').mover('Ç', 1500, ['C']).texto).toBe('Ç')
+    expect(simular().ver('C', 1500).fazer('espaco').mover('Ç', 1500, ['C']).texto).toBe('C Ç')
+    expect(simular().ver('C', 1500).fazer('limpar').mover('Ç', 1500, ['C']).texto).toBe('Ç')
+  })
+
+  it('dois movimentos seguidos não se apagam', () => {
+    expect(simular().ver('I', 500).mover('J', 500, ['I']).mover('J', 500, ['I']).texto).toBe('JJ')
   })
 
   it('informa quanto falta para a letra entrar', () => {

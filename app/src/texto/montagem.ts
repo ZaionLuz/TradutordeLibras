@@ -1,3 +1,4 @@
+import type { MovimentoLido } from '../movimento/movimento.ts'
 import type { Letra } from '../reconhecimento/alfabeto.ts'
 
 /** A letra entra depois deste tempo sendo reconhecida. */
@@ -16,6 +17,8 @@ export interface Montagem {
   foraMs: number
   /** A candidata já foi escrita: só entra de novo depois de ser solta. */
   jaEntrou: boolean
+  /** Quando a letra que está no fim do texto entrou pelo sinal; null depois de um botão. */
+  entrouEm: number | null
   ultimaLeitura: number | null
 }
 
@@ -25,12 +28,14 @@ export const MONTAGEM_VAZIA: Montagem = {
   estavelMs: 0,
   foraMs: 0,
   jaEntrou: false,
+  entrouEm: null,
   ultimaLeitura: null,
 }
 
 export type Acao =
   /** `letra` é null quando não há mão, não há sinal ou a confiança é baixa. */
   | { tipo: 'leitura'; letra: Letra | null; agora: number }
+  | ({ tipo: 'movimento' } & MovimentoLido)
   | { tipo: 'interromper' }
   | { tipo: 'espaco' }
   | { tipo: 'apagar' }
@@ -41,21 +46,29 @@ export function montar(montagem: Montagem, acao: Acao): Montagem {
   switch (acao.tipo) {
     case 'leitura':
       return ler(montagem, acao.letra, acao.agora)
+    case 'movimento': {
+      // a letra da mão de partida, se já foi escrita, vira a do movimento: C vira Ç, I vira J
+      const { entrouEm } = montagem
+      const nestaPose = entrouEm !== null && entrouEm >= acao.desde
+      const troca = nestaPose && acao.substitui.some((letra) => texto.endsWith(letra))
+      return { ...MONTAGEM_VAZIA, texto: (troca ? texto.slice(0, -1) : texto) + acao.letra }
+    }
     case 'interromper':
       return { ...MONTAGEM_VAZIA, texto }
     case 'espaco':
-      return !texto || texto.endsWith(' ') ? montagem : { ...montagem, texto: `${texto} ` }
+      if (!texto || texto.endsWith(' ')) return montagem
+      return { ...montagem, texto: `${texto} `, entrouEm: null }
     case 'apagar':
-      return { ...montagem, texto: texto.slice(0, -1) }
+      return { ...montagem, texto: texto.slice(0, -1), entrouEm: null }
     case 'limpar':
-      return { ...montagem, texto: '' }
+      return { ...montagem, texto: '', entrouEm: null }
   }
 }
 
 function ler(montagem: Montagem, letra: Letra | null, agora: number): Montagem {
   const { ultimaLeitura } = montagem
   const passou = ultimaLeitura === null ? 0 : Math.min(agora - ultimaLeitura, MAIOR_INTERVALO_MS)
-  let { texto, candidata, estavelMs, foraMs, jaEntrou } = montagem
+  let { texto, candidata, estavelMs, foraMs, jaEntrou, entrouEm } = montagem
 
   if (letra === candidata) {
     foraMs = 0
@@ -74,8 +87,9 @@ function ler(montagem: Montagem, letra: Letra | null, agora: number): Montagem {
   if (candidata !== null && !jaEntrou && estavelMs >= TEMPO_PARA_ENTRAR_MS) {
     texto += candidata
     jaEntrou = true
+    entrouEm = agora
   }
-  return { texto, candidata, estavelMs, foraMs, jaEntrou, ultimaLeitura: agora }
+  return { texto, candidata, estavelMs, foraMs, jaEntrou, entrouEm, ultimaLeitura: agora }
 }
 
 /** De 0 a 1: quanto falta para `letra` ser escrita. */

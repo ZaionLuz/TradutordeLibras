@@ -1,6 +1,9 @@
 import type { Quadro } from '../maos/quadro.ts'
 
-/** Letras do alfabeto manual sem movimento. Ç H J K X Y Z ficam para a fase 2. */
+/**
+ * As letras que uma foto da mão basta para mostrar. Ç H J K X Y Z têm movimento: o app as lê por
+ * regras (modelo/formas.ts e movimento/), sem amostras.
+ */
 export const LETRAS = [
   'A', 'B', 'C', 'D', 'E', 'F', 'G', 'I', 'L', 'M',
   'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W',

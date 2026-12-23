@@ -13,7 +13,7 @@ import numpy as np
 
 from normalizar import normalizar
 
-LETRAS = tuple("ABCDEFGILMNOPQRSTUVW")  # sem movimento; Ç H J K X Y Z são da fase 2
+LETRAS = tuple("ABCDEFGILMNOPQRSTUVW")  # sem movimento; o app lê Ç H J K X Y Z por regras
 SEM_SINAL = "nenhum"
 CLASSES = LETRAS + (SEM_SINAL,)
 VERSAO_DO_FORMATO = 1
