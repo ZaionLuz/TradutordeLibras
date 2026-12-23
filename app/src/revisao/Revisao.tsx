@@ -164,6 +164,12 @@ export default function Revisao() {
         </div>
         <p className="dica">Cole o texto na conversa com quem pediu a revisão.</p>
       </section>
+
+      <p className="dica">
+        Os exemplos dos sinais foram adaptados do{' '}
+        <a href="https://doi.org/10.5281/zenodo.21398895">LIBRAS-EQT-UECE</a>, da Universidade Estadual do
+        Ceará (CC BY-NC 4.0, uso não comercial).
+      </p>
     </main>
   )
 }

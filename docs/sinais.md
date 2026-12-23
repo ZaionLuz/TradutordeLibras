@@ -116,8 +116,9 @@ Treinado uma vez, em 23/12/2026, com 2.015 gravações e 66 sinais e expressões
 | escrito certo | 76,9% | **69,4%** | pelo menos 74,9% |
 | escrito errado | 0,1% | 0,7% | até 1% |
 | sinais desconhecidos aceitos | 9,4% | 5,0% | até 12% |
+| sinais atuais que continuam | 28 | **21** | pelo menos 25 |
 
-O modelo novo teria 37 sinais, mas acerta menos em cada tentativa. Falhou na condição do acerto, então **o site continua com os 28 sinais**. Nada foi ajustado depois de ver o número.
+O modelo novo teria 37 sinais, mas acerta menos em cada tentativa e perde sete dos atuais (cadastrar, cômodo, instável, menos, pago, página e urgência). Falhou em duas condições, então **o site continua com os 28 sinais**. Nada foi ajustado depois de ver o número.
 
 ## Os dados
 

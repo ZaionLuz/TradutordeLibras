@@ -51,7 +51,7 @@ Por isso essas letras saem de regras de geometria (`app/src/modelo/formas.ts`): 
 
 H e K têm a mesma mão, e Ç, J e Z têm a de C, I e do indicador esticado: só o movimento as separa. O desenho de cada movimento segue as setas do mesmo quadro. Não achamos vídeos públicos dessas letras com licença clara, então elas também saem de regras.
 
-1. A mão de partida fica parada por 0,25 s. Dali o app guarda o lugar e o tamanho dela.
+1. A mão de partida fica parada por 0,15 s. Eram 0,25 s, mas o detector leva até 0,3 s para achar a mão que chega, e quem começava logo não era lido. Dali o app guarda o lugar e o tamanho dela.
 2. Ela sai do lugar (mais de um quarto do tamanho da mão) e para de novo por 0,15 s.
 3. Só então o caminho inteiro é lido, de uma vez. O Ç é a exceção: é um tremor, então o app conta quatro mudanças de sentido em 1,5 s.
 

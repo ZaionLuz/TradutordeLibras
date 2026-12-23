@@ -142,7 +142,7 @@ Em 23/12/2026, no Opera GX sem janela, com a versão de build:
 - fotos de U, V e L viradas foram lidas como N, P e Q, que têm a mesma forma. A de W de cabeça para baixo devia sair como M, mas o detector não achou a mão nela;
 - com três testes rodando ao mesmo tempo, dois de cinco casos começados com o I e terminados em J saíram como I. Sozinhos, os quatro casos de J acertaram nas duas rodadas. Num computador lento o J pode falhar.
 
-Depois do ajuste (a mão de partida precisa ficar parada 0,15 s, antes eram 0,25 s), 20 cenas novas de Z no navegador saíram todas, e 9 de 10 de J.
+Depois do ajuste (a mão de partida precisa ficar parada 0,15 s, antes eram 0,25 s), 20 cenas novas de Z no navegador saíram todas, e 9 de 10 de J. Os três casos repetidos da seção anterior, com 5 repetições, saíram 15 de 15. Numa rodada do Praticar com um jogo aberto, o J e o Z falharam uma vez.
 
 ### Mão de cabeça para baixo
 
