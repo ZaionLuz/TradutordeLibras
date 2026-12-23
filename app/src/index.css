@@ -1159,6 +1159,11 @@ fieldset > p {
     outline: 3px solid Highlight;
   }
 
+  /* tracejada: a letra que a câmera está lendo; contínua: a escolhida no guia */
+  .tipos button[data-atual='true'] {
+    outline-style: dashed;
+  }
+
   .lados button[aria-pressed='false'] {
     border-color: Canvas;
   }
