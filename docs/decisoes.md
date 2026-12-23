@@ -1,11 +1,21 @@
 # Decisões
 
-## Letras da versão 1
+## Letras do alfabeto
 
 Um artigo da revista Gradus (UFRGS), v. 9, n. 1, 2024, descreve o alfabeto manual da Libras com 27 letras, das quais sete têm movimento: Ç, H, J, K, X, Y e Z.
 Fonte: <https://www.ufrgs.br/gradusjournal/wp-content/uploads/2024/12/06-souza-et-al-gradus-v9-n1-2024.pdf>
 
-Há divergência entre materiais: o [libras.se](https://libras.se/assets/materiais/alfabeto-em-libras-colorido.pdf) marca H, J, K, X, Z e Ç, sem o Y. Seguimos o artigo acadêmico e deixamos o Y para a fase 2.
+Há divergência entre materiais: o [libras.se](https://libras.se/assets/materiais/alfabeto-em-libras-colorido.pdf) marca H, J, K, X, Z e Ç, sem o Y. A primeira versão, com o modelo treinado, ficou sem as sete.
+
+Hoje o app lê as 27, de três jeitos:
+
+| Quem lê | Letras | O que foi medido |
+|---|---|---|
+| O modelo | A B C D E I L O R S U V W | O acerto em fotos de mãos reais ([resultados](resultados-provisorios.md)) |
+| Regras sobre a mão parada | F G M N P Q T X Y | Só quantas vezes elas se intrometem nas outras letras |
+| Regras sobre o movimento | Ç H J K Z | O acerto com movimentos simulados |
+
+O X e o Y são lidos parados, porque a mão deles já é diferente de todas as outras.
 
 ## Pontos da mão em vez de imagem
 
@@ -33,7 +43,30 @@ Por isso essas letras saem de regras de geometria (`app/src/modelo/formas.ts`): 
 - **Medido:** em 3.646 mãos reais das 13 letras do modelo, as regras tomariam 16 por engano (0,44%). Para repetir: `node scripts/medir-formas.mjs`, em `app/`.
 - **Não medido:** o acerto das letras novas, porque não há mãos reais fazendo-as. O app avisa isso no guia.
 
-H e K têm a mesma mão, e Ç, J e Z têm a de C, I e do indicador esticado: dependem do movimento, que o app ainda não lê.
+## Letras com movimento
+
+(`app/src/movimento/movimento.ts`)
+
+H e K têm a mesma mão, e Ç, J e Z têm a de C, I e do indicador esticado: só o movimento as separa. O desenho de cada movimento segue as setas do mesmo quadro. Não achamos vídeos públicos dessas letras com licença clara, então elas também saem de regras.
+
+1. A mão de partida fica parada por 0,25 s. Dali o app guarda o lugar e o tamanho dela.
+2. Ela sai do lugar (mais de um quarto do tamanho da mão) e para de novo por 0,15 s.
+3. Só então o caminho inteiro é lido, de uma vez. O Ç é a exceção: é um tremor, então o app conta quatro mudanças de sentido em 1,5 s.
+
+| Letra | Começa com | O caminho |
+|---|---|---|
+| Ç | a mão do C | vai e volta depressa |
+| H | indicador e médio esticados, com o polegar entre eles | o punho gira |
+| J | a mão do I | desce e vira para um dos lados |
+| K | a mesma do H | sobe, sem girar |
+| Z | o indicador esticado | três traços, com o último abaixo do primeiro |
+
+- **Espelhado também vale** no J e no Z: a tela é um espelho, e quem copia o desenho pode trocar o lado.
+- **O que o app segue em cada mão** foi escolhido com o detector real. No Z é a junta do indicador, e não a ponta: com a mão depressa a imagem borra e o detector encurta o dedo. No Ç é a ponta do polegar: no C os outros dedos ficam meio escondidos, e o detector os põe num lugar diferente a cada quadro. Com a média da mão, 4 de 118 mãos de C paradas viravam Ç; com o polegar, nenhuma.
+- **A letra da mão de partida sai do texto** se tiver entrado enquanto a mão esperava: quem segura o I antes de fazer o J quer só o J. Por isso, em "beijo", é preciso desfazer o sinal entre o I e o J, e o guia avisa. No Z, o L só é trocado se a mão de partida era a do L, para "Elza" sair certo.
+- **Abaixar a mão não é letra:** o caminho só conta se ela parar de novo na imagem.
+
+Para medir com movimentos simulados: `node scripts/medir-movimento.mjs`, em `app/`. Os números, e o que eles não provam, estão em [resultados](resultados-provisorios.md#letras-com-movimento).
 
 ## Dados
 
@@ -102,6 +135,7 @@ A documentação diz que o lado informado (direita ou esquerda) é o da pessoa q
 
 - A letra entra depois de **1 segundo** sendo reconhecida. Falhas de menos de 0,3 s não zeram a contagem.
 - Para repetir uma letra (como o RR de "carro"), é preciso desfazer o sinal por 0,3 s.
+- Uma letra com movimento entra assim que o movimento termina, sem esperar 1 segundo.
 - Cada leitura vale no máximo 0,25 s: uma página travada não escreve sozinha. Com poucos quadros, a letra demora mais: a cerca de 1 por segundo (painel do navegador oculto, 22/12/2026), levou de 4,5 a 6 s; no Edge, a 39 a 50, cerca de 1,1 s.
 - "Nenhum sinal" e "não reconhecido" nunca entram. Desligar a câmera mantém o texto.
 
@@ -115,8 +149,8 @@ Em 22/12/2026, no Edge deste computador, as duas vozes locais (Microsoft Daniel 
 
 - A mão é o centro do visual: a abertura escreve LIBRAS com seis sinais, e o texto mostra a mão de cada letra.
 - As mãos foram desenhadas para este projeto (`app/src/sinais/`). Não são fotos nem amostras de ninguém. Cada sinal é uma lista dos mesmos 21 pontos do detector, e o programa traça a mão em volta deles.
-- Os 13 desenhos foram comparados com a tabela de <https://www.libras.com.br/alfabeto-manual>, e as configurações de mão são as mesmas. Nenhuma pessoa surda ou fluente em Libras revisou os desenhos nem os textos de como fazer.
-- Os 13 desenhos foram conferidos com o modelo, que leu todos como a letra certa, com 90% ou mais. É só uma conferência: o desenho tem x e y, e a profundidade usada na conta foi aproximada.
+- Os 27 desenhos foram comparados com a tabela de <https://www.libras.com.br/alfabeto-manual>, e as configurações de mão são as mesmas. Nenhuma pessoa surda ou fluente em Libras revisou os desenhos nem os textos de como fazer.
+- Os desenhos das 13 letras do modelo foram conferidos com ele, que leu todos como a letra certa, com 90% ou mais. É só uma conferência: o desenho tem x e y, e a profundidade usada na conta foi aproximada.
 - O guia mostra a mão como num espelho, igual à imagem da câmera, e pode ser trocado para a mão esquerda.
 - Em uso, a câmera, a letra e o texto cabem juntos na tela, para ninguém precisar rolar a página enquanto faz o sinal. O guia fica ao lado da câmera; no celular, abaixo do texto.
 - Vinho `#53003A` no fundo e carmim `#610019` na faixa do texto. O âmbar aparece só no que o app está lendo (pontos e progresso), no foco do teclado e no botão principal.

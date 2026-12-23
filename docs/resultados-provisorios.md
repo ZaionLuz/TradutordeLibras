@@ -97,7 +97,50 @@ O treino gira cada mão ao acaso, até 30° para cada lado. Sem isso (`INCLINACA
 
 Houve um custo: sem girar as mãos de teste, a acurácia de R caiu de 97,3% para 89,9% e a de V, de 100% para 96,3%. O continua a letra mais fraca, com só 64 amostras.
 
+## Letras com movimento
+
+Medido em 23/12/2026. Não há vídeos de pessoas fazendo Ç, H, J, K e Z, então o movimento foi **simulado** de dois jeitos. Os dois passam pelo app inteiro: modelo, regras, movimento e montagem do texto. **Nenhum prova o acerto com uma pessoa se mexendo.**
+
+### Fotos reais movidas diante do detector
+
+Cada foto anda e gira por programa, com borrão, ruído e balanço, e passa pelo detector do app. As cenas abaixo foram sorteadas depois do último ajuste de cada letra, e não serviram para escolher nada.
+
+| Cena | 30 quadros por segundo | 15 quadros por segundo |
+|---|---|---|
+| Z (fotos de D e de L) | 30 de 30 | 30 de 30 |
+| J (fotos de I) | 28 de 28 | 28 de 28 |
+| Ç (fotos de C) | 30 de 30 | 30 de 30 |
+| C parado: não pode virar Ç | 79 de 79 | 79 de 79 |
+
+- Num lote anterior, já com quase todos os ajustes, o J tinha acertado 20 de 23. Duas dessas cenas ainda falham, então conte com erros no J.
+- Das 57 cenas sem letra (abaixar, descansar, subir ou levantar a mão), uma virou Ç. Foi ela que levou a seguir a ponta do polegar; depois disso, nenhuma falhou.
+- Só entram fotos em que o detector acha a mão parada, e saem as cenas em que ele a perde antes do movimento.
+- H e K ficam de fora: não há fotos da mão deles.
+
+### Pontos reais movidos por conta
+
+`node scripts/medir-movimento.mjs 2718`, com 300 repetições por caso. No H e no K, a mão é a de um V real com o polegar do desenho.
+
+| Letra | 30 quadros por segundo | 15 por segundo, pontos tremendo |
+|---|---|---|
+| Ç | 99,7% | 98,3% |
+| H | 97,0% | 94,3% |
+| J | 98,0% | 96,7% |
+| K | 98,3% | 94,0% |
+| Z | 100% | 100% |
+
+Movimentos lidos por engano, em 600 repetições de cada: nenhum ao segurar ou trocar de letra, 1 ao abaixar a mão até sair da imagem, 3 ao abaixar e descansar, 1 ao levantar.
+
 ## Teste no app
+
+### Versão de 27 letras, com fotos no lugar da webcam
+
+Em 23/12/2026, no Opera GX sem janela, com a versão de build:
+
+- as 13 letras do modelo saíram certas, em 1,1 a 1,4 s;
+- J, Z e Ç, com as fotos se movendo, saíram certos, e "I, soltar, J" escreveu IJ;
+- fotos de U, V e L viradas foram lidas como N, P e Q, que têm a mesma forma. A de W de cabeça para baixo devia sair como M, mas o detector não achou a mão nela;
+- com três testes rodando ao mesmo tempo, dois de cinco casos começados com o I e terminados em J saíram como I. Sozinhos, os quatro casos de J acertaram nas duas rodadas. Num computador lento o J pode falhar.
 
 ### Com a webcam e a mão de uma pessoa
 
@@ -105,11 +148,11 @@ Em 22/12/2026, uma pessoa usou o app no Opera GX, com o **modelo anterior**, tre
 
 **Falta testar** o modelo atual com a webcam e a mão de pessoas, contando os acertos por letra.
 
-### Com fotos no lugar da webcam
+### Versão de 13 letras, com fotos no lugar da webcam
 
 A webcam foi trocada por um canvas com fotos do próprio conjunto, lidas pelo detector real. Para cada letra foi usada a foto do meio, na ordem da numeração. Como o modelo treinou com essas fotos, isto testa o caminho, **não a precisão**.
 
-#### Modelo atual: Opera GX sem janela, versão de build, 22/12/2026
+#### Versão de 13 letras, com o modelo atual: Opera GX sem janela, 22/12/2026
 
 | foto mostrada | o que a tela disse |
 |---|---|

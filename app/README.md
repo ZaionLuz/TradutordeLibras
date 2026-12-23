@@ -43,13 +43,15 @@ Abra o endereço mostrado (normalmente <http://localhost:5173>) e clique em **Li
 | `src/sinais/Guia.tsx` | Mostra como fazer cada letra |
 | `src/sinais/Escrita.tsx` | O texto, com a mão de cada letra em cima |
 | `src/reconhecimento/Reconhecimento.tsx` | Liga a câmera ao modelo e mostra a letra, a confiança e o texto |
-| `src/reconhecimento/alfabeto.ts` | As 27 letras e quem lê cada uma: o modelo, uma regra ou, no futuro, o movimento |
+| `src/reconhecimento/alfabeto.ts` | As 27 letras e quem lê cada uma: o modelo, uma regra ou o movimento |
 | `src/texto/montagem.ts` | Monta palavras: quando a letra entra, espaço, apagar e limpar |
 | `src/voz/` | Fala o texto com uma voz local em pt-BR |
 | `src/modelo/carregar.ts` | Baixa o modelo e o onnxruntime-web quando a câmera é ligada |
 | `src/modelo/metadados.ts` | Confere se o `letras.json` serve para esta versão do app |
 | `src/modelo/normalizar.ts` | Prepara os pontos para o modelo (mesma conta de `treino/normalizar.py`) |
 | `src/modelo/formas.ts` | Lê por regras de geometria as letras que o modelo não aprendeu |
+| `src/movimento/movimento.ts` | Lê Ç, H, J, K e Z pelo caminho da mão ([como](../docs/decisoes.md#letras-com-movimento)) |
+| `src/movimento/filme.ts` | Só para testes: uma câmera que filma os desenhos do guia |
 | `src/modelo/reconhecedor.ts` | Passa os quadros às regras e ao modelo, uma conta por vez |
 | `src/modelo/interpretar.ts` | Decide entre letra, "nenhum sinal" e "não reconhecido" |
 | `src/extracao/` | Tira os pontos das fotos de um conjunto público ([passos](../docs/datasets.md)) |
@@ -57,6 +59,7 @@ Abra o endereço mostrado (normalmente <http://localhost:5173>) e clique em **Li
 | `scripts/copiar-wasm.mjs` | Copia o WebAssembly do MediaPipe para `public/` |
 | `scripts/copiar-modelo.mjs` | Copia o modelo treinado para `public/` |
 | `scripts/medir-formas.mjs` | Conta quantas mãos reais as regras tomariam por engano |
+| `scripts/medir-movimento.mjs` | Mede as letras com movimento, com movimentos simulados |
 | `scripts/publicar.mjs` | Envia `dist/` para o ramo `gh-pages` |
 | `scripts/extrair-pontos.mjs` | Serve as fotos à página de extração e salva os pontos em `dados/publico/` |
 | `public/models/` | Modelo do detector de mãos (MediaPipe) |
