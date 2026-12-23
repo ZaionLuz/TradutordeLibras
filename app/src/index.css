@@ -1196,6 +1196,7 @@ fieldset > p {
   .tipos button .mao {
     --tinta: CanvasText !important;
     --fundo: Canvas !important;
+    --seta: Highlight !important;
   }
 
   .ficha[data-acesa='true'],
