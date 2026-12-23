@@ -76,8 +76,8 @@ O modelo das letras é **provisório** e o número dele é otimista: treino e te
 ## Limitações
 
 - As 14 letras lidas por regras precisam de teste com pessoas fazendo o sinal.
-- Num teste com fotos viradas de cabeça para baixo, o detector não achou a mão do M, e a letra não saiu.
-- O J pode falhar se a curva for curta, e o Z falha de vez em quando mesmo bem feito: em um teste repetido com fotos movidas por programa, não saiu em 8 de 30 tentativas. Num computador lento, que lê perto de 20 imagens por segundo, as letras com movimento falham mais.
+- O M sai menos que as outras letras de mão virada: em 20 fotos de W de cabeça para baixo, o detector achou a mão em 16, e a regra leu M em 12. Nas outras ela não chutou nada.
+- O J pode falhar se a curva for curta, e o Z podia não sair quando a mão começava o movimento logo. Isso foi ajustado: em 20 cenas novas no navegador, saiu nas 20. Num computador lento, que lê perto de 20 imagens por segundo, as letras com movimento falham mais.
 - Dos sinais, só conhece os 28 da lista. Ele deixa passar cerca de um em cada quatro, e com a webcam pode ser pior.
 - O modelo das letras não conhece "nenhum sinal": uma mão qualquer, ou uma letra que ele não aprendeu, pode sair como uma letra.
 - Não foi medido com pessoas diferentes.

@@ -142,6 +142,21 @@ Em 23/12/2026, no Opera GX sem janela, com a versão de build:
 - fotos de U, V e L viradas foram lidas como N, P e Q, que têm a mesma forma. A de W de cabeça para baixo devia sair como M, mas o detector não achou a mão nela;
 - com três testes rodando ao mesmo tempo, dois de cinco casos começados com o I e terminados em J saíram como I. Sozinhos, os quatro casos de J acertaram nas duas rodadas. Num computador lento o J pode falhar.
 
+Depois do ajuste (a mão de partida precisa ficar parada 0,15 s, antes eram 0,25 s), 20 cenas novas de Z no navegador saíram todas, e 9 de 10 de J.
+
+### Mão de cabeça para baixo
+
+20 fotos de cada letra, passadas ao detector em modo de foto, a 180°:
+
+| Foto | Virada vira | Detector achou a mão | Regra leu a letra |
+|---|---|---|---|
+| W | M | 16 | 12 |
+| U | N | 17 | 17 |
+| V | N | 15 | 13 |
+| L | Q | 20 | 20 |
+
+Em pé, o detector achou 13, 17, 14 e 20. Virar não piora a detecção; o que a regra não leu ficou sem resposta.
+
 ### Com a webcam e a mão de uma pessoa
 
 Em 22/12/2026, uma pessoa usou o app no Opera GX, com o **modelo anterior**, treinado sem girar as mãos. O relato: o app captou os sinais e funcionou bem, mas alguns sinais foram difíceis de fazer. Os acertos por letra não foram contados.
