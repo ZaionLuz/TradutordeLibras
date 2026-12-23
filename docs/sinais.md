@@ -24,10 +24,10 @@ Uma tradução de verdade depende da gramática da Libras, do rosto, do corpo e 
 
 | Conjunto | A favor | Contra |
 |---|---|---|
-| LIBRAS-EQT-UECE | 55 sinais e 123 frases, com os pontos já extraídos (773,6 MB) | Só 5 pessoas; a licença diverge entre o Zenodo e o artigo |
+| LIBRAS-EQT-UECE | 55 sinais e 123 frases, com os pontos já extraídos (773,6 MB) | Só 5 pessoas; licença não comercial (CC BY-NC 4.0) |
 | MINDS-Libras | 12 pessoas e licença clara | Só 20 sinais, e cerca de 60 GB de vídeo para processar |
 
-A escolha é começar pelo da UECE. Até a licença ser esclarecida, ele deve ser tratado como **uso não comercial**. O Zenodo bloqueia downloads automáticos nesta rede, então o arquivo `Landmarks.zip` precisa ser baixado pelo navegador, na [página do conjunto](https://zenodo.org/records/20497363).
+A escolha é começar pelo da UECE, que só permite **uso não comercial**, com crédito aos autores. O arquivo é o `Landmarks.zip`, na [página do conjunto](https://zenodo.org/records/21398895).
 
 ## As etapas
 
