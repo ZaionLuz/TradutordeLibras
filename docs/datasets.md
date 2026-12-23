@@ -32,6 +32,17 @@ Só o `Landmarks.zip` do LIBRAS-EQT-UECE foi baixado, com autorização, em 23/1
 
 O [SignEdu-LIBRAS](https://www.libras.com.br/v5__app/open-archives/view.php?id=6027) também é de sinais; a licença não foi conferida. No V-LIBRASIL, as fontes divergem sobre a licença.
 
+### Para passar dos sinais atuais
+
+Segunda busca, em 23/12/2026. Nada disto foi baixado.
+
+| Dataset | Licença declarada | Conteúdo | Serve? |
+|---|---|---|---|
+| [Libras Healthcare Corpus](https://mozilladatacollective.com/datasets/cmq16k8qa01bvnr07i2x92yry) | CC BY-NC-SA 4.0 | 44 pessoas, 24,6 horas de vídeo sobre saúde, mais de 8.000 trechos anotados (40,3 GB) | É o melhor candidato: tem muito mais gente. O rótulo é o sinal que foi pedido, nem sempre o que a pessoa fez, então cada trecho precisa de conferência. O vídeo precisa passar pelo detector |
+| [Libras livre](https://huggingface.co/datasets/PM-Monte/libras-livre-sinais) | GPL-3.0 | 23.360 sinais do VLibras, animados num boneco 3D (1,45 GB) | Não para treinar: cada sinal tem uma execução só, e de um boneco. Pode servir de referência para desenhos |
+
+Os pontos do MINDS-Libras já extraídos, que apareciam no Kaggle, não abriram: a página respondeu que não existe.
+
 ## Modelo provisório com o conjunto do Mendeley
 
 ### De onde vieram as fotos
