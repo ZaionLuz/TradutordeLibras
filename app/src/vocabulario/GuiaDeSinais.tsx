@@ -2,11 +2,10 @@ import { memo, useEffect, useRef, useState } from 'react'
 import Animacao from './Animacao.tsx'
 import { carregarExemplos } from './carregar.ts'
 import type { Exemplo } from './exemplo.ts'
+import { escreverSinal } from './nome.ts'
 
 /** O exemplo que já aparece quando a lista entra na tela. */
 const PRIMEIRO = 'ÁRVORE'
-
-const escrever = (sinal: string) => (sinal === 'WHATSAPP' ? 'WhatsApp' : sinal.toLowerCase())
 
 interface Props {
   sinais: readonly string[]
@@ -76,7 +75,7 @@ function GuiaDeSinais({ sinais, atual }: Props) {
               data-atual={sinal === atual}
               onClick={() => escolher(sinal)}
             >
-              {escrever(sinal)}
+              {escreverSinal(sinal)}
             </button>
           </li>
         ))}

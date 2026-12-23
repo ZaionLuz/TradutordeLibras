@@ -1036,6 +1036,111 @@ progress::-moz-progress-bar {
   }
 }
 
+/* ---------- praticar ---------- */
+
+.pratica {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  justify-items: start;
+  padding: 1rem var(--lado) 2rem;
+}
+
+.pratica:focus {
+  outline: none;
+}
+
+.pratica > p:not(.dica, .estado, .so-para-leitor) {
+  max-width: 34rem;
+}
+
+.pratica progress {
+  margin: 0;
+}
+
+/* o que o app está pedindo: a letra (ou o nome) e como se faz */
+.pedido {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: end;
+  gap: 0.75rem 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1rem 1.25rem 0;
+  border-radius: var(--raio);
+  background: var(--carmim);
+}
+
+.pedido h2 {
+  padding-bottom: 1rem;
+  font-size: clamp(4.5rem, 3rem + 6vw, 8rem);
+  font-weight: 800;
+  line-height: 0.9;
+}
+
+.pedido .mao {
+  --fundo: var(--carmim);
+  height: clamp(8rem, 30svh, 15rem);
+}
+
+.pedido p {
+  align-self: center;
+  padding-bottom: 1rem;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.pedido[data-o-que='sinais'] {
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 1rem;
+}
+
+.pedido[data-o-que='sinais'] h2 {
+  padding: 0;
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 3.4rem);
+  line-height: 1.05;
+}
+
+.pedido[data-fim='acertou'] {
+  box-shadow: 0 0 0 4px var(--ambar);
+}
+
+.placar {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.placar dt {
+  font-weight: 700;
+}
+
+.placar dd {
+  margin: 0;
+  color: var(--areia);
+}
+
+@media (max-width: 40rem) {
+  .pedido {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding-inline: 1rem;
+  }
+
+  .pedido .mao {
+    height: clamp(6rem, 20svh, 9rem);
+    justify-self: end;
+  }
+
+  .pedido p {
+    grid-column: 1 / -1;
+    font-size: 1rem;
+  }
+
+  .pedido .animacao svg {
+    height: 17svh;
+  }
+}
+
 /* ---------- em uso, em telas largas: tudo o que se olha enquanto sinaliza cabe sem rolar ---------- */
 
 @media (min-width: 64rem) {
@@ -1053,6 +1158,11 @@ progress::-moz-progress-bar {
 
   .pagina[data-tela='uso'] :is(.leitura, .guia) {
     padding: 0 var(--lado) 0 2.5rem;
+  }
+
+  .pagina[data-tela='uso'] .pratica {
+    grid-area: 1 / 2 / 3 / 3;
+    padding: 0 var(--lado) 1.25rem 2.5rem;
   }
 
   .camera {
@@ -1425,6 +1535,7 @@ fieldset > p {
   }
 
   .ficha[data-acesa='true'],
+  .pedido[data-fim='acertou'],
   :is(.tipos, .palavras) button:is([aria-pressed='true'], [data-atual='true']) {
     outline: 3px solid Highlight;
   }

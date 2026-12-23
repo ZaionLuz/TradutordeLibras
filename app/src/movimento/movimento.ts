@@ -47,6 +47,12 @@ const LETRAS_DA_PARTIDA: Record<Partida, readonly Letra[]> = {
   indicador: ['D', 'G', 'L'],
   'H ou K': [],
 }
+/** O que a mão mostra, parada, antes de fazer a letra. O H e o K começam com uma mão que não é letra. */
+export const COMECA_COMO: Partial<Record<Letra, readonly Letra[]>> = {
+  Ç: LETRAS_DA_PARTIDA.C,
+  J: LETRAS_DA_PARTIDA.I,
+  Z: LETRAS_DA_PARTIDA.indicador,
+}
 
 export interface MovimentoLido {
   letra: LetraComMovimento

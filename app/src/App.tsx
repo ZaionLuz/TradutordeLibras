@@ -5,6 +5,8 @@ import Camera from './camera/Camera.tsx'
 import Coleta from './coleta/Coleta.tsx'
 import type { Quadro } from './maos/quadro.ts'
 import { useDetectorDeMaos, type Consumidor } from './maos/useDetectorDeMaos.ts'
+import Pratica from './pratica/Pratica.tsx'
+import type { OQue } from './pratica/rodada.ts'
 import Reconhecimento from './reconhecimento/Reconhecimento.tsx'
 import Mao from './sinais/Mao.tsx'
 import Sobre from './Sobre.tsx'
@@ -16,7 +18,8 @@ import type { Momento } from './vocabulario/trecho.ts'
 import Vocabulario from './vocabulario/Vocabulario.tsx'
 
 type Tela = 'inicio' | 'uso' | 'coleta'
-export type Modo = 'letras' | 'sinais'
+export type Modo = 'letras' | 'sinais' | 'praticar'
+const MODOS: Record<Modo, string> = { letras: 'Letras', sinais: 'Sinais', praticar: 'Praticar' }
 
 /** Muda a página de uma vez, animando a troca quando o navegador sabe e a pessoa não evita movimento. */
 function trocar(mudar: () => void, depois?: () => void) {
@@ -35,6 +38,7 @@ export default function App() {
   const [erro, setErro] = useState<string | null>(null)
   const [montagem, acionar] = useReducer(montar, MONTAGEM_VAZIA)
   const [modo, setModo] = useState<Modo>('letras')
+  const [oQuePraticar, setOQuePraticar] = useState<OQue>('letras')
   const [frase, setFrase] = useState<string[]>([])
   // undefined: ainda não carregou; null: a rede dos sinais não existe ou falhou, e o app só lê letras
   const [sinais, setSinais] = useState<MetadadosDosSinais | null | undefined>(undefined)
@@ -59,6 +63,7 @@ export default function App() {
     sinaisRef.current?.(momento)
   })
   const lendoSinais = tela === 'uso' && modo === 'sinais' && sinais !== null
+  const praticando = tela === 'uso' && modo === 'praticar'
 
   const aoFalhar = useCallback((mensagem: string) => {
     setErro(mensagem)
@@ -66,7 +71,7 @@ export default function App() {
   }, [])
   const { fase, mao } = useDetectorDeMaos(
     ligada,
-    lendoSinais ? 2 : 1,
+    lendoSinais || (praticando && oQuePraticar === 'sinais') ? 2 : 1,
     videoRef,
     telaRef,
     aoFalhar,
@@ -111,11 +116,11 @@ export default function App() {
           <Mao letra="L" />
           Alfabeto manual de Libras
         </a>
-        {tela === 'uso' && sinais && (
-          <div className="lados" role="group" aria-label="O que a câmera lê">
-            {(['letras', 'sinais'] as const).map((qual) => (
+        {tela === 'uso' && (
+          <div className="lados" role="group" aria-label="O que fazer com a câmera">
+            {(sinais ? (['letras', 'sinais', 'praticar'] as const) : (['letras', 'praticar'] as const)).map((qual) => (
               <button key={qual} type="button" aria-pressed={modo === qual} onClick={() => setModo(qual)}>
-                {qual === 'letras' ? 'Letras' : 'Sinais'}
+                {MODOS[qual]}
               </button>
             ))}
           </div>
@@ -131,7 +136,7 @@ export default function App() {
             </button>
           ) : (
             <>
-              {!lendoSinais && <a href="#alfabeto">Alfabeto</a>}
+              {!lendoSinais && !praticando && <a href="#alfabeto">Alfabeto</a>}
               {sinais && tela === 'inicio' && <a href="#sinais">Sinais</a>}
               <a href="#como-funciona">Como funciona</a>
             </>
@@ -145,7 +150,11 @@ export default function App() {
           <Abertura comSinais={sinais !== null} aoLigar={comecar} />
         ) : (
           <>
-            {tela === 'uso' && <h1 className="so-para-leitor">Reconhecer {lendoSinais ? 'sinais' : 'letras'} pela câmera</h1>}
+            {tela === 'uso' && (
+              <h1 className="so-para-leitor">
+                {praticando ? 'Praticar com a câmera' : `Reconhecer ${lendoSinais ? 'sinais' : 'letras'} pela câmera`}
+              </h1>
+            )}
             <Camera
               fase={fase}
               mao={mao}
@@ -159,7 +168,7 @@ export default function App() {
         )}
 
         <Reconhecimento
-          visivel={tela !== 'coleta' && !lendoSinais}
+          visivel={tela !== 'coleta' && !lendoSinais && !praticando}
           emUso={tela === 'uso'}
           ligada={ligada}
           cameraPronta={fase === 'pronta'}
@@ -176,6 +185,17 @@ export default function App() {
             sinais={sinais.sinais}
             frase={frase}
             mudarFrase={setFrase}
+            aoMomentoRef={sinaisRef}
+          />
+        )}
+        {praticando && (
+          <Pratica
+            ligada={ligada}
+            cameraPronta={fase === 'pronta'}
+            sinais={sinais?.sinais ?? null}
+            oQue={oQuePraticar}
+            mudarOQue={setOQuePraticar}
+            aoQuadroRef={reconhecimentoRef}
             aoMomentoRef={sinaisRef}
           />
         )}

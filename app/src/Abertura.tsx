@@ -38,6 +38,9 @@ export default function Abertura({ comSinais, aoLigar }: Props) {
               Ler sinais
             </button>
           )}
+          <button type="button" onClick={() => aoLigar('praticar')}>
+            Praticar
+          </button>
         </div>
         <p className="dica">
           A câmera liga quando você escolhe. A imagem fica no seu navegador: nada é enviado nem gravado.

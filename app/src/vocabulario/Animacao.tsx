@@ -4,12 +4,23 @@ import { enquadrar, type Exemplo } from './exemplo.ts'
 
 const semMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
+/** O descanso entre uma vez e outra, quando a animação se repete. */
+const DESCANSO_MS = 1200
+
+interface Props {
+  sinal: string
+  exemplo: Exemplo
+  /** Toca de novo sozinha, para quem está longe do teclado. */
+  repetir?: boolean
+}
+
 /** Mostra a gravação de um sinal, só com pontos e linhas, espelhada como a câmera. */
-export default function Animacao({ sinal, exemplo }: { sinal: string; exemplo: Exemplo }) {
+export default function Animacao({ sinal, exemplo, repetir = false }: Props) {
   const { quadros, fps, ombros, cabeca } = exemplo
   // quem evita movimento começa com a animação parada no meio do sinal e decide se toca
   const [quadro, setQuadro] = useState(semMovimento() ? quadros.length >> 1 : 0)
   const [vez, setVez] = useState(semMovimento() ? 0 : 1)
+  const [acabou, setAcabou] = useState(false)
   const { x, y, largura, altura } = useMemo(() => enquadrar(exemplo), [exemplo])
 
   useEffect(() => {
@@ -18,10 +29,17 @@ export default function Animacao({ sinal, exemplo }: { sinal: string; exemplo: E
     let pedido = requestAnimationFrame(function andar(agora) {
       const atual = Math.min(Math.floor(((agora - comeco) / 1000) * fps), quadros.length - 1)
       setQuadro(Math.max(atual, 0))
+      setAcabou(atual === quadros.length - 1)
       if (atual < quadros.length - 1) pedido = requestAnimationFrame(andar)
     })
     return () => cancelAnimationFrame(pedido)
   }, [vez, fps, quadros])
+
+  useEffect(() => {
+    if (!repetir || !acabou) return
+    const espera = setTimeout(() => setVez((antes) => antes + 1), DESCANSO_MS)
+    return () => clearTimeout(espera)
+  }, [repetir, acabou])
 
   return (
     <div className="animacao">
