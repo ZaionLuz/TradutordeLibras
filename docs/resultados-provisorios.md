@@ -112,7 +112,7 @@ Cada foto anda e gira por programa, com borrão, ruído e balanço, e passa pelo
 | Ç (fotos de C) | 30 de 30 | 30 de 30 |
 | C parado: não pode virar Ç | 79 de 79 | 79 de 79 |
 
-- Num lote anterior, já com quase todos os ajustes, o J tinha acertado 20 de 23. Duas dessas cenas ainda falham, então conte com erros no J.
+- Num lote anterior, já com quase todos os ajustes, o J tinha acertado 20 de 23. Duas dessas cenas ainda falham, porque a curva no fim é curta. Aceitar curvas menores faria a mão que abaixa e descansa virar J mais vezes (de 0,4% para 0,9% ou mais), então o limite ficou.
 - Das 57 cenas sem letra (abaixar, descansar, subir ou levantar a mão), uma virou Ç. Foi ela que levou a seguir a ponta do polegar; depois disso, nenhuma falhou.
 - Só entram fotos em que o detector acha a mão parada, e saem as cenas em que ele a perde antes do movimento.
 - H e K ficam de fora: não há fotos da mão deles.

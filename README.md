@@ -46,7 +46,7 @@ O porquê de cada escolha está em [docs/decisoes.md](docs/decisoes.md).
 | Letras | Quem lê | O que foi medido |
 |---|---|---|
 | A B C D E I L O R S U V W | Rede neural | Média de 95,4%, de 73,4% (O) a 100% (S), em 3.646 mãos de fotos públicas |
-| Ç J Z | Regras de movimento | 88 de 88 com fotos reais **movidas por programa** diante do detector |
+| Ç J Z | Regras de movimento | 88 de 88 no último lote de fotos reais **movidas por programa** diante do detector; duas cenas de J de um lote anterior ainda falham |
 | H K | Regras de movimento | De 94% a 98% em simulação com pontos, sem passar pelo detector |
 | F G M N P Q T X Y | Regras sobre os dedos | O acerto **não foi medido**: faltam fotos dessas letras |
 
@@ -55,7 +55,7 @@ O modelo é **provisório** e o número dele é otimista: treino e teste vêm da
 ## Limitações
 
 - As 14 letras lidas por regras precisam de teste com pessoas fazendo o sinal.
-- Num computador lento, com poucos quadros por segundo, o J pode falhar.
+- O J pode falhar se a curva for curta ou se o computador estiver lento.
 - O modelo não conhece "nenhum sinal": uma mão qualquer, ou uma letra que ele não aprendeu, pode sair como uma letra.
 - Não foi medido com pessoas diferentes.
 - Nenhuma pessoa surda ou fluente em Libras revisou os desenhos nem os textos.
