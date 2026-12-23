@@ -24,6 +24,8 @@ Apesar do nome do repositório, ele **não é um tradutor de Libras**. Libras é
 - Fala o texto em português do Brasil e copia para colar em outro lugar.
 - Mostra "não reconhecido" quando a confiança é baixa, em vez de chutar.
 - Ensina a fazer cada letra, com desenhos para a mão direita e a esquerda, e cada sinal, com um exemplo animado.
+- No modo Praticar, pede uma letra ou um sinal por vez, dá um tempo para fazer e mostra o placar no fim, com o que faltou. O placar fica só na página, e dá para copiar.
+- Tem uma [tela de revisão](https://zaionluz.github.io/TradutordeLibras/?revisar), para quem sabe Libras dizer o que está certo e o que precisa mudar.
 - Coleta amostras para treinar um modelo próprio, com consentimento e só com os pontos da mão.
 
 ## Como funciona
@@ -79,7 +81,7 @@ O modelo das letras é **provisório** e o número dele é otimista: treino e te
 - Dos sinais, só conhece os 28 da lista. Ele deixa passar cerca de um em cada quatro, e com a webcam pode ser pior.
 - O modelo das letras não conhece "nenhum sinal": uma mão qualquer, ou uma letra que ele não aprendeu, pode sair como uma letra.
 - Não foi medido com pessoas diferentes.
-- Nenhuma pessoa surda ou fluente em Libras revisou os desenhos, os exemplos nem os textos.
+- Nenhuma pessoa surda ou fluente em Libras revisou os desenhos, os exemplos nem os textos. Se você sabe Libras, [pode revisar](docs/revisao.md).
 - Não lê frases nem expressão facial.
 
 ## Privacidade e acessibilidade
@@ -108,7 +110,7 @@ O modelo não vem no repositório: sem ele, o app mostra os pontos e avisa que n
 | [`treino/`](treino/README.md) | Treino do modelo (Python, PyTorch) |
 | `fixtures/` | Casos inventados que testam TypeScript e Python |
 | `dados/` | Amostras e pontos, que ficam só no computador |
-| `docs/` | [Decisões](docs/decisoes.md), [conjuntos de dados](docs/datasets.md), [coleta](docs/coleta.md), [resultados das letras](docs/resultados-provisorios.md) e [leitura de sinais](docs/sinais.md) |
+| `docs/` | [Decisões](docs/decisoes.md), [conjuntos de dados](docs/datasets.md), [coleta](docs/coleta.md), [resultados das letras](docs/resultados-provisorios.md), [leitura de sinais](docs/sinais.md) e [revisão](docs/revisao.md) |
 
 ## Créditos
 
