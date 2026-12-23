@@ -1,24 +1,30 @@
-import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision'
+import type { HandLandmarker } from '@mediapipe/tasks-vision'
 import { useEffect, useState, type RefObject } from 'react'
 import { mensagemDeErro } from '../camera/erros.ts'
 import { desenharMaos } from './desenhar.ts'
+import { LIGACOES } from './ligacoes.ts'
 import { quadroDoResultado, type Lado, type Quadro } from './quadro.ts'
 
 /**
- * Tudo vem do próprio app (public/), nada de CDN.
+ * Tudo vem do próprio app (public/), nada de CDN. O MediaPipe só é baixado aqui: quem só visita
+ * a página não gasta esses dados.
  * `IMAGE` analisa cada foto sozinha; `VIDEO` acompanha a mão de um quadro para o outro.
  */
 export async function criarDetector(runningMode: 'VIDEO' | 'IMAGE' = 'VIDEO') {
-  const arquivos = await FilesetResolver.forVisionTasks('/wasm')
+  const { FilesetResolver, HandLandmarker } = await import('@mediapipe/tasks-vision')
+  const pasta = import.meta.env.BASE_URL
+  const arquivos = await FilesetResolver.forVisionTasks(`${pasta}wasm`)
   const criar = (delegate: 'GPU' | 'CPU') =>
     HandLandmarker.createFromOptions(arquivos, {
-      baseOptions: { modelAssetPath: '/models/hand_landmarker.task', delegate },
+      baseOptions: { modelAssetPath: `${pasta}models/hand_landmarker.task`, delegate },
       runningMode,
       numHands: 1,
     })
   // alguns computadores não conseguem usar a placa de vídeo
   return criar('GPU').catch(() => criar('CPU'))
 }
+
+export type Fase = 'desligada' | 'permissao' | 'carregando' | 'pronta'
 
 /**
  * Enquanto `ligada` for true: abre a webcam, procura a mão em cada quadro e desenha os pontos.
@@ -32,7 +38,7 @@ export function useDetectorDeMaos(
   aoFalhar: (mensagem: string) => void,
   aoQuadroRef: RefObject<((quadro: Quadro | null) => void) | null>,
 ) {
-  const [pronto, setPronto] = useState(false)
+  const [fase, setFase] = useState<Fase>('desligada')
   const [mao, setMao] = useState<Lado | null>(null)
 
   useEffect(() => {
@@ -68,7 +74,7 @@ export function useDetectorDeMaos(
             tela.height = video.videoHeight
           }
           const resultado = detector.detectForVideo(video, performance.now())
-          desenharMaos(contexto, resultado.landmarks, HandLandmarker.HAND_CONNECTIONS)
+          desenharMaos(contexto, resultado.landmarks, LIGACOES)
           const quadro = quadroDoResultado(resultado, video.videoWidth, video.videoHeight)
           setMao(quadro?.mao ?? null)
           aoQuadroRef.current?.(quadro)
@@ -84,16 +90,24 @@ export function useDetectorDeMaos(
       if (!navigator.mediaDevices) {
         throw new Error('a câmera só funciona em localhost ou em um endereço HTTPS')
       }
+      setFase('permissao')
+      // baixa o detector enquanto a pessoa responde ao pedido da câmera
+      const criando = criarDetector().then((novo) => {
+        detector = novo
+        if (encerrado) liberar()
+      })
+      criando.catch(() => {}) // o erro é tratado no await abaixo, se a câmera abrir
       camera = await navigator.mediaDevices.getUserMedia({
         video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' },
         audio: false,
       })
       if (encerrado) return liberar()
+      setFase('carregando')
       video.srcObject = camera
       await video.play()
-      detector = await criarDetector()
+      await criando
       if (encerrado) return liberar()
-      setPronto(true)
+      setFase('pronta')
       pedido = requestAnimationFrame(analisar)
     }
 
@@ -105,10 +119,10 @@ export function useDetectorDeMaos(
       liberar()
       video.srcObject = null
       contexto.clearRect(0, 0, tela.width, tela.height)
-      setPronto(false)
+      setFase('desligada')
       setMao(null)
     }
   }, [ligada, videoRef, telaRef, aoFalhar, aoQuadroRef])
 
-  return { pronto, mao }
+  return { fase, mao }
 }

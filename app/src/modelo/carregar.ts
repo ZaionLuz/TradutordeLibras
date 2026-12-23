@@ -1,6 +1,7 @@
 // o WebAssembly é servido pelo próprio app: a CSP não deixa buscar em CDN
 import wasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
 import { lerMetadados, type Metadados } from './metadados.ts'
+import { umaVez } from './umaVez.ts'
 
 export interface Modelo extends Metadados {
   /** Recebe os 63 números normalizados e devolve uma probabilidade por classe. */
@@ -10,21 +11,17 @@ export interface Modelo extends Metadados {
 // copiados de treino/saida/ por scripts/copiar-modelo.mjs
 const PASTA = `${import.meta.env.BASE_URL}modelo/`
 
-let carregamento: Promise<Modelo | null> | undefined
-
-/** Devolve null quando não há modelo treinado. Carrega uma vez só, mesmo se chamada de novo. */
-export function carregarModelo(): Promise<Modelo | null> {
-  // o onnxruntime dá erro se for iniciado duas vezes ao mesmo tempo (o StrictMode faz isso)
-  return (carregamento ??= carregar())
-}
-
-async function carregar(): Promise<Modelo | null> {
+/** O que o modelo conhece, sem baixar o modelo. Devolve null quando não há modelo treinado. */
+export const carregarMetadados = umaVez(async (): Promise<Metadados | null> => {
   const resposta = await fetch(`${PASTA}letras.json`)
-  if (!resposta.ok) return null
-  const metadados = lerMetadados(await resposta.text())
+  return resposta.ok ? lerMetadados(await resposta.text()) : null
+})
+
+/** Baixa o onnxruntime (cerca de 15 MB) e o modelo: só chame quando for reconhecer. */
+export const carregarModelo = umaVez(async (): Promise<Modelo | null> => {
+  const metadados = await carregarMetadados()
   if (!metadados) return null
 
-  // o onnxruntime só é baixado quando existe um modelo
   const ort = await import('onnxruntime-web/wasm')
   ort.env.wasm.wasmPaths = { wasm: wasmUrl }
   ort.env.wasm.numThreads = 1 // várias threads exigiriam cabeçalhos especiais no servidor
@@ -42,4 +39,4 @@ async function carregar(): Promise<Modelo | null> {
     throw new Error('O modelo não combina com o letras.json. Treine de novo.')
   }
   return { ...metadados, classificar }
-}
+})

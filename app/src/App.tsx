@@ -25,7 +25,7 @@ export default function App() {
     setErro(mensagem)
     setLigada(false)
   }, [])
-  const { pronto, mao } = useDetectorDeMaos(ligada, videoRef, telaRef, aoFalhar, aoQuadroRef)
+  const { fase, mao } = useDetectorDeMaos(ligada, videoRef, telaRef, aoFalhar, aoQuadroRef)
 
   function alternarCamera() {
     setErro(null)
@@ -34,8 +34,9 @@ export default function App() {
 
   let situacao = 'Câmera desligada.'
   if (erro) situacao = erro
-  else if (ligada && !pronto) situacao = 'Abrindo a câmera e carregando o detector…'
-  else if (ligada) situacao = mao ? `Mão ${mao} detectada: 21 pontos.` : 'Nenhuma mão na imagem.'
+  else if (fase === 'permissao') situacao = 'Permita o uso da câmera quando o navegador perguntar.'
+  else if (fase === 'carregando') situacao = 'Carregando o detector de mãos…'
+  else if (fase === 'pronta') situacao = mao ? `Mão ${mao} detectada: 21 pontos.` : 'Nenhuma mão na imagem.'
 
   const aba = (tela: Tela, nome: string) => (
     <button type="button" aria-pressed={telaAtual === tela} onClick={() => setTelaAtual(tela)}>
@@ -73,13 +74,14 @@ export default function App() {
 
         <Reconhecimento
           visivel={telaAtual === 'reconhecer'}
-          cameraPronta={ligada && pronto}
+          ligada={ligada}
+          cameraPronta={fase === 'pronta'}
           aoQuadroRef={reconhecimentoRef}
         />
 
         <Coleta
           visivel={telaAtual === 'coleta'}
-          cameraPronta={ligada && pronto}
+          cameraPronta={fase === 'pronta'}
           aoQuadroRef={coletaRef}
         />
       </div>

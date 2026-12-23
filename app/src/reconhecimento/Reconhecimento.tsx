@@ -17,13 +17,14 @@ const AVISOS = {
 
 interface Props {
   visivel: boolean
+  ligada: boolean
   cameraPronta: boolean
   /** A tela deixa aqui a função que recebe cada quadro da câmera. */
   aoQuadroRef: RefObject<((quadro: Quadro | null) => void) | null>
 }
 
-export default function Reconhecimento({ visivel, cameraPronta, aoQuadroRef }: Props) {
-  // undefined: carregando; null: não há modelo treinado
+export default function Reconhecimento({ visivel, ligada, cameraPronta, aoQuadroRef }: Props) {
+  // undefined: ainda não carregou; null: não há modelo treinado
   const [modelo, setModelo] = useState<Modelo | null | undefined>(undefined)
   const [erro, setErro] = useState<string | null>(null)
   const [leitura, setLeitura] = useState(SEM_MAO)
@@ -31,11 +32,18 @@ export default function Reconhecimento({ visivel, cameraPronta, aoQuadroRef }: P
   const { texto } = montagem
   const voz = useVoz()
 
+  // o modelo só é baixado quando a câmera é ligada
+  const vaiReconhecer = visivel && ligada
   useEffect(() => {
-    carregarModelo().then(setModelo, (falha: Error) =>
-      setErro(`Não foi possível carregar o modelo. ${falha.message}`),
+    if (!vaiReconhecer) return
+    carregarModelo().then(
+      (carregado) => {
+        setModelo(carregado)
+        setErro(null)
+      },
+      (falha: Error) => setErro(`Não foi possível carregar o modelo. ${falha.message}`),
     )
-  }, [])
+  }, [vaiReconhecer])
 
   const reconhecendo = visivel && cameraPronta
   useEffect(() => {
@@ -70,7 +78,9 @@ export default function Reconhecimento({ visivel, cameraPronta, aoQuadroRef }: P
         </p>
       )
     }
-    if (modelo === undefined) return <p>Carregando o modelo…</p>
+    if (modelo === undefined) {
+      return <p>{ligada ? 'Carregando o modelo…' : 'Ligue a câmera para reconhecer as letras.'}</p>
+    }
     if (modelo === null) {
       return (
         <p className="ressalva">

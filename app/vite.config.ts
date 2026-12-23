@@ -20,6 +20,6 @@ const politicaNoHtml: Plugin = {
 
 export default defineConfig({
   plugins: [react(), politicaNoHtml],
-  // prepara o onnxruntime na partida: sem isso o Vite recarrega a página no primeiro uso
-  optimizeDeps: { include: ['onnxruntime-web/wasm'] },
+  // prepara os dois na partida: sem isso o Vite recarrega a página quando a câmera é ligada
+  optimizeDeps: { include: ['@mediapipe/tasks-vision', 'onnxruntime-web/wasm'] },
 })
