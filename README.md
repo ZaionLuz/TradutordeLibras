@@ -6,12 +6,13 @@ Lê o **alfabeto manual de Libras** pela webcam, monta a palavra e fala o texto.
 
 [![Seis mãos desenhadas soletram LIBRAS](app/public/compartilhar.png)](https://zaionluz.github.io/TradutordeLibras/)
 
-Apesar do nome do repositório, ele **não é um tradutor de Libras**. Libras é uma língua com gramática própria, que usa também o corpo e o rosto. A versão atual lê 13 letras que não têm movimento: A B C D E I L O R S U V W.
+Apesar do nome do repositório, ele **não é um tradutor de Libras**. Libras é uma língua com gramática própria, que usa também o corpo e o rosto. Ele lê as **27 letras** do alfabeto manual, uma por vez: 13 com uma rede neural, medida em fotos, e 14 com regras, cujo acerto com pessoas ainda não foi medido.
 
 ## O que ele faz
 
 - Mostra os 21 pontos da mão, a letra reconhecida e a confiança.
 - Põe a letra no texto quando ela fica parada por cerca de 1 segundo. Tem espaço, apagar e limpar.
+- Segue o caminho da mão nas letras que têm movimento, como o J e o Z.
 - Fala o texto em português do Brasil.
 - Mostra "não reconhecido" quando a confiança é baixa, em vez de chutar.
 - Ensina a fazer cada letra, com desenhos para a mão direita e a esquerda.
@@ -28,29 +29,37 @@ flowchart TB
   subgraph site ["Site: a cada quadro, no navegador"]
     direction LR
     cam["Webcam"] --> p2["MediaPipe:<br/>21 pontos da mão"] --> n2["Normalização<br/>em TypeScript"] --> ort["Modelo no<br/>ONNX Runtime Web"] --> txt["Palavra<br/>e voz"]
+    p2 --> regras["Regras: dedos esticados<br/>e caminho da mão"] --> txt
   end
   treino --> site
 ```
 
-- **Pontos, não imagem.** A rede recebe só a posição dos 21 pontos, então é pequena (66 KB) e não vê o fundo, a roupa nem a pele.
+- **Pontos, não imagem.** A rede recebe só a posição dos 21 pontos, então é pequena (78 KB) e não vê o fundo, a roupa nem a pele.
 - **Normalização.** Os pontos são contados a partir do pulso e divididos pelo tamanho da mão, e a mão esquerda é espelhada. Longe ou perto, direita ou esquerda, o mesmo sinal gera quase os mesmos números.
+- **Rede onde há fotos, regras onde não há.** A rede lê A B C D E I L O R S U V W. Sem fotos públicas válidas das outras, F G M N P Q T X Y saem de regras sobre os dedos, e Ç H J K Z, do caminho que a mão faz.
 - **Python e TypeScript iguais.** O treino e o site fazem essa conta em linguagens diferentes. Os dois passam pelos mesmos casos de teste, em `fixtures/`.
 
 O porquê de cada escolha está em [docs/decisoes.md](docs/decisoes.md).
 
 ## Resultados
 
-O modelo é **provisório**. A média é de **95,4%** nas 13 letras, de 73,4% (O) a 100% (S), medida em 3.646 mãos de um conjunto público de fotos. Veja a [tabela por letra e a matriz de confusão](docs/resultados-provisorios.md).
+| Letras | Quem lê | O que foi medido |
+|---|---|---|
+| A B C D E I L O R S U V W | Rede neural | Média de 95,4%, de 73,4% (O) a 100% (S), em 3.646 mãos de fotos públicas |
+| Ç J Z | Regras de movimento | 88 de 88 com fotos reais **movidas por programa** diante do detector |
+| H K | Regras de movimento | De 94% a 98% em simulação com pontos, sem passar pelo detector |
+| F G M N P Q T X Y | Regras sobre os dedos | O acerto **não foi medido**: faltam fotos dessas letras |
 
-É um número otimista: treino e teste vêm das mesmas sequências de fotos, e o conjunto não diz quantas pessoas aparecem. Com webcam, só uma pessoa usou o app até agora, com o modelo anterior, e os acertos não foram contados.
+O modelo é **provisório** e o número dele é otimista: treino e teste vêm das mesmas sequências de fotos, e o conjunto não diz quantas pessoas aparecem. Nos movimentos, nenhuma pessoa de verdade foi filmada. Com webcam, só uma pessoa usou o app até agora, com uma versão anterior de 13 letras, e os acertos não foram contados. Detalhes em [resultados](docs/resultados-provisorios.md).
 
 ## Limitações
 
-- Faltam 14 letras: F G M N P Q T, sem movimento, e Ç H J K X Y Z, com movimento.
+- As 14 letras lidas por regras precisam de teste com pessoas fazendo o sinal.
+- Num computador lento, com poucos quadros por segundo, o J pode falhar.
 - O modelo não conhece "nenhum sinal": uma mão qualquer, ou uma letra que ele não aprendeu, pode sair como uma letra.
 - Não foi medido com pessoas diferentes.
 - Nenhuma pessoa surda ou fluente em Libras revisou os desenhos nem os textos.
-- Não lê sinais, frases nem expressão facial.
+- Não lê sinais, frases nem expressão facial. O caminho para isso está em [docs/sinais.md](docs/sinais.md).
 
 ## Privacidade e acessibilidade
 
@@ -76,7 +85,7 @@ O modelo não vem no repositório: sem ele, o app mostra os pontos e avisa que n
 | [`treino/`](treino/README.md) | Treino do modelo (Python, PyTorch) |
 | `fixtures/` | Casos inventados que testam TypeScript e Python |
 | `dados/` | Amostras e pontos, que ficam só no computador |
-| `docs/` | [Decisões](docs/decisoes.md), [conjuntos de dados](docs/datasets.md), [coleta](docs/coleta.md) e [resultados](docs/resultados-provisorios.md) |
+| `docs/` | [Decisões](docs/decisoes.md), [conjuntos de dados](docs/datasets.md), [coleta](docs/coleta.md), [resultados](docs/resultados-provisorios.md) e [caminho para ler sinais](docs/sinais.md) |
 
 ## Créditos
 
