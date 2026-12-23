@@ -119,17 +119,17 @@ Cada foto anda e gira por programa, com borrão, ruído e balanço, e passa pelo
 
 ### Pontos reais movidos por conta
 
-`node scripts/medir-movimento.mjs 2718`, com 300 repetições por caso. No H e no K, a mão é a de um V real com o polegar do desenho.
+`node scripts/medir-movimento.mjs 2718`, com 300 repetições por caso, refeito depois do ajuste do Z (abaixo). No H e no K, a mão é a de um V real com o polegar do desenho.
 
 | Letra | 30 quadros por segundo | 15 por segundo, pontos tremendo |
 |---|---|---|
-| Ç | 99,7% | 98,3% |
-| H | 97,0% | 94,3% |
-| J | 98,0% | 96,7% |
-| K | 98,3% | 94,0% |
+| Ç | 99,7% | 99,7% |
+| H | 97,0% | 95,0% |
+| J | 97,7% | 97,0% |
+| K | 98,3% | 95,7% |
 | Z | 100% | 100% |
 
-Movimentos lidos por engano, em 600 repetições de cada: nenhum ao segurar ou trocar de letra, 1 ao abaixar a mão até sair da imagem, 3 ao abaixar e descansar, 1 ao levantar.
+Movimentos lidos por engano, em 600 repetições de cada: nenhum ao segurar ou trocar de letra, 1 ao abaixar a mão até sair da imagem, 2 ao abaixar e descansar, 1 ao levantar.
 
 ## Teste no app
 

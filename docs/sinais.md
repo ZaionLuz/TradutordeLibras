@@ -107,6 +107,18 @@ O nome é a frase em português dada pelo conjunto, e não uma transcrição de 
 - acertar pelo menos 74,9% (o atual acerta 76,9%);
 - mantiver pelo menos 25 dos 28 sinais atuais.
 
+### O resultado: não entrou
+
+Treinado uma vez, em 23/12/2026, com 2.015 gravações e 66 sinais e expressões:
+
+| Na medida que escolhe sem ver a pessoa testada | Atual (28 sinais) | Com as expressões | Exigido |
+|---|---|---|---|
+| escrito certo | 76,9% | **69,4%** | pelo menos 74,9% |
+| escrito errado | 0,1% | 0,7% | até 1% |
+| sinais desconhecidos aceitos | 9,4% | 5,0% | até 12% |
+
+O modelo novo teria 37 sinais, mas acerta menos em cada tentativa. Falhou na condição do acerto, então **o site continua com os 28 sinais**. Nada foi ajustado depois de ver o número.
+
 ## Os dados
 
 O [LIBRAS-EQT-UECE](https://doi.org/10.5281/zenodo.21398895), da Universidade Estadual do Ceará, tem 178 pastas de sinais e frases de atendimento ao público, cada uma com 6 gravações de 5 pessoas. Só foi baixado o arquivo de pontos, o `Landmarks.zip` (773,6 MB). A licença é a **CC BY-NC 4.0**: uso não comercial, com crédito. Ela vale também para o que saiu do conjunto e está no site: a rede dos sinais e os exemplos animados.
