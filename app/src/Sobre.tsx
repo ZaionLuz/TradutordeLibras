@@ -1,13 +1,24 @@
-import { memo } from 'react'
+import { memo, useEffect, useState } from 'react'
+import { carregarMetadados } from './modelo/carregar.ts'
 import Mao from './sinais/Mao.tsx'
+import type { MetadadosDosSinais } from './vocabulario/metadados.ts'
 
 interface Props {
-  /** A ressalva que o treino gravou junto do modelo. */
-  aviso: string | null
+  /** Null quando o app só lê letras. */
+  sinais: MetadadosDosSinais | null
 }
 
+const emCem = (parte: number) => `${Math.round(parte * 100)}%`
+
 /** O caminho da imagem até a letra e o que o app ainda não faz. */
-function Sobre({ aviso }: Props) {
+function Sobre({ sinais }: Props) {
+  // a ressalva que o treino gravou junto do modelo das letras
+  const [aviso, setAviso] = useState<string | null>(null)
+  useEffect(() => {
+    // se falhar aqui, o erro aparece ao ligar a câmera
+    carregarMetadados().then((metadados) => setAviso(metadados?.aviso ?? null), () => {})
+  }, [])
+
   return (
     <>
       <section className="caminho" id="como-funciona" aria-labelledby="titulo-caminho">
@@ -45,6 +56,7 @@ function Sobre({ aviso }: Props) {
             <p>
               Uma rede neural, treinada para este projeto, lê as letras que têm fotos de treino. As
               outras seguem regras: que dedos estão esticados e que caminho a mão faz.
+              {sinais && ' Outra rede lê os sinais: ela recebe o movimento inteiro das duas mãos.'}
             </p>
           </li>
         </ol>
@@ -55,12 +67,24 @@ function Sobre({ aviso }: Props) {
         <div>
           <h3>Não traduz Libras</h3>
           <p>
-            Libras é uma língua, com gramática própria. Este app lê só letras soltas do alfabeto
-            manual, que serve para soletrar nomes e palavras sem sinal.
+            Libras é uma língua, com gramática própria, e usa também o rosto e o corpo. Este app lê
+            letras soltas do alfabeto manual
+            {sinais ? ` e ${sinais.sinais.length} sinais, um de cada vez. Não entende frases.` : '.'}
           </p>
         </div>
+        {sinais && (
+          <div>
+            <h3>Deixa passar parte dos sinais</h3>
+            <p>
+              Em gravações de pessoas que ele não conhecia, escreveu o sinal certo em{' '}
+              {emCem(sinais.medido.certos)} das vezes e não respondeu em {emCem(sinais.medido.semResposta)}.
+              Também tomou {emCem(sinais.medido.desconhecidosAceitos)} dos sinais fora da lista por um
+              conhecido. Com a câmera do site, isso ainda não foi medido.
+            </p>
+          </div>
+        )}
         <div>
-          <h3>Pode errar com a sua mão</h3>
+          <h3>Pode errar as letras da sua mão</h3>
           <p>{aviso ?? 'O modelo ainda não foi avaliado com muitas pessoas.'}</p>
         </div>
       </section>

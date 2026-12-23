@@ -1,8 +1,10 @@
 import type { HandLandmarker } from '@mediapipe/tasks-vision'
-import { useEffect, useState, type RefObject } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { mensagemDeErro } from '../camera/erros.ts'
 import { desenharMaos } from './desenhar.ts'
 import { LIGACOES } from './ligacoes.ts'
+import { momentoDoResultado } from '../vocabulario/momento.ts'
+import type { Momento } from '../vocabulario/trecho.ts'
 import { quadroDoResultado, type Lado, type Quadro } from './quadro.ts'
 
 /**
@@ -24,22 +26,31 @@ export async function criarDetector(runningMode: 'VIDEO' | 'IMAGE' = 'VIDEO') {
   return criar('GPU').catch(() => criar('CPU'))
 }
 
+/** Recebe cada imagem analisada: a mão para ler letras e as duas mãos para ler sinais. */
+export type Consumidor = (quadro: Quadro | null, momento: Momento) => void
+
 export type Fase = 'desligada' | 'permissao' | 'carregando' | 'pronta'
 
 /**
  * Enquanto `ligada` for true: abre a webcam, procura a mão em cada quadro e desenha os pontos.
- * Cada quadro analisado é entregue à função guardada em `aoQuadroRef`.
+ * Cada quadro analisado é entregue à função guardada em `aoQuadroRef`. `quantasMaos` pode mudar com a
+ * câmera ligada.
  * Ao desligar, libera a câmera e o detector.
  */
 export function useDetectorDeMaos(
   ligada: boolean,
+  quantasMaos: 1 | 2,
   videoRef: RefObject<HTMLVideoElement | null>,
   telaRef: RefObject<HTMLCanvasElement | null>,
   aoFalhar: (mensagem: string) => void,
-  aoQuadroRef: RefObject<((quadro: Quadro | null) => void) | null>,
+  aoQuadroRef: RefObject<Consumidor | null>,
 ) {
   const [fase, setFase] = useState<Fase>('desligada')
-  const [mao, setMao] = useState<Lado | null>(null)
+  const [mao, setMao] = useState<Lado | 'duas' | null>(null)
+  const quantasRef = useRef(quantasMaos)
+  useEffect(() => {
+    quantasRef.current = quantasMaos
+  }, [quantasMaos])
 
   useEffect(() => {
     const video = videoRef.current
@@ -50,6 +61,7 @@ export function useDetectorDeMaos(
     let encerrado = false
     let pedido = 0
     let ultimoQuadro = -1
+    let procurando = 1 // quantas mãos o detector procura agora
     let camera: MediaStream | undefined
     let detector: HandLandmarker | undefined
 
@@ -66,6 +78,14 @@ export function useDetectorDeMaos(
 
     const analisar = () => {
       if (encerrado || !detector) return
+      if (procurando !== quantasRef.current) {
+        procurando = quantasRef.current
+        // só volta a analisar quando a troca terminar
+        detector.setOptions({ numHands: procurando }).then(() => {
+          if (!encerrado) pedido = requestAnimationFrame(analisar)
+        }, falhar)
+        return
+      }
       try {
         if (video.videoWidth && video.currentTime !== ultimoQuadro) {
           ultimoQuadro = video.currentTime
@@ -73,11 +93,15 @@ export function useDetectorDeMaos(
             tela.width = video.videoWidth
             tela.height = video.videoHeight
           }
-          const resultado = detector.detectForVideo(video, performance.now())
+          const agora = performance.now()
+          const resultado = detector.detectForVideo(video, agora)
           desenharMaos(contexto, resultado.landmarks, LIGACOES)
           const quadro = quadroDoResultado(resultado, video.videoWidth, video.videoHeight)
-          setMao(quadro?.mao ?? null)
-          aoQuadroRef.current?.(quadro)
+          setMao(resultado.landmarks.length > 1 ? 'duas' : (quadro?.mao ?? null))
+          aoQuadroRef.current?.(
+            quadro,
+            momentoDoResultado(resultado, video.videoWidth, video.videoHeight, agora / 1000),
+          )
         }
       } catch (erro) {
         falhar(erro)

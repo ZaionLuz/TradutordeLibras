@@ -6,7 +6,6 @@ import type { Metadados } from '../modelo/metadados.ts'
 import { criarReconhecedor } from '../modelo/reconhecedor.ts'
 import Escrita from '../sinais/Escrita.tsx'
 import Guia from '../sinais/Guia.tsx'
-import Sobre from '../Sobre.tsx'
 import { progresso, type Acao, type Montagem } from '../texto/montagem.ts'
 import { useVoz } from '../voz/useVoz.ts'
 
@@ -209,7 +208,6 @@ export default function Reconhecimento(props: Props) {
       </section>
 
       <Guia atual={reconhecida?.letra ?? null} conhecidas={metadados?.classes ?? null} />
-      <Sobre aviso={metadados?.aviso ?? null} />
     </div>
   )
 }

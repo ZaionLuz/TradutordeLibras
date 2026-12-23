@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import type { Modo } from './App.tsx'
 import { desenhar } from './sinais/desenho.ts'
 import Mao from './sinais/Mao.tsx'
 import { SINAIS } from './sinais/sinais.ts'
@@ -11,8 +12,14 @@ function posicaoDoPulso(letra: (typeof PALAVRA)[number]) {
   return `${((-x / largura) * 100).toFixed(1)}%`
 }
 
+interface Props {
+  /** Zero quando não há modelo dos sinais: a tela só oferece as letras. */
+  quantosSinais: number
+  aoLigar: (modo: Modo) => void
+}
+
 /** A primeira tela, antes de ligar a câmera. */
-export default function Abertura({ aoLigar }: { aoLigar: () => void }) {
+export default function Abertura({ quantosSinais, aoLigar }: Props) {
   return (
     <section className="abertura" aria-labelledby="titulo">
       <h1 id="titulo">Soletre com a mão.</h1>
@@ -21,9 +28,16 @@ export default function Abertura({ aoLigar }: { aoLigar: () => void }) {
           Faça uma letra do alfabeto manual de Libras para a câmera. Ela vira texto, e o texto vira
           voz.
         </p>
-        <button type="button" className="principal" onClick={aoLigar}>
-          Ligar câmera
-        </button>
+        <div className="botoes">
+          <button type="button" className="principal" onClick={() => aoLigar('letras')}>
+            Ligar câmera
+          </button>
+          {quantosSinais > 0 && (
+            <button type="button" onClick={() => aoLigar('sinais')}>
+              Ler {quantosSinais} sinais
+            </button>
+          )}
+        </div>
         <p className="dica">A imagem fica no seu navegador. Nada é enviado nem gravado.</p>
       </div>
       <div className="palavra" role="img" aria-label="LIBRAS, escrito com seis sinais do alfabeto manual">

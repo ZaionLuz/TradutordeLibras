@@ -4,7 +4,7 @@ import type { Lado } from '../maos/quadro.ts'
 
 interface Props {
   fase: Fase
-  mao: Lado | null
+  mao: Lado | 'duas' | null
   erro: string | null
   videoRef: RefObject<HTMLVideoElement | null>
   telaRef: RefObject<HTMLCanvasElement | null>
@@ -19,7 +19,7 @@ const SITUACOES: Record<Exclude<Fase, 'pronta'>, string> = {
 }
 
 export default function Camera({ fase, mao, erro, videoRef, telaRef, botaoRef, aoAlternar }: Props) {
-  let situacao = mao ? `Mão ${mao}` : 'Nenhuma mão'
+  let situacao = mao === 'duas' ? 'Duas mãos' : mao ? `Mão ${mao}` : 'Nenhuma mão'
   if (erro) situacao = erro
   else if (fase !== 'pronta') situacao = SITUACOES[fase]
   const ligada = fase !== 'desligada'
