@@ -1,0 +1,28 @@
+{
+  "classes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "I",
+    "L",
+    "O",
+    "R",
+    "S",
+    "U",
+    "V",
+    "W"
+  ],
+  "versaoDaNormalizacao": 1,
+  "mediapipe": [
+    "1.5.0"
+  ],
+  "limiar": 0.8,
+  "epocas": 100,
+  "avaliacao": "por bloco",
+  "media": 0.9537129386070415,
+  "pessoas": null,
+  "aviso": "Modelo provisório, treinado com fotos de um conjunto público que não diz quantas pessoas aparecem: não prova que funciona com a sua mão. O modelo não conhece “nenhum sinal”: uma mão parada, ou uma letra que ele não aprendeu, pode sair como uma letra.",
+  "criadoEm": "2026-12-22"
+}

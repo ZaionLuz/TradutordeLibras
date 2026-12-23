@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.94 -2.6 3.1 3.1" fill="none" stroke-linejoin="round">
+  <clipPath id="c"><rect x="-1.94" y="-2.6" width="3.1" height="3.1" rx=".6"/></clipPath>
+  <g clip-path="url(#c)">
+    <path fill="#53003a" d="M-1.94 -2.6h3.1v3.1h-3.1z"/>
+    <path fill="#f4ecea" d="M-.24 3L-.24 .5L-.21 .15C-.21 0 -0.48 -0.22 -0.69 -0.4L-0.6 -0.5L0.46 -0.83L0.46 -0.56C0.3 -0.27 .22 -.1 .23 .15L.26 .5L.26 3Z"/>
+    <path fill="#f4ecea" stroke="#f4ecea" stroke-width="0.27" d="M0 0L-0.26 -0.3L-0.3 -0.97L-0.03 -1L0.23 -0.95L0.46 -0.83Z"/>
+    <path stroke="#53003a" stroke-width="0.29" d="M0.48 -1.08L0.48 -1.11L0.47 -0.94Q0.47 -0.8 0.46 -0.73L0.45 -0.64"/>
+    <circle cx="0.45" cy="-0.64" r="0.15" fill="#53003a"/>
+    <path stroke="#f4ecea" stroke-linecap="round" stroke-width="0.21" d="M0.46 -0.83L0.48 -1.11L0.47 -0.94Q0.47 -0.8 0.46 -0.73L0.45 -0.64"/>
+    <path stroke="#53003a" stroke-width="0.33" d="M0.23 -1.25L0.23 -1.29L0.23 -1.08Q0.23 -0.9 0.23 -0.81L0.22 -0.7"/>
+    <circle cx="0.22" cy="-0.7" r="0.16" fill="#53003a"/>
+    <path stroke="#f4ecea" stroke-linecap="round" stroke-width="0.24" d="M0.23 -0.95L0.23 -1.29L0.23 -1.08Q0.23 -0.9 0.23 -0.81L0.22 -0.7"/>
+    <path stroke="#53003a" stroke-width="0.34" d="M-0.04 -1.3L-0.04 -1.36L-0.04 -1.13Q-0.03 -0.94 -0.03 -0.84L-0.03 -0.73"/>
+    <circle cx="-0.03" cy="-0.73" r="0.17" fill="#53003a"/>
+    <path stroke="#f4ecea" stroke-linecap="round" stroke-width="0.26" d="M-0.03 -1L-0.04 -1.36L-0.04 -1.13Q-0.03 -0.94 -0.03 -0.84L-0.03 -0.73"/>
+    <path stroke="#53003a" stroke-width="0.33" d="M-0.31 -1.27L-0.31 -1.4Q-0.31 -1.5 -0.31 -1.64L-0.31 -1.67Q-0.31 -1.81 -0.31 -1.92L-0.31 -2.05"/>
+    <circle cx="-0.31" cy="-2.05" r="0.17" fill="#53003a"/>
+    <path stroke="#f4ecea" stroke-linecap="round" stroke-width="0.25" d="M-0.3 -0.97L-0.3 -1.26Q-0.31 -1.5 -0.31 -1.64L-0.31 -1.67Q-0.31 -1.81 -0.31 -1.92L-0.31 -2.05"/>
+    <path stroke="#53003a" stroke-width="0.35" d="M-0.6 -0.5L-0.79 -0.56Q-0.94 -0.6 -1.07 -0.62L-1.24 -0.64"/>
+    <circle cx="-1.24" cy="-0.64" r="0.18" fill="#53003a"/>
+    <path stroke="#f4ecea" stroke-linecap="round" stroke-width="0.27" d="M-0.26 -0.3L-0.45 -0.41Q-0.6 -0.5 -0.75 -0.55L-0.79 -0.56Q-0.94 -0.6 -1.07 -0.62L-1.24 -0.64"/>
+  </g>
+</svg>
