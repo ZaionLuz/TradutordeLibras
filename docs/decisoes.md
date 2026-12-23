@@ -94,6 +94,7 @@ Em 22/12/2026, no Edge deste computador, as duas vozes locais (Microsoft Daniel 
 
 - A mão é o centro do visual: a abertura escreve LIBRAS com seis sinais, e o texto mostra a mão de cada letra.
 - As mãos foram desenhadas para este projeto (`app/src/sinais/`). Não são fotos nem amostras de ninguém. Cada sinal é uma lista dos mesmos 21 pontos do detector, e o programa traça a mão em volta deles.
+- Os 13 desenhos foram comparados com a tabela de <https://www.libras.com.br/alfabeto-manual>, e as configurações de mão são as mesmas. Nenhuma pessoa surda ou fluente em Libras revisou os desenhos nem os textos de como fazer.
 - Os 13 desenhos foram conferidos com o modelo, que leu todos como a letra certa, com 90% ou mais. É só uma conferência: o desenho tem x e y, e a profundidade usada na conta foi aproximada.
 - O guia mostra a mão como num espelho, igual à imagem da câmera, e pode ser trocado para a mão esquerda.
 - Em uso, a câmera, a letra e o texto cabem juntos na tela, para ninguém precisar rolar a página enquanto faz o sinal. O guia fica ao lado da câmera; no celular, abaixo do texto.
