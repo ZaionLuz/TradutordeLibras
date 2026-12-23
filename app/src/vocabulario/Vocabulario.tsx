@@ -1,4 +1,5 @@
 import { useEffect, useState, type Dispatch, type RefObject, type SetStateAction } from 'react'
+import BotaoCopiar from '../texto/BotaoCopiar.tsx'
 import { useVoz } from '../voz/useVoz.ts'
 import { carregarModeloDosSinais, type ModeloDosSinais } from './carregar.ts'
 import GuiaDeSinais from './GuiaDeSinais.tsx'
@@ -124,6 +125,7 @@ export default function Vocabulario(props: Props) {
             >
               Falar
             </button>
+            <BotaoCopiar texto={texto} />
             <button type="button" onClick={() => mudarFrase(frase.slice(0, -1))} aria-disabled={!frase.length}>
               Apagar
             </button>

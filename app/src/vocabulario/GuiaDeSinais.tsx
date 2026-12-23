@@ -1,7 +1,12 @@
-import { memo, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import Animacao from './Animacao.tsx'
 import { carregarExemplos } from './carregar.ts'
 import type { Exemplo } from './exemplo.ts'
+
+/** O exemplo que já aparece quando a lista entra na tela. */
+const PRIMEIRO = 'ÁRVORE'
+
+const escrever = (sinal: string) => (sinal === 'WHATSAPP' ? 'WhatsApp' : sinal.toLowerCase())
 
 interface Props {
   sinais: readonly string[]
@@ -15,16 +20,37 @@ function GuiaDeSinais({ sinais, atual }: Props) {
   const [exemplos, setExemplos] = useState<Record<string, Exemplo> | null>(null)
   const [erro, setErro] = useState(false)
 
+  const secaoRef = useRef<HTMLElement>(null)
+
+  // só baixa os exemplos, e só começa a animação, quando a lista aparece na tela
+  useEffect(() => {
+    const vigia = new IntersectionObserver(
+      ([entrada]) => {
+        if (!entrada.isIntersecting) return
+        vigia.disconnect()
+        carregarExemplos().then(
+          (baixados) => {
+            setExemplos(baixados)
+            setEscolhido((antes) => antes ?? (sinais.includes(PRIMEIRO) ? PRIMEIRO : sinais[0]))
+          },
+          () => {}, // sem o exemplo, fica o convite para escolher um sinal
+        )
+      },
+      { threshold: 0.35 },
+    )
+    vigia.observe(secaoRef.current!)
+    return () => vigia.disconnect()
+  }, [sinais])
+
   function escolher(sinal: string) {
     setEscolhido(sinal)
     setErro(false)
-    // os exemplos só são baixados quando alguém pede o primeiro
     if (!exemplos) carregarExemplos().then(setExemplos, () => setErro(true))
   }
 
   const exemplo = escolhido && exemplos?.[escolhido]
   return (
-    <section className="guia vocabulario" id="sinais" aria-labelledby="titulo-sinais">
+    <section ref={secaoRef} className="guia vocabulario" id="sinais" aria-labelledby="titulo-sinais">
       <h2 id="titulo-sinais">Os {sinais.length} sinais que ele conhece</h2>
 
       <div className="modelo">
@@ -50,7 +76,7 @@ function GuiaDeSinais({ sinais, atual }: Props) {
               data-atual={sinal === atual}
               onClick={() => escolher(sinal)}
             >
-              {sinal.toLowerCase()}
+              {escrever(sinal)}
             </button>
           </li>
         ))}

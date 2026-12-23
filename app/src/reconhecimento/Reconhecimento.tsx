@@ -6,6 +6,7 @@ import type { Metadados } from '../modelo/metadados.ts'
 import { criarReconhecedor } from '../modelo/reconhecedor.ts'
 import Escrita from '../sinais/Escrita.tsx'
 import Guia from '../sinais/Guia.tsx'
+import BotaoCopiar from '../texto/BotaoCopiar.tsx'
 import { progresso, type Acao, type Montagem } from '../texto/montagem.ts'
 import { useVoz } from '../voz/useVoz.ts'
 
@@ -185,6 +186,7 @@ export default function Reconhecimento(props: Props) {
             >
               Falar
             </button>
+            <BotaoCopiar texto={texto.trim()} />
             <button
               type="button"
               onClick={() => acionar({ tipo: 'espaco' })}

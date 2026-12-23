@@ -36,11 +36,14 @@ export default function App() {
   const [montagem, acionar] = useReducer(montar, MONTAGEM_VAZIA)
   const [modo, setModo] = useState<Modo>('letras')
   const [frase, setFrase] = useState<string[]>([])
-  // null: a rede dos sinais não foi treinada ou não carregou, e o app só lê letras
-  const [sinais, setSinais] = useState<MetadadosDosSinais | null>(null)
+  // undefined: ainda não carregou; null: a rede dos sinais não existe ou falhou, e o app só lê letras
+  const [sinais, setSinais] = useState<MetadadosDosSinais | null | undefined>(undefined)
   useEffect(() => {
     // se falhou ao abrir a página, tenta de novo quando a câmera é ligada
-    carregarMetadadosDosSinais().then(setSinais, console.error)
+    carregarMetadadosDosSinais().then(setSinais, (falha) => {
+      console.error(falha)
+      setSinais(null)
+    })
   }, [ligada])
   const videoRef = useRef<HTMLVideoElement>(null)
   const telaRef = useRef<HTMLCanvasElement>(null)
@@ -55,7 +58,7 @@ export default function App() {
     coletaRef.current?.(quadro)
     sinaisRef.current?.(momento)
   })
-  const lendoSinais = tela === 'uso' && modo === 'sinais'
+  const lendoSinais = tela === 'uso' && modo === 'sinais' && sinais !== null
 
   const aoFalhar = useCallback((mensagem: string) => {
     setErro(mensagem)
@@ -99,6 +102,9 @@ export default function App() {
 
   return (
     <>
+      <a className="pular" href="#conteudo">
+        Pular para o conteúdo
+      </a>
       <header className="topo" data-tela={tela}>
         {/* recarrega a página: volta ao começo com a câmera desligada */}
         <a className="marca" href={import.meta.env.BASE_URL}>
@@ -134,12 +140,12 @@ export default function App() {
       </header>
 
       {/* recebe o foco quando a tela muda, para o leitor de tela e o teclado seguirem dali */}
-      <main className="pagina" data-tela={tela} ref={principalRef} tabIndex={-1}>
+      <main id="conteudo" className="pagina" data-tela={tela} ref={principalRef} tabIndex={-1}>
         {tela === 'inicio' ? (
-          <Abertura quantosSinais={sinais?.sinais.length ?? 0} aoLigar={comecar} />
+          <Abertura comSinais={sinais !== null} aoLigar={comecar} />
         ) : (
           <>
-            {tela === 'uso' && <h1 className="so-para-leitor">Reconhecer {modo} pela câmera</h1>}
+            {tela === 'uso' && <h1 className="so-para-leitor">Reconhecer {lendoSinais ? 'sinais' : 'letras'} pela câmera</h1>}
             <Camera
               fase={fase}
               mao={mao}
@@ -173,38 +179,54 @@ export default function App() {
             aoMomentoRef={sinaisRef}
           />
         )}
-        {tela !== 'coleta' && <Sobre sinais={sinais} />}
+        {tela !== 'coleta' && <Sobre sinais={sinais ?? null} />}
 
         <Coleta visivel={tela === 'coleta'} cameraPronta={fase === 'pronta'} aoQuadroRef={coletaRef} />
       </main>
 
       <footer className="rodape">
-        <p>
-          Feito por <a href="https://zaionluz.github.io/Portifolio/">Zaion</a>, estudante de Ciência da
-          Computação. O{' '}
-          <a href="https://github.com/ZaionLuz/TradutordeLibras">código está no GitHub</a>.
-        </p>
-        <p>
-          A rede das letras aprendeu com fotos do conjunto{' '}
-          <a href="https://doi.org/10.17632/k4gs3bmx5k.5">Brazilian Sign Language Alphabet</a>, de
-          Passos, Fernandes e Comunello, publicado com a licença{' '}
-          <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a>.
-        </p>
-        {sinais && (
+        <div>
+          <h2>O projeto</h2>
           <p>
-            Os sinais e os exemplos vêm do conjunto{' '}
-            <a href="https://doi.org/10.5281/zenodo.21398895">LIBRAS-EQT-UECE</a>, da Universidade
-            Estadual do Ceará, adaptado e usado sem fins comerciais, como pede a licença{' '}
-            <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br">CC BY-NC 4.0</a>.
+            Feito por <a href="https://zaionluz.github.io/Portifolio/">Zaion</a>, estudante de Ciência da
+            Computação.
           </p>
-        )}
+          <p>
+            <a href="https://github.com/ZaionLuz/TradutordeLibras">Código no GitHub</a>
+          </p>
+          <p>
+            <a href="https://github.com/ZaionLuz/TradutordeLibras/issues">Avisar de um problema</a>
+          </p>
+        </div>
+        <div>
+          <h2>De onde vêm os dados</h2>
+          <p>
+            Letras: fotos do{' '}
+            <a href="https://doi.org/10.17632/k4gs3bmx5k.5">Brazilian Sign Language Alphabet</a>, de
+            Passos, Fernandes e Comunello, com a licença{' '}
+            <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a>.
+          </p>
+          {sinais && (
+            <p>
+              Sinais e exemplos: <a href="https://doi.org/10.5281/zenodo.21398895">LIBRAS-EQT-UECE</a>, da
+              Universidade Estadual do Ceará, adaptado e usado sem fins comerciais, como pede a licença{' '}
+              <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br">CC BY-NC 4.0</a>.
+            </p>
+          )}
+        </div>
         {tela !== 'coleta' && (
-          <p>
-            <button type="button" className="ligacao" onClick={() => irPara('coleta')}>
-              Coletar amostras
-            </button>{' '}
-            para treinar o modelo com outras mãos.
-          </p>
+          <div>
+            <h2>Ajude a melhorar</h2>
+            <p>
+              O app aprende melhor com mãos diferentes. A coleta guarda só os pontos da mão, em um arquivo que
+              fica com você.
+            </p>
+            <p>
+              <button type="button" className="ligacao" onClick={() => irPara('coleta')}>
+                Coletar amostras
+              </button>
+            </p>
+          </div>
         )}
       </footer>
     </>

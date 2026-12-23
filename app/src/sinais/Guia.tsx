@@ -72,7 +72,7 @@ function Guia({ atual, conhecidas }: Props) {
       <div className="faltam">
         <p className="dica">A câmera funciona como um espelho: copie o desenho do jeito que você o vê.</p>
         <p>
-          <b>{semMedida.join(' ')}</b> São letras novas: ainda não medimos quanto o app acerta nelas.
+          <b>{semMedida.join(' ')}</b> Falta medir com pessoas quanto o app acerta nestas letras.
         </p>
       </div>
     </section>

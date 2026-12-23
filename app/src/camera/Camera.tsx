@@ -15,7 +15,7 @@ interface Props {
 const SITUACOES: Record<Exclude<Fase, 'pronta'>, string> = {
   desligada: 'Câmera desligada.',
   permissao: 'Permita o uso da câmera quando o navegador perguntar.',
-  carregando: 'Carregando o detector de mãos. Na primeira vez, pode levar alguns segundos.',
+  carregando: 'Carregando o detector de mãos. Na primeira vez, são cerca de 14 MB.',
 }
 
 export default function Camera({ fase, mao, erro, videoRef, telaRef, botaoRef, aoAlternar }: Props) {
