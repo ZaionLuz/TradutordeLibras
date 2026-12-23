@@ -86,6 +86,27 @@ A regra foi escrita antes dos resultados: entra no app o sinal com **80% de acer
 
 As letras A a F são as pessoas; o traço indica quem não gravou aquele sinal.
 
+## Expressões prontas: a regra, escrita antes do treino
+
+O conjunto também tem pastas com mais de uma palavra. Em 23/12/2026, antes de treinar com elas, ficou decidido o que entra no teste e quando o modelo do site muda.
+
+**Entram no teste** 22 expressões, escolhidas só pelo nome e pela duração:
+
+- até três palavras, com metade das gravações durando até 2 s, e completas sozinhas ("desejo do mês de" fica de fora);
+- quando várias só trocam um nome (luz e energia; dia 1, 10, 15 e 30; e-mail e WhatsApp) nenhuma entra, e das várias formas de "não quero" entra a mais curta;
+- cada pessoa precisa ser confirmada pelo formato do rosto em pelo menos metade das suas gravações. Por isso "sim, está certo" saiu. Nas 23 pastas, 672 de 690 gravações batem com a tabela.
+
+O nome é a frase em português dada pelo conjunto, e não uma transcrição de cada sinal. São expressões inteiras decoradas, como os outros sinais: **isso não é traduzir frases.**
+
+**Nada mais muda:** a rede, o treino, o corte de 80% e 50% e a escolha do limiar são os mesmos dos 28 sinais. É uma avaliação só, sem ajuste depois.
+
+**O modelo novo só substitui o atual se**, na medida que refaz a escolha sem ver a pessoa testada:
+
+- escrever errado em até 1% das gravações;
+- aceitar até 12% dos sinais que não conhece;
+- acertar pelo menos 74,9% (o atual acerta 76,9%);
+- mantiver pelo menos 25 dos 28 sinais atuais.
+
 ## Os dados
 
 O [LIBRAS-EQT-UECE](https://doi.org/10.5281/zenodo.21398895), da Universidade Estadual do Ceará, tem 178 pastas de sinais e frases de atendimento ao público, cada uma com 6 gravações de 5 pessoas. Só foi baixado o arquivo de pontos, o `Landmarks.zip` (773,6 MB). A licença é a **CC BY-NC 4.0**: uso não comercial, com crédito. Ela vale também para o que saiu do conjunto e está no site: a rede dos sinais e os exemplos animados.

@@ -27,6 +27,12 @@ SESSOES = (
     (233, dict(zip(range(1, 6), "EBFAC"))),
 )
 
+# As pastas com mais de uma palavra que entram, escolhidas pelo nome e pela duração, antes de qualquer
+# treino. A regra está em docs/sinais.md.
+EXPRESSOES = {
+    5, 12, 88, 103, 136, 139, 140, 141, 142, 144, 165, 172, 176, 177, 178, 179, 200, 201, 202, 228, 231, 233,
+}  # fmt: skip
+
 
 @dataclass
 class Gravacao:
@@ -59,18 +65,23 @@ def separar_maos(bruto):
     return maos * [PROPORCAO, 1]
 
 
+def entra(numero, nome):
+    """As pastas com uma palavra são sinais isolados; das outras, só as expressões da lista."""
+    return len(nome.split()) == 1 or numero in EXPRESSOES
+
+
 def carregar(caminho):
-    """Só as pastas com uma palavra: são os sinais isolados. "Oscilar", que tem duas, vira um só."""
+    """Os sinais isolados e as expressões. "Oscilar", que tem duas pastas, vira um só."""
     gravacoes = []
     with zipfile.ZipFile(caminho) as arquivo:
         for nome in sorted(n for n in arquivo.namelist() if "(Hand Landmarks)" in n and n.endswith(".npy")):
             _, _, pasta, informante, gravacao = nome.split("/")
             numero, sinal = re.fullmatch(r"(\d+)_(.+)", pasta).groups()
-            if len(sinal.split()) != 1:
+            if not entra(int(numero), sinal):
                 continue
             sessao, pessoa = quem(
                 int(numero), int(informante.split()[-1]), int(re.search(r"IMG_(\d{4})", gravacao)[1])
             )
             bruto = np.load(io.BytesIO(arquivo.read(nome)), allow_pickle=False)
-            gravacoes.append(Gravacao(nome, sinal.upper(), pessoa, sessao, separar_maos(bruto)))
+            gravacoes.append(Gravacao(nome, sinal.strip().upper(), pessoa, sessao, separar_maos(bruto)))
     return gravacoes

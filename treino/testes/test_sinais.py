@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from conjunto_uece import quem, separar_maos
+from conjunto_uece import entra, quem, separar_maos
 from trecho_de_sinal import PASSOS, POR_MAO, montar_entrada
 
 MAO = np.stack([np.linspace(0, 0.05, 21), -np.linspace(0, 0.2, 21)], axis=1)
@@ -43,6 +43,11 @@ def test_cada_sinal_tem_cinco_pessoas_diferentes(numero):
     arquivos = {2: [1, 1, 1, 1, 1], 91: [4814, 2883, 2731, 3038, 4163], 98: [4856, 2928, 2773, 3083, 4205],
                 99: [4862, 2779, 2934, 3089, 4211], 111: [4935, 2851, 3008, 3161, 4284]}[numero]
     assert len({quem(numero, i + 1, a)[1] for i, a in enumerate(arquivos)}) == 5
+
+
+def test_frases_longas_ou_incompletas_ficam_de_fora():
+    assert entra(2, "Sim") and entra(103, "Não sei")
+    assert not entra(22, "Desejo do mês de") and not entra(232, "Sim, está certo")
 
 
 def test_zeros_viram_mao_ausente():
