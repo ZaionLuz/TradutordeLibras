@@ -160,6 +160,19 @@ button.ligacao {
   white-space: nowrap;
 }
 
+/* ---------- quando não há app na tela ---------- */
+
+.quebrou,
+noscript {
+  display: grid;
+  gap: 1.25rem;
+  align-content: center;
+  justify-items: start;
+  min-height: 90svh;
+  max-width: 34rem;
+  padding: 1.25rem var(--lado);
+}
+
 /* ---------- a mão desenhada ---------- */
 
 .mao {

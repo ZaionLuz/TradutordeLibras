@@ -1,5 +1,6 @@
+import { buscarTexto } from './buscar.ts'
 import { lerMetadados, type Metadados } from './metadados.ts'
-import { abrirModelo, PASTA_DO_MODELO } from './sessao.ts'
+import { abrirModelo } from './sessao.ts'
 import { umaVez } from './umaVez.ts'
 
 export interface Modelo extends Metadados {
@@ -9,8 +10,8 @@ export interface Modelo extends Metadados {
 
 /** O que o modelo conhece, sem baixar o modelo. Devolve null quando não há modelo treinado. */
 export const carregarMetadados = umaVez(async (): Promise<Metadados | null> => {
-  const resposta = await fetch(`${PASTA_DO_MODELO}letras.json`)
-  return resposta.ok ? lerMetadados(await resposta.text()) : null
+  const texto = await buscarTexto('letras.json')
+  return texto === null ? null : lerMetadados(texto)
 })
 
 /** Baixa o modelo e o que o roda: só chame quando for reconhecer. */

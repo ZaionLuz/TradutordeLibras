@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { mensagemDeErro } from './erros.ts'
+import { cameraParou, mensagemDeErro } from './erros.ts'
 
 const erro = (nome: string) => Object.assign(new Error('x'), { name: nome })
 
@@ -14,5 +14,9 @@ describe('mensagemDeErro', () => {
 
   it('mostra o detalhe de um erro desconhecido', () => {
     expect(mensagemDeErro(new Error('falhou o WebAssembly'))).toContain('falhou o WebAssembly')
+  })
+
+  it('avisa quando a câmera para no meio do uso', () => {
+    expect(mensagemDeErro(cameraParou())).toMatch(/câmera parou/)
   })
 })

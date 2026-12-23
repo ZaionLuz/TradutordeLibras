@@ -39,8 +39,9 @@ export default function App() {
   // null: a rede dos sinais não foi treinada ou não carregou, e o app só lê letras
   const [sinais, setSinais] = useState<MetadadosDosSinais | null>(null)
   useEffect(() => {
+    // se falhou ao abrir a página, tenta de novo quando a câmera é ligada
     carregarMetadadosDosSinais().then(setSinais, console.error)
-  }, [])
+  }, [ligada])
   const videoRef = useRef<HTMLVideoElement>(null)
   const telaRef = useRef<HTMLCanvasElement>(null)
   const botaoRef = useRef<HTMLButtonElement>(null)

@@ -1,4 +1,5 @@
-import { abrirModelo, PASTA_DO_MODELO, type Classificar } from '../modelo/sessao.ts'
+import { buscarTexto } from '../modelo/buscar.ts'
+import { abrirModelo, type Classificar } from '../modelo/sessao.ts'
 import { umaVez } from '../modelo/umaVez.ts'
 import type { Exemplo } from './exemplo.ts'
 import { lerMetadadosDosSinais, type MetadadosDosSinais } from './metadados.ts'
@@ -10,8 +11,8 @@ export interface ModeloDosSinais extends MetadadosDosSinais {
 
 /** O que a rede dos sinais conhece, sem baixar a rede. Devolve null quando ela não foi treinada. */
 export const carregarMetadadosDosSinais = umaVez(async (): Promise<MetadadosDosSinais | null> => {
-  const resposta = await fetch(`${PASTA_DO_MODELO}sinais.json`)
-  return resposta.ok ? lerMetadadosDosSinais(await resposta.text()) : null
+  const texto = await buscarTexto('sinais.json')
+  return texto === null ? null : lerMetadadosDosSinais(texto)
 })
 
 /** Baixa a rede e o que a roda: só chame quando for reconhecer. */
@@ -24,7 +25,7 @@ export const carregarModeloDosSinais = umaVez(async (): Promise<ModeloDosSinais 
 
 /** Uma gravação de cada sinal, só com os pontos. */
 export const carregarExemplos = umaVez(async (): Promise<Record<string, Exemplo>> => {
-  const resposta = await fetch(`${PASTA_DO_MODELO}exemplos.json`)
-  if (!resposta.ok) throw new Error('Não foi possível carregar os exemplos.')
-  return resposta.json()
+  const texto = await buscarTexto('exemplos.json')
+  if (texto === null) throw new Error('Não há exemplos.')
+  return JSON.parse(texto)
 })

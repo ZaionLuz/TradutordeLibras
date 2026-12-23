@@ -1,6 +1,6 @@
 import type { HandLandmarker } from '@mediapipe/tasks-vision'
 import { useEffect, useRef, useState, type RefObject } from 'react'
-import { mensagemDeErro } from '../camera/erros.ts'
+import { cameraParou, mensagemDeErro } from '../camera/erros.ts'
 import { desenharMaos } from './desenhar.ts'
 import { LIGACOES } from './ligacoes.ts'
 import { momentoDoResultado } from '../vocabulario/momento.ts'
@@ -126,6 +126,8 @@ export function useDetectorDeMaos(
         audio: false,
       })
       if (encerrado) return liberar()
+      // sem isto, a imagem congela quando a câmera é desconectada
+      camera.getVideoTracks()[0].addEventListener('ended', () => falhar(cameraParou()))
       setFase('carregando')
       video.srcObject = camera
       await video.play()
