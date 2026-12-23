@@ -1,6 +1,6 @@
 # Datasets públicos de Libras
 
-Pesquisa de 22/12/2026. As licenças abaixo são o que cada página declara; não é uma análise jurídica. Só foi baixado, com autorização, o conjunto do alfabeto do Mendeley, pela cópia que os autores publicam no GitHub.
+Pesquisa de 22 e 23/12/2026. As licenças abaixo são o que cada página declara; não é uma análise jurídica. Só foi baixado, com autorização, o conjunto do alfabeto do Mendeley, pela cópia que os autores publicam no GitHub.
 
 ## Recomendação
 
@@ -21,9 +21,16 @@ Coletar as próprias amostras continua sendo o melhor caminho. Enquanto não há
 
 **Cópia no Roboflow.** O projeto de [MagnusLIBRAS](https://universe.roboflow.com/magnuslibras/alfabeto-em-libras-qrvnw-jdhm0) (2026), também CC BY 4.0, tem a mesma descrição e o mesmo número de imagens do de ElaineSilva e parece ser uma cópia.
 
-## Outros, que não são do alfabeto
+## Sinais
 
-[MINDS-Libras](https://zenodo.org/records/2667329), [LIBRAS-EQT-UECE](https://zenodo.org/records/20497363) e [SignEdu-LIBRAS](https://www.libras.com.br/v5__app/open-archives/view.php?id=6027) são de sinais e números, não do alfabeto, e ficam fora da versão 1. As licenças deles não foram conferidas.
+Nenhum foi baixado. O que daria para fazer com eles está em [sinais.md](sinais.md).
+
+| Dataset | Licença declarada | Conteúdo | Pessoas |
+|---|---|---|---|
+| [LIBRAS-EQT-UECE](https://zenodo.org/records/20497363) | CC BY 4.0 no Zenodo; CC BY-NC 4.0 no [artigo](https://ieeexplore.ieee.org/document/11614423) | 55 sinais isolados e 123 frases, 6 repetições; os pontos já extraídos somam 773,6 MB | 5 |
+| [MINDS-Libras](https://zenodo.org/records/2667329) | CC BY 4.0 | 20 sinais, em vídeo (cerca de 60 GB) | 12 |
+
+O [SignEdu-LIBRAS](https://www.libras.com.br/v5__app/open-archives/view.php?id=6027) também é de sinais; a licença não foi conferida. No V-LIBRASIL, as fontes divergem sobre a licença.
 
 ## Modelo provisório com o conjunto do Mendeley
 
