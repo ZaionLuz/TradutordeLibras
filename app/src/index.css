@@ -867,7 +867,7 @@ progress::-moz-progress-bar {
 
 @media (min-width: 64rem) {
   .pagina:is([data-tela='uso'], [data-tela='coleta']) {
-    --camera: clamp(17rem, 100svh - var(--altura-das-maos) - 10.75rem, 36rem);
+    --camera: clamp(17rem, min(100svh - var(--altura-das-maos) - 10.75rem, (100vw - 34rem) * 3 / 4), 36rem);
     display: grid;
     grid-template-columns: calc(var(--lado) + var(--camera) * 4 / 3) minmax(0, 1fr);
     align-items: start;
@@ -933,14 +933,19 @@ progress::-moz-progress-bar {
   }
 
   .pagina[data-tela='uso'] .guia .modelo .mao {
-    height: clamp(4rem, 100svh - 37rem, 11rem);
+    height: clamp(4.5rem, 49svh - 17.25rem, 11rem);
   }
 
   .pagina[data-tela='uso'] .guia .modelo p {
     order: 0;
     min-height: 0;
+    padding-bottom: 0.5rem;
     align-self: center;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
+  }
+
+  .pagina[data-tela='uso'] .guia .modelo small {
+    margin-top: 0.15rem;
   }
 
   .pagina[data-tela='uso'] .guia .modelo b {
@@ -952,12 +957,34 @@ progress::-moz-progress-bar {
     row-gap: 0.25rem;
   }
 
+  .pagina[data-tela='uso'] .guia .tipos button {
+    padding-top: 0.35rem;
+    font-size: 1.05rem;
+  }
+
   .pagina[data-tela='uso'] .guia .tipos .mao {
-    height: 3.4rem;
+    height: clamp(2.4rem, 13svh - 3.5rem, 3.4rem);
   }
 
   .pagina[data-tela='uso'] .guia .faltam {
     display: none;
+  }
+}
+
+/* janela baixa: no mostruário ficam só as letras, e a mão escolhida continua grande em cima dele */
+@media (min-width: 64rem) and (max-height: 43rem) {
+  .pagina[data-tela='uso'] .guia .tipos .mao {
+    display: none;
+  }
+
+  .pagina[data-tela='uso'] .guia .modelo .mao {
+    height: 5rem;
+  }
+
+  .pagina[data-tela='uso'] .ficha {
+    width: 5.75rem;
+    height: 5.75rem;
+    font-size: 4.25rem;
   }
 }
 
