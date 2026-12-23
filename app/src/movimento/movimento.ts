@@ -12,8 +12,8 @@ import type { Letra, LetraComMovimento } from '../reconhecimento/alfabeto.ts'
  * como na imagem. Os limites foram escolhidos com scripts/medir-movimento.mjs.
  */
 
-/** A mão de partida precisa ficar parada este tempo. */
-const PARTIDA_MS = 250
+/** A mão de partida precisa ficar parada este tempo. O detector demora a achar a mão que chega. */
+const PARTIDA_MS = 150
 /** O quanto uma mão "parada" ainda oscila. */
 const OSCILACAO = 0.12
 /** O ponto de partida só acompanha a mão que anda menos que isto: um movimento lento não é oscilação. */

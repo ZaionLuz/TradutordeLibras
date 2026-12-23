@@ -89,6 +89,11 @@ describe('os movimentos do guia', () => {
     expect(filmar([parada('Z'), traco(a, b), pausa, traco(b, c), pausa, traco(c, d), pausa]).letras).toBe('Z')
   })
 
+  it.each(['J', 'Z'] as const)('%s é lido mesmo que a mão pare só um instante antes', (letra) => {
+    // o detector leva até 0,3 s para achar a mão que chega: sobra pouco tempo dela parada
+    expect(filmar([parada(letra, 200), MOVIMENTOS[letra](900), parada(letra)]).letras).toBe(letra)
+  })
+
   it('diz desde quando a mão de partida estava ali', () => {
     const [lido] = filmar([parada('A', 1000), parada('J', 700), MOVIMENTOS.J(900), parada('J')]).lidos
     expect(lido.desde).toBeGreaterThan(1000)
