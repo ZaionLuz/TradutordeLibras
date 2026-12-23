@@ -116,3 +116,11 @@ O modelo não vem no repositório: sem ele, o app mostra os pontos e avisa que n
 - Sinais e exemplos animados: [LIBRAS-EQT-UECE](https://doi.org/10.5281/zenodo.21398895), da Universidade Estadual do Ceará (**CC BY-NC 4.0**), adaptado. A rede dos sinais e os exemplos do site só podem ter **uso não comercial**.
 - [MediaPipe](https://github.com/google-ai-edge/mediapipe), do Google (Apache 2.0), e [ONNX Runtime](https://github.com/microsoft/onnxruntime), da Microsoft (MIT).
 - Letra [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), do Braille Institute (OFL 1.1).
+
+## Licença
+
+O código e os desenhos deste repositório têm a [licença MIT](LICENSE): pode usar, mudar e distribuir, desde que mantenha o aviso com o nome do autor. Ela **não** cobre:
+
+- a rede dos sinais e os exemplos animados, que estão no site e vêm do LIBRAS-EQT-UECE: só uso não comercial (CC BY-NC 4.0);
+- o modelo das letras, que está no site e segue as condições das fotos do treino, explicadas em [docs/datasets.md](docs/datasets.md);
+- o detector de mãos, em `app/public/models/`, que é do Google (Apache 2.0).
