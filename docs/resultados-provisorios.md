@@ -167,7 +167,7 @@ Em 23/12/2026, o código do app recebeu 892 gravações de sinais e frases do LI
 | Regras sobre os dedos | 0 | 0 |
 | Movimento | 39, todas Ç | 0,93 |
 
-Pensamos em treinar a rede com a classe "nenhum sinal", e não fizemos: ela responde por menos de um terço dos enganos, e mudá-la arrisca as letras que já funcionam. Os Ç saem de sinais em que a mão em C treme (os de "oscilar" são os que mais aparecem), que é o próprio movimento do Ç.
+Pensamos em treinar a rede com a classe "nenhum sinal", e não fizemos: ela responde por menos de um terço dos enganos, e mudá-la arrisca as letras que já funcionam. Os 39 Ç estão espalhados por 30 sinais e frases, no máximo 3 em cada um. A provável causa é a mão em C se mexendo ou tremendo, que é parecido com o movimento do Ç, mas isso não foi verificado nas gravações.
 
 Isto não mede mãos paradas, descansando ou fazendo gestos comuns diante da webcam.
 
