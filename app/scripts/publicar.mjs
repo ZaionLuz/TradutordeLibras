@@ -33,7 +33,8 @@ try {
   const pai = existe ? ['-p', 'refs/remotes/origin/gh-pages'] : []
   const versao = git(['rev-parse', '--short', 'HEAD'])
   const commit = git(['commit-tree', arvore, ...pai, '-m', `Publica o site a partir de ${versao}`])
-  git(['push', 'origin', `${commit}:refs/heads/gh-pages`])
+  // acima de 1 MB o git envia em pedaços e não repete o envio se o GitHub pede a senha: erro 401
+  git(['-c', 'http.postBuffer=104857600', 'push', 'origin', `${commit}:refs/heads/gh-pages`])
   console.log(`Site enviado (versão ${versao}). O GitHub leva cerca de um minuto para atualizar.`)
 } finally {
   rmSync(temporaria, { recursive: true, force: true })
