@@ -81,15 +81,15 @@ def probabilidades(rede, entradas):
     return torch.softmax(notas, dim=1).numpy()
 
 
-def exportar_onnx(rede, caminho):
+def exportar_onnx(rede, caminho, forma=(1, 63), entrada="pontos"):
     """O softmax vai dentro do arquivo: o navegador já recebe probabilidades."""
     # o exportador avisa que o torchvision não está instalado; o modelo não usa
     logging.getLogger("torch.onnx._internal.exporter._registration").setLevel(logging.ERROR)
     torch.onnx.export(
         nn.Sequential(rede, nn.Softmax(dim=1)).eval(),
-        (torch.zeros(1, 63),),  # uma mão por vez
+        (torch.zeros(forma),),  # uma mão, ou um sinal, por vez
         caminho,
-        input_names=["pontos"],
+        input_names=[entrada],
         output_names=["probabilidades"],
         dynamo=True,
         external_data=False,  # um arquivo só, que o navegador baixa de uma vez
