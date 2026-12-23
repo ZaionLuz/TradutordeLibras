@@ -140,7 +140,7 @@ export default function Coleta({ visivel, cameraPronta, aoQuadroRef }: Props) {
 
   return (
     <section className="coleta" aria-labelledby="titulo-coleta" hidden={!visivel}>
-      <h2 id="titulo-coleta">Coletar amostras</h2>
+      <h1 id="titulo-coleta">Coletar amostras</h1>
 
       <label>
         Número da pessoa
@@ -219,9 +219,9 @@ export default function Coleta({ visivel, cameraPronta, aoQuadroRef }: Props) {
         </p>
       )}
 
-      <h3>
+      <h2>
         Amostras {pessoa ? `de ${pessoa}` : ''}: {amostras.length}
-      </h3>
+      </h2>
       <ul className="contagem">
         {CLASSES.map((classe) => (
           <li key={classe} data-vazia={porClasse[classe] === 0}>

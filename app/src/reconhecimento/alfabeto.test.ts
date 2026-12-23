@@ -1,23 +1,23 @@
 import { describe, expect, it } from 'vitest'
-import { ALFABETO, estadoDaLetra } from './alfabeto.ts'
+import { separarAlfabeto } from './alfabeto.ts'
 
-describe('quadro do alfabeto', () => {
-  it('tem as 27 letras, e as 7 com movimento são as da fase 2', () => {
-    expect(ALFABETO).toHaveLength(27)
-    const comMovimento = ALFABETO.filter((l) => estadoDaLetra(l, null, null) === 'movimento')
+describe('separarAlfabeto', () => {
+  it('põe cada uma das 27 letras num grupo só, e as 7 com movimento são as da fase 2', () => {
+    const { conhece, aindaNao, comMovimento } = separarAlfabeto(['A', 'B'])
+    expect(new Set([...conhece, ...aindaNao, ...comMovimento]).size).toBe(27)
+    expect(conhece.length + aindaNao.length + comMovimento.length).toBe(27)
     expect(comMovimento.join('')).toBe('ÇHJKXYZ')
   })
 
-  it('acende a letra reconhecida', () => {
-    expect(estadoDaLetra('B', 'B', ['A', 'B'])).toBe('atual')
-    expect(estadoDaLetra('A', 'B', ['A', 'B'])).toBe('normal')
+  it('separa o que o modelo aprendeu do que falta', () => {
+    const { conhece, aindaNao } = separarAlfabeto(['A', 'B', 'nenhum'])
+    expect(conhece).toEqual(['A', 'B'])
+    expect(aindaNao).toHaveLength(18)
   })
 
-  it('apaga o que o modelo não aprendeu', () => {
-    expect(estadoDaLetra('C', null, ['A', 'B'])).toBe('desconhecida')
-  })
-
-  it('sem modelo, não apaga nenhuma letra parada', () => {
-    expect(estadoDaLetra('C', null, null)).toBe('normal')
+  it('sem modelo, não diz que falta alguma letra parada', () => {
+    const { conhece, aindaNao } = separarAlfabeto(null)
+    expect(conhece).toHaveLength(20)
+    expect(aindaNao).toEqual([])
   })
 })

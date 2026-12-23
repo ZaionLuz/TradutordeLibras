@@ -1,36 +1,49 @@
-import { useEffect, useReducer, useState, type RefObject } from 'react'
+import { useEffect, useState, type Dispatch, type RefObject } from 'react'
 import type { Quadro } from '../maos/quadro.ts'
-import { carregarModelo, type Modelo } from '../modelo/carregar.ts'
+import { carregarMetadados, carregarModelo, type Modelo } from '../modelo/carregar.ts'
 import type { Leitura } from '../modelo/interpretar.ts'
+import type { Metadados } from '../modelo/metadados.ts'
 import { criarReconhecedor } from '../modelo/reconhecedor.ts'
-import { montar, MONTAGEM_VAZIA, progresso } from '../texto/montagem.ts'
+import Escrita from '../sinais/Escrita.tsx'
+import Guia from '../sinais/Guia.tsx'
+import Sobre from '../Sobre.tsx'
+import { progresso, type Acao, type Montagem } from '../texto/montagem.ts'
 import { useVoz } from '../voz/useVoz.ts'
-import Alfabeto from './Alfabeto.tsx'
 
 const SEM_MAO: Leitura = { tipo: 'sem-mao' }
 
 const AVISOS = {
-  'sem-mao': 'Nenhuma mão na imagem',
+  'sem-mao': 'Mostre a mão para a câmera',
   nenhum: 'Nenhum sinal',
   'nao-reconhecido': 'Não reconhecido',
 }
 
 interface Props {
   visivel: boolean
+  /** Falso na primeira tela, que só mostra o guia e as explicações. */
+  emUso: boolean
   ligada: boolean
   cameraPronta: boolean
+  montagem: Montagem
+  acionar: Dispatch<Acao>
   /** A tela deixa aqui a função que recebe cada quadro da câmera. */
   aoQuadroRef: RefObject<((quadro: Quadro | null) => void) | null>
 }
 
-export default function Reconhecimento({ visivel, ligada, cameraPronta, aoQuadroRef }: Props) {
+export default function Reconhecimento(props: Props) {
+  const { visivel, emUso, ligada, cameraPronta, montagem, acionar, aoQuadroRef } = props
+  const [metadados, setMetadados] = useState<Metadados | null>(null)
   // undefined: ainda não carregou; null: não há modelo treinado
   const [modelo, setModelo] = useState<Modelo | null | undefined>(undefined)
   const [erro, setErro] = useState<string | null>(null)
   const [leitura, setLeitura] = useState(SEM_MAO)
-  const [montagem, acionar] = useReducer(montar, MONTAGEM_VAZIA)
   const { texto } = montagem
   const voz = useVoz()
+
+  useEffect(() => {
+    // se falhar aqui, o erro aparece ao carregar o modelo
+    carregarMetadados().then(setMetadados, () => {})
+  }, [])
 
   // o modelo só é baixado quando a câmera é ligada
   const vaiReconhecer = visivel && ligada
@@ -65,12 +78,18 @@ export default function Reconhecimento({ visivel, ligada, cameraPronta, aoQuadro
       setLeitura(SEM_MAO)
       acionar({ tipo: 'interromper' })
     }
-  }, [reconhecendo, modelo, aoQuadroRef])
+  }, [reconhecendo, modelo, acionar, aoQuadroRef])
 
   const reconhecida = reconhecendo && leitura.tipo === 'letra' ? leitura : null
   const andamento = reconhecida ? progresso(montagem, reconhecida.letra) : 0
 
-  function cartao() {
+  function estado() {
+    if (!ligada) return 'Ligue a câmera para continuar'
+    if (!cameraPronta || modelo === undefined) return 'Preparando o reconhecimento…'
+    return leitura.tipo === 'letra' ? '' : AVISOS[leitura.tipo]
+  }
+
+  function painel() {
     if (erro) {
       return (
         <p role="alert" className="ressalva">
@@ -78,99 +97,99 @@ export default function Reconhecimento({ visivel, ligada, cameraPronta, aoQuadro
         </p>
       )
     }
-    if (modelo === undefined) {
-      return <p>{ligada ? 'Carregando o modelo…' : 'Ligue a câmera para reconhecer as letras.'}</p>
-    }
     if (modelo === null) {
       return (
         <p className="ressalva">
-          Ainda não há um modelo treinado, então o app mostra só os pontos da mão. Para treinar, grave
-          amostras em “Coletar amostras” e siga o arquivo treino/README.md.
+          Ainda não há um modelo treinado, então o app mostra só os pontos da mão. Para treinar, siga
+          o arquivo treino/README.md do projeto.
         </p>
       )
     }
-    const duvida = reconhecendo && leitura.tipo === 'nao-reconhecido'
+    const duvida = cameraPronta && leitura.tipo === 'nao-reconhecido'
     return (
       <>
-        {modelo.aviso && <p className="ressalva">Atenção: {modelo.aviso}</p>}
         {/* sem aria-live: a leitura muda o tempo todo e atrapalharia o leitor de tela */}
-        <div className="leitura">
-          <p className="ficha" data-acesa={reconhecida !== null} aria-hidden={!reconhecida}>
-            {reconhecida ? reconhecida.letra : duvida ? '?' : ''}
-          </p>
-          <div className="detalhes">
-            {reconhecida ? (
-              <>
-                <p className="estado">Confiança: {Math.floor(reconhecida.confianca * 100)}%</p>
-                <progress value={andamento} aria-label="Tempo até a letra entrar no texto" />
-                {/* a legenda separa a barra (tempo) da confiança */}
-                <p className="dica">{andamento < 1 ? 'Segure para escrever.' : 'Letra escrita.'}</p>
-              </>
-            ) : (
-              <p className="estado">
-                {!reconhecendo || leitura.tipo === 'letra'
-                  ? 'Ligue a câmera para reconhecer.'
-                  : AVISOS[leitura.tipo]}
-              </p>
-            )}
-          </div>
+        <p className="ficha" data-acesa={reconhecida !== null} aria-hidden={!reconhecida}>
+          {reconhecida ? reconhecida.letra : duvida ? '?' : ''}
+        </p>
+        <div>
+          {reconhecida ? (
+            <>
+              <p className="estado">Confiança: {Math.floor(reconhecida.confianca * 100)}%</p>
+              <progress value={andamento} aria-label="Tempo até a letra entrar no texto" />
+              {/* a legenda separa a barra (tempo) da confiança */}
+              <p className="dica">{andamento < 1 ? 'Segure para escrever.' : 'Letra escrita.'}</p>
+            </>
+          ) : (
+            <>
+              <p className="estado">{estado()}</p>
+              {duvida && <p className="dica">Compare a sua mão com o desenho.</p>}
+            </>
+          )}
         </div>
+        {metadados?.aviso && (
+          <p className="dica provisorio">
+            Modelo provisório: pode errar. <a href="#limites">Veja os limites</a>
+          </p>
+        )}
       </>
     )
   }
 
   return (
-    <section className="reconhecimento" aria-labelledby="titulo-reconhecimento" hidden={!visivel}>
-      <h2 id="titulo-reconhecimento" className="so-para-leitor">
-        Reconhecer
-      </h2>
-      {cartao()}
+    <div className="reconhecer" hidden={!visivel}>
+      <section className="leitura" aria-labelledby="titulo-leitura" hidden={!emUso}>
+        <h2 id="titulo-leitura" className="so-para-leitor">
+          Letra reconhecida
+        </h2>
+        {painel()}
+      </section>
 
-      <h3>Texto</h3>
-      <p className="texto">
-        {texto || <span className="vazio">As letras aparecem aqui.</span>}
-        {texto && <span className="cursor" aria-hidden="true" />}
-      </p>
-      {/* o leitor de tela anuncia a palavra atual quando ela muda */}
-      <p role="status" className="so-para-leitor">
-        {texto.endsWith(' ') ? 'Espaço' : texto.split(' ').at(-1)}
-      </p>
-      {/* aria-disabled, e não disabled: um botão que se desativa ao ser usado perde o foco do
-          teclado. Sem efeito quando desativados: quem ignora a ação é a montagem e a voz. */}
-      <div className="botoes">
-        <button
-          type="button"
-          className="principal"
-          onClick={() => voz.falar(texto)}
-          aria-disabled={!voz.nome || !texto.trim()}
-        >
-          Falar
-        </button>
-        <button
-          type="button"
-          onClick={() => acionar({ tipo: 'espaco' })}
-          aria-disabled={!texto || texto.endsWith(' ')}
-        >
-          Espaço
-        </button>
-        <button type="button" onClick={() => acionar({ tipo: 'apagar' })} aria-disabled={!texto}>
-          Apagar
-        </button>
-        <button type="button" onClick={() => acionar({ tipo: 'limpar' })} aria-disabled={!texto}>
-          Limpar
-        </button>
-      </div>
-      <p className="dica">
-        Segure o sinal por cerca de 1 segundo. Para repetir uma letra, desfaça o sinal por um
-        instante.
-      </p>
-      <p className="dica">
-        {voz.nome
-          ? `Voz: ${voz.nome}, instalada neste computador.`
-          : 'Não há voz em português do Brasil instalada neste computador, então “Falar” fica desativado. No Windows, as vozes são instaladas em Configurações > Hora e idioma > Fala.'}
-      </p>
+      <section className="faixa" aria-labelledby="titulo-texto" hidden={!emUso}>
+        <h2 id="titulo-texto" className="so-para-leitor">
+          Texto escrito
+        </h2>
+        <Escrita texto={texto} entrando={reconhecida && { letra: reconhecida.letra, andamento }} />
+        {/* o leitor de tela anuncia a palavra atual quando ela muda */}
+        <p role="status" className="so-para-leitor">
+          {texto.endsWith(' ') ? 'Espaço' : texto.split(' ').at(-1)}
+        </p>
+        <div className="controles">
+          {/* aria-disabled, e não disabled: um botão que se desativa ao ser usado perde o foco do
+              teclado. Sem efeito quando desativados: quem ignora a ação é a montagem e a voz. */}
+          <div className="botoes">
+            <button
+              type="button"
+              className="principal"
+              onClick={() => voz.falar(texto)}
+              aria-disabled={!voz.nome || !texto.trim()}
+            >
+              Falar
+            </button>
+            <button
+              type="button"
+              onClick={() => acionar({ tipo: 'espaco' })}
+              aria-disabled={!texto || texto.endsWith(' ')}
+            >
+              Espaço
+            </button>
+            <button type="button" onClick={() => acionar({ tipo: 'apagar' })} aria-disabled={!texto}>
+              Apagar
+            </button>
+            <button type="button" onClick={() => acionar({ tipo: 'limpar' })} aria-disabled={!texto}>
+              Limpar
+            </button>
+          </div>
+          <p className="dica">
+            {voz.nome
+              ? 'Para repetir uma letra, desfaça o sinal por um instante.'
+              : 'Não há voz em português do Brasil instalada neste aparelho, então “Falar” fica desativado.'}
+          </p>
+        </div>
+      </section>
 
-      <Alfabeto atual={reconhecida?.letra ?? null} conhecidas={modelo?.classes ?? null} />
-    </section>
+      <Guia atual={reconhecida?.letra ?? null} conhecidas={metadados?.classes ?? null} />
+      <Sobre aviso={metadados?.aviso ?? null} />
+    </div>
   )
 }
