@@ -1425,7 +1425,8 @@ progress::-moz-progress-bar {
 }
 
 .coleta input[type='number'],
-.coleta select {
+.coleta select,
+.revisao :is(input[type='text'], textarea) {
   display: block;
   box-sizing: border-box;
   min-height: 2.75rem;
@@ -1519,6 +1520,70 @@ fieldset > p {
     grid-area: coleta;
     padding: 0 var(--lado) 3rem 2.5rem;
   }
+}
+
+/* ---------- revisão ---------- */
+
+.revisao {
+  display: grid;
+  gap: 1rem;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.revisao h1 {
+  font-size: clamp(2rem, 1.5rem + 2.5vw, 3.2rem);
+  font-weight: 780;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.revisao h2:focus {
+  outline: none;
+}
+
+.revisao section {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.revisao fieldset {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.revisao :is(input[type='text'], textarea) {
+  width: 100%;
+  resize: vertical;
+}
+
+.amostra {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 15rem;
+}
+
+.amostra .mao {
+  height: 14rem;
+}
+
+.opcao {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  min-height: 2.25rem;
+}
+
+.opcao input {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: var(--ambar);
 }
 
 /* ---------- no alto contraste do Windows os fundos somem ---------- */
