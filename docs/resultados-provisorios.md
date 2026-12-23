@@ -152,7 +152,7 @@ Em 23/12/2026, a mesma pessoa usou a versão com as 27 letras e os 28 sinais e d
 
 ### O Z, repetido
 
-Também em 23/12/2026, três cenas de Z (fotos reais movidas por programa) foram repetidas 5 vezes na versão publicada e 5 na seguinte, que não mudou a leitura. Em cada uma, o Z não saiu em 4 de 15 tentativas. O "88 de 88" do começo da página vem de outro lote, então o Z é menos confiável do que aquele número sugere.
+Também em 23/12/2026, três cenas de Z (fotos reais movidas por programa) foram repetidas 5 vezes na versão publicada e 5 na seguinte, que não mudou a leitura. Em cada uma, o Z não saiu em 4 de 15 tentativas. O "88 de 88" que aparece no README vem de outro lote, então o Z é menos confiável do que aquele número sugere.
 
 ### Versão de 13 letras, com fotos no lugar da webcam
 

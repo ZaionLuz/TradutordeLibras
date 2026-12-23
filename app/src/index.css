@@ -712,6 +712,10 @@ progress::-moz-progress-bar {
     grid-auto-flow: row;
     grid-template-columns: repeat(3, 1fr);
   }
+
+  .leitura .estado:not([data-aceso='true']) {
+    font-size: 1.15rem;
+  }
 }
 
 /* ---------- guia ---------- */
@@ -1127,6 +1131,7 @@ progress::-moz-progress-bar {
   }
 
   .pagina[data-tela='uso'] .guia .tipos {
+    container-type: inline-size;
     grid-template-columns: repeat(14, 1fr);
     row-gap: 0.25rem;
   }
@@ -1137,7 +1142,8 @@ progress::-moz-progress-bar {
   }
 
   .pagina[data-tela='uso'] .guia .tipos .mao {
-    height: clamp(2.4rem, 13svh - 3.5rem, 3.4rem);
+    /* o segundo limite vem da largura: sem ele, as mãos deitadas invadem as vizinhas */
+    height: min(clamp(2.4rem, 13svh - 3.5rem, 3.4rem), 7.6cqi);
   }
 
   .pagina[data-tela='uso'] .guia .faltam {
