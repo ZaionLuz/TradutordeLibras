@@ -1,10 +1,14 @@
 # TradutordeLibras
 
+[![Testes](https://github.com/ZaionLuz/TradutordeLibras/actions/workflows/testes.yml/badge.svg)](https://github.com/ZaionLuz/TradutordeLibras/actions/workflows/testes.yml)
+
 Lê o **alfabeto manual de Libras** e **28 sinais** pela webcam, monta o texto e fala. Tudo roda no navegador.
 
 **[Abrir o site](https://zaionluz.github.io/TradutordeLibras/)** (precisa de uma webcam; a imagem não sai do seu computador)
 
-[![Seis mãos desenhadas soletram LIBRAS](app/public/compartilhar.png)](https://zaionluz.github.io/TradutordeLibras/)
+[![O app escreve LIBRAS: a câmera mostra a letra S com 21 pontos e, embaixo, cada letra aparece com a sua mão](docs/app-em-uso.png)](https://zaionluz.github.io/TradutordeLibras/)
+
+<sub>Para não mostrar ninguém, a imagem usa uma mão desenhada, com os pontos dela, no lugar da câmera.</sub>
 
 Apesar do nome do repositório, ele **não é um tradutor de Libras**. Libras é uma língua com gramática própria, que usa também o corpo e o rosto. Ele lê uma coisa por vez, e não entende frases:
 
@@ -17,7 +21,7 @@ Apesar do nome do repositório, ele **não é um tradutor de Libras**. Libras é
 - Põe a letra no texto quando ela fica parada por cerca de 1 segundo. Tem espaço, apagar e limpar.
 - Segue o caminho da mão nas letras que têm movimento, como o J e o Z.
 - No modo Sinais, lê o movimento inteiro das duas mãos e escreve o sinal quando elas param.
-- Fala o texto em português do Brasil.
+- Fala o texto em português do Brasil e copia para colar em outro lugar.
 - Mostra "não reconhecido" quando a confiança é baixa, em vez de chutar.
 - Ensina a fazer cada letra, com desenhos para a mão direita e a esquerda, e cada sinal, com um exemplo animado.
 - Coleta amostras para treinar um modelo próprio, com consentimento e só com os pontos da mão.
@@ -65,13 +69,13 @@ Os sinais, em gravações do conjunto LIBRAS-EQT-UECE, sempre com uma pessoa que
 
 De cada 100 gravações de sinais **fora** da lista, 9 foram aceitas por engano. Isso não foi medido com a câmera do site. O resultado de cada sinal e como a medida foi feita estão em [docs/sinais.md](docs/sinais.md).
 
-O modelo das letras é **provisório** e o número dele é otimista: treino e teste vêm das mesmas sequências de fotos, e o conjunto não diz quantas pessoas aparecem. Nos movimentos, nenhuma pessoa de verdade foi filmada. Com webcam, só uma pessoa usou o app até agora, com uma versão anterior de 13 letras, e os acertos não foram contados. Detalhes em [resultados](docs/resultados-provisorios.md).
+O modelo das letras é **provisório** e o número dele é otimista: treino e teste vêm das mesmas sequências de fotos, e o conjunto não diz quantas pessoas aparecem. Nos movimentos, nenhuma pessoa de verdade foi filmada. Com webcam, só o autor usou o app até agora: funcionou, mas os acertos não foram contados. Detalhes em [resultados](docs/resultados-provisorios.md).
 
 ## Limitações
 
 - As 14 letras lidas por regras precisam de teste com pessoas fazendo o sinal.
 - Num teste com fotos viradas de cabeça para baixo, o detector não achou a mão do M, e a letra não saiu.
-- O J pode falhar se a curva for curta, e o Z falha de vez em quando mesmo bem feito. Num computador lento, que lê perto de 20 imagens por segundo, as letras com movimento falham mais.
+- O J pode falhar se a curva for curta, e o Z falha de vez em quando mesmo bem feito: em um teste repetido com fotos movidas por programa, não saiu em 8 de 30 tentativas. Num computador lento, que lê perto de 20 imagens por segundo, as letras com movimento falham mais.
 - Dos sinais, só conhece os 28 da lista. Ele deixa passar cerca de um em cada quatro, e com a webcam pode ser pior.
 - O modelo das letras não conhece "nenhum sinal": uma mão qualquer, ou uma letra que ele não aprendeu, pode sair como uma letra.
 - Não foi medido com pessoas diferentes.
@@ -93,6 +97,8 @@ cd app
 npm install
 npm run dev
 ```
+
+Os testes rodam com `npm test` em `app/` e `python -m pytest` em `treino/`, e o GitHub os repete a cada envio.
 
 O modelo não vem no repositório: sem ele, o app mostra os pontos e avisa que não reconhece letras. Para gerar um, veja [treino/README.md](treino/README.md).
 

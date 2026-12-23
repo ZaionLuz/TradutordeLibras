@@ -31,6 +31,7 @@ Abra o endereço mostrado (normalmente <http://localhost:5173>) e clique em **Li
 |---|---|
 | `src/App.tsx` | Troca as telas e entrega cada quadro da câmera a quem usa |
 | `src/Abertura.tsx`, `src/Sobre.tsx` | A primeira tela e as explicações do fim da página |
+| `src/LimiteDeErro.tsx` | Avisa se uma tela quebrar, em vez de deixar a página vazia |
 | `src/camera/Camera.tsx` | A imagem da câmera e o botão de ligar (mensagens de erro em `erros.ts`) |
 | `src/maos/useDetectorDeMaos.ts` | Abre a câmera, baixa o detector e procura a mão em cada quadro |
 | `src/maos/desenhar.ts` | Desenha os pontos e as linhas (quais pontos se ligam: `ligacoes.ts`) |
@@ -45,8 +46,10 @@ Abra o endereço mostrado (normalmente <http://localhost:5173>) e clique em **Li
 | `src/reconhecimento/Reconhecimento.tsx` | Liga a câmera ao modelo e mostra a letra, a confiança e o texto |
 | `src/reconhecimento/alfabeto.ts` | As 27 letras e quem lê cada uma: o modelo, uma regra ou o movimento |
 | `src/texto/montagem.ts` | Monta palavras: quando a letra entra, espaço, apagar e limpar |
+| `src/texto/BotaoCopiar.tsx` | Copia o texto |
 | `src/voz/` | Fala o texto com uma voz local em pt-BR |
 | `src/modelo/carregar.ts` | Baixa o modelo e o onnxruntime-web quando a câmera é ligada |
+| `src/modelo/buscar.ts` | Lê os arquivos do modelo e separa "não existe" de "o servidor falhou" |
 | `src/modelo/metadados.ts` | Confere se o `letras.json` serve para esta versão do app |
 | `src/modelo/sessao.ts` | Abre um arquivo ONNX no onnxruntime-web (letras e sinais) |
 | `src/modelo/normalizar.ts` | Prepara os pontos para o modelo (mesma conta de `treino/normalizar.py`) |
@@ -71,4 +74,6 @@ Abra o endereço mostrado (normalmente <http://localhost:5173>) e clique em **Li
 | `scripts/medir-sinais.mjs` | Passa as gravações do conjunto pelo código que lê os sinais |
 | `scripts/publicar.mjs` | Envia `dist/` para o ramo `gh-pages` |
 | `scripts/extrair-pontos.mjs` | Serve as fotos à página de extração e salva os pontos em `dados/publico/` |
+| `public/404.html` | A página que o GitHub Pages mostra em um endereço que não existe |
+| `public/manifest.webmanifest`, `icone-*.png` | Permitem instalar o site como aplicativo |
 | `public/models/` | Modelo do detector de mãos (MediaPipe) |

@@ -146,7 +146,13 @@ Em 23/12/2026, no Opera GX sem janela, com a versão de build:
 
 Em 22/12/2026, uma pessoa usou o app no Opera GX, com o **modelo anterior**, treinado sem girar as mãos. O relato: o app captou os sinais e funcionou bem, mas alguns sinais foram difíceis de fazer. Os acertos por letra não foram contados.
 
-**Falta testar** o modelo atual com a webcam e a mão de pessoas, contando os acertos por letra.
+Em 23/12/2026, a mesma pessoa usou a versão com as 27 letras e os 28 sinais e disse que está tudo funcionando. Também é só um relato: não anotamos quais letras e sinais foram feitos.
+
+**Falta testar** com a webcam e a mão de pessoas diferentes, contando os acertos por letra e por sinal.
+
+### O Z, repetido
+
+Também em 23/12/2026, três cenas de Z (fotos reais movidas por programa) foram repetidas 5 vezes na versão publicada e 5 na seguinte, que não mudou a leitura. Em cada uma, o Z não saiu em 4 de 15 tentativas. O "88 de 88" do começo da página vem de outro lote, então o Z é menos confiável do que aquele número sugere.
 
 ### Versão de 13 letras, com fotos no lugar da webcam
 
