@@ -8,7 +8,7 @@ import type { Momento } from './trecho.ts'
 const ESPERANDO: LeituraDeSinal = { tipo: 'esperando' }
 
 const AVISOS: Record<Exclude<LeituraDeSinal['tipo'], 'sinal'>, { estado: string; dica: string }> = {
-  esperando: { estado: 'Faça um sinal da lista', dica: 'Comece com as mãos paradas e pare no fim.' },
+  esperando: { estado: 'Faça um sinal da lista', dica: 'Apareça da cabeça à cintura. Pare as mãos no fim.' },
   sinalizando: { estado: 'Lendo o sinal…', dica: 'Pare as mãos quando terminar.' },
   longo: { estado: 'Pare as mãos um instante', dica: 'Ele lê um sinal por vez, com uma pausa entre eles.' },
   'nao-reconhecido': { estado: 'Não reconhecido', dica: 'Escolha o sinal na lista e compare com o exemplo.' },

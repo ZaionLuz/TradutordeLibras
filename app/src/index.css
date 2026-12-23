@@ -880,7 +880,11 @@ progress::-moz-progress-bar {
 
 /* mostra o fim da frase: as linhas do começo saem por cima */
 .frase {
-  max-height: calc(var(--altura-das-maos) + 3rem);
+  display: grid;
+  align-content: end;
+  /* só linhas inteiras */
+  height: round(down, var(--altura-das-maos) + 3rem, 1lh);
+  min-height: 0;
   overflow: hidden;
   font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem);
   font-weight: 750;
