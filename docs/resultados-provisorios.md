@@ -157,6 +157,20 @@ Depois do ajuste (a mão de partida precisa ficar parada 0,15 s, antes eram 0,25
 
 Em pé, o detector achou 13, 17, 14 e 20. Virar não piora a detecção; o que a regra não leu ficou sem resposta.
 
+### Mãos que não estão soletrando
+
+Em 23/12/2026, o código do app recebeu 892 gravações de sinais e frases do LIBRAS-EQT-UECE (uma em cada seis): 41,7 minutos com a mão visível, de seis pessoas. Nenhuma é soletração, então cada letra escrita é um engano (algumas configurações de mão dos sinais são iguais às de letras).
+
+| Quem escreveu | Letras | Por minuto com mão |
+|---|---|---|
+| Rede neural | 16 (C 5, D 3, E 2, V 2, B 2, L 1, A 1) | 0,38 |
+| Regras sobre os dedos | 0 | 0 |
+| Movimento | 39, todas Ç | 0,93 |
+
+Pensamos em treinar a rede com a classe "nenhum sinal", e não fizemos: ela responde por menos de um terço dos enganos, e mudá-la arrisca as letras que já funcionam. Os Ç saem de sinais em que a mão em C treme (os de "oscilar" são os que mais aparecem), que é o próprio movimento do Ç.
+
+Isto não mede mãos paradas, descansando ou fazendo gestos comuns diante da webcam.
+
 ### Com a webcam e a mão de uma pessoa
 
 Em 22/12/2026, uma pessoa usou o app no Opera GX, com o **modelo anterior**, treinado sem girar as mãos. O relato: o app captou os sinais e funcionou bem, mas alguns sinais foram difíceis de fazer. Os acertos por letra não foram contados.
